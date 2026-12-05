@@ -35,27 +35,18 @@
             Accredited under the Animal Welfare Act of 1998 (Republic Act No. 8485, as amended by RA 10631).
         </div>
             
-        <div class="foot2" style="display: flex; padding-top: 0; flex-direction: column;">
+        <div class="foot2">
             <a href="<?php echo $navBase; ?>index.php">Home</a>
             <a href="<?php echo $navBase; ?>aboutUs.php">About Us</a>
-            <a href="<?php echo $navBase; ?>ourAnimals.php">
-            Our Animals
-            </a>
-            <a href="<?php echo $navBase; ?>contact.php">
-            Contact Us
-            </a>
-            FAQs
+            <a href="<?php echo $navBase; ?>ourAnimals.php">Our Animals</a>
+            <a href="<?php echo $navBase; ?>contact.php">Contact Us</a>
+            <a href="<?php echo $navBase; ?>faqs.php">FAQs</a>
         </div>
-        <div class="foot3" >
-            Privacy Policy
-            <br>
-            Terms of Service
-            <br>
-            Adoption Policy
-            <br>
-            Licensing or nonprofit 
-            <br>
-            registration info
+        <div class="foot3">
+            <span>Privacy Policy</span>
+            <span>Terms of Service</span>
+            <span>Adoption Policy</span>
+            <span>Licensing or nonprofit registration info</span>
         </div>
         <div class="foot4" >
             Tarlac State University - San Isidro Campus, 
