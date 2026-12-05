@@ -49,8 +49,15 @@ if (!$total) {
 
 $conn = db_mysqli();
 
-// Fetch current evaluation JSON (and owner, for the permission check)
-$fetch = $conn->prepare('SELECT evaluation, userId FROM transactions WHERE transactionId = ?');
+// Fetch current evaluation JSON, the owner (permission check) and the pet's
+// real price. The amount paid comes from the DB, never from the client —
+// otherwise anyone could pay ₱1 for any pet.
+$fetch = $conn->prepare(
+    'SELECT t.evaluation, t.userId, p.price
+     FROM transactions t
+     JOIN pets p ON p.petID = t.petId
+     WHERE t.transactionId = ?'
+);
 if (!$fetch) {
     http_response_code(500);
     echo json_encode([
@@ -85,10 +92,15 @@ if (!is_admin() && (int) ($row['userId'] ?? 0) !== current_user_id()) {
 
 $evaluation = json_decode($row['evaluation'], true) ?? [];
 
+// The authoritative amount: the pet's price in the DB.
+// The client-sent total is recorded for reference only.
+$serverPrice = (float) ($row['price'] ?? 0);
+
 // Add payment info to the JSON, preserving existing data
 $existingPayment = is_array($evaluation['payment'] ?? null) ? $evaluation['payment'] : [];
 $evaluation['payment'] = array_merge($existingPayment, [
-    'total' => $total,
+    'total' => number_format($serverPrice, 2, '.', ''),
+    'clientTotal' => $total,
     'date' => gmdate('c'), // capture payment timestamp at processing
     'status' => 'Paid'
 ]);
@@ -125,8 +137,8 @@ if (!$stmt) {
     exit;
 }
 
-// Parse total to numeric value for userPayment field
-$numericTotal = floatval(preg_replace('/[^0-9.]/', '', $total));
+// userPayment is the server-verified price, not the client string
+$numericTotal = $serverPrice;
 
 $stmt->bind_param('ssdi', $evaluationJson, $newStatus, $numericTotal, $transactionId);
 
