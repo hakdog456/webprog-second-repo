@@ -95,7 +95,8 @@ body{
 
 .searchBar{
   height: 4.625rem;
-  width: 100%;
+  /* search pill sits leftmost on the same row as the filter selects */
+  width: 38%;
   border: 0.125rem solid #444E27;
   border-radius: 6.25rem;
   display: flex;
@@ -104,9 +105,16 @@ body{
   padding-right: 2%;
 }
 
-/* search + filter row wraps so the filter bar sits under the search field */
+/* search + filter row: filters fill the space right of the search pill and
+   wrap onto a second line only when they don't fit */
 .searchBarSection{
   flex-wrap: wrap;
+}
+.filterBar{
+  width: auto;
+  flex: 1 1 0;
+  min-width: min-content;
+  margin-top: 0;
 }
 
 /* magnifier icon: HTML gives the svg width/height="40" attrs — override so it
@@ -313,9 +321,15 @@ body{
 /* MOBILE BREAK */
 @media only screen and (max-width: 730px) {
 
-  /* SEARCH BAR SECTION */
+  /* SEARCH BAR SECTION — back to stacked: full-width search, filters below */
   .searchBar{
     height: 1.875rem;
+    width: 100%;
+  }
+
+  .filterBar{
+    width: 100%;
+    margin-top: 0.75rem;
   }
 
   .searchBar img, .filterIconCon img{
