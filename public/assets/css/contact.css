@@ -175,12 +175,11 @@ body {
 
 .contact-form {
   flex: none;
-  background-color: rgba(244, 241, 207, 0.9);
+  background-color: rgba(244, 241, 207, 0.97);
   padding: 50px;
   border-radius: 25px;
   border: 1px solid rgba(60, 60, 40, 0.3);
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
-  mix-blend-mode: multiply;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -251,8 +250,7 @@ body {
 
 /* Footer fix for contact us page */
 .footerBg {
-    height: auto;
-    min-height: 245px;
+    height: 100%;
 }
 
 /* -------------------- RESPONSIVE -------------------- */
@@ -307,8 +305,7 @@ body {
   }
 
   .footerBg {
-    height: auto;
-    min-height: 200px;
+    height: 100%;
   }
 
   .bottomFoot1Text {
@@ -342,8 +339,7 @@ body {
   .contact-form {
     position: relative;
     z-index: 2;
-    background-color: rgba(244, 241, 207, 0.85);
-    backdrop-filter: blur(2px);
+    background-color: rgba(244, 241, 207, 0.97);
     border: 1px solid rgba(60, 60, 40, 0.25);
     width: 100%;
   }
@@ -359,7 +355,6 @@ body {
   }
 
   .footerBg {
-    height: auto;
-    min-height: 240px;
+    height: 100%;
   }
 }
