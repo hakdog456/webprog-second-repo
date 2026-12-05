@@ -41,6 +41,11 @@ function db_mysqli(): mysqli
             exit;
         }
         $conn->set_charset('utf8mb4');
+        // PHP 8.1+ defaults mysqli to exception mode, which turns any
+        // duplicate-key (1062) or FK (1452) error into an uncaught 500.
+        // This codebase checks $conn->errno after execute(), so restore
+        // the classic return-false-and-set-errno behaviour.
+        mysqli_report(MYSQLI_REPORT_OFF);
     }
     return $conn;
 }
