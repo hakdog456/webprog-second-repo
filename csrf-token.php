@@ -1,5 +1,5 @@
 <?php
-// Serves the CSRF token to admin pages (they are static .html, so the
+// Serves the CSRF token to admin pages (they are PHP pages, so the
 // token is fetched and injected into the form / fetch body at runtime).
 header('Content-Type: application/json');
 

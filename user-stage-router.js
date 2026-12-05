@@ -21,13 +21,13 @@
 
 	// If either is missing, redirect to application page as default
 	if (!petID || !username) {
-		window.location.href = 'user-application-page.html';
+		window.location.href = 'user-application-page.php';
 		console.warn('Missing petID or username in localStorage, redirecting to application page');
 		return;
 	}
 
 	// Get current page filename
-	const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+	const currentPage = window.location.pathname.split('/').pop() || 'index.php';
 	console.log('[user-stage-router] currentPage', currentPage);
 
 	// Fetch the transaction data from the backend
@@ -53,24 +53,24 @@
 			if (!data || !data.transaction) {
 				console.warn('[user-stage-router] no transaction found, redirecting to application');
 				// Only redirect if not already on the target page
-				if (currentPage !== 'user-application-page.html') {
-					window.location.href = 'user-application-page.html';
+				if (currentPage !== 'user-application-page.php') {
+					window.location.href = 'user-application-page.php';
 				}
 				return;
 			}
 
 			const transaction = data.transaction;
 			const status = transaction.status?.trim();
-			let targetPage = 'user-application-page.html';
+			let targetPage = 'user-application-page.php';
 			console.log('[user-stage-router] transaction status', status);
 
 			// Determine target page based on status
 			if (status === "Application Placed" || status === 'Application Approved' || status === 'Meet and Greet Scheduled') {
-				targetPage = 'meet-greet-page.html';
+				targetPage = 'meet-greet-page.php';
 			} else if (status === 'Ready for Adoption') {
-				targetPage = 'payment-page.html';
+				targetPage = 'payment-page.php';
 			} else if (status === 'Adopted-Final' || status === "Paid" || status === "Paid - Approved") {
-				targetPage = 'user-adopted.html';
+				targetPage = 'user-adopted.php';
 			}
 
 			console.log('[user-stage-router] targetPage', targetPage, 'currentPage', currentPage);
@@ -83,8 +83,8 @@
 		} catch (err) {
 			console.error('Error finding transaction:', err);
 			// On error, go to application page as default (if not already there)
-			if (currentPage !== 'user-application-page.html') {
-				window.location.href = 'user-application-page.html';
+			if (currentPage !== 'user-application-page.php') {
+				window.location.href = 'user-application-page.php';
 			}
 		}
 	};

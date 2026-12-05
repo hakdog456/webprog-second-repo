@@ -188,7 +188,7 @@
 			}
 
 			alert('Application submitted successfully.');
-			const target = createdId ? `meet-greet-page.html?transactionId=${createdId}` : 'meet-greet-page.html';
+			const target = createdId ? `meet-greet-page.php?transactionId=${createdId}` : 'meet-greet-page.php';
 			window.location.href = target;
 			
 		} catch (err) {

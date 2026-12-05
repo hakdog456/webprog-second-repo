@@ -128,7 +128,7 @@
 			if (!transactionID) {
 				console.warn('No transactionID in localStorage');
 				alert('No transaction selected. Please select a transaction from the list.');
-				window.location.href = 'transactions-list.html';
+				window.location.href = 'data-overview.php';
 				return;
 			}
 
@@ -223,7 +223,7 @@
 	approveBtn.addEventListener('click', () => {
 		updateTransactionStatus('Application Approved');
 		setTimeout(() => {
-			window.location.href = 'meet-and-greet-sechdule.html?transactionId=' + currentTransaction.transactionId;
+			window.location.href = 'meet-and-greet-sechdule.php?transactionId=' + currentTransaction.transactionId;
 		}, 500);
 	});
 

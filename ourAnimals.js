@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				</div>
 				<div class="buttons">
 					<img class="heartBtn" src="images/ourAnimalsImages/heart icon.svg" alt="">
-					<a href="petDetails.html">
+					<a href="petDetails.php">
 						<div class="knowMoreBtn"><p>Know More</p></div>
 					</a>
 				</div>
@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				knowMoreBtn.addEventListener('click', (e) => {
 					e.preventDefault();
 					localStorage.setItem('petID', pet.petId || pet.petID || pet.petID);
-					window.location.href = 'petDetails.html';
+					window.location.href = 'petDetails.php';
 				});
 			}
 			petsList.appendChild(petCard);

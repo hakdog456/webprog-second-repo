@@ -88,27 +88,27 @@ document.addEventListener('DOMContentLoaded', () => {
 			
 			if (pet.petSource === 'liked') {
 				buttonText = 'Know More';
-				navigationUrl = 'petDetails.html';
+				navigationUrl = 'petDetails.php';
 			} else if (pet.petSource === 'adopted') {
 				// Adopted pets: can have status "Paid", "Paid - Approved", "Adopted-Final"
 				buttonText = 'Adopted';
-				navigationUrl = 'user-adopted.html';
+				navigationUrl = 'user-adopted.php';
 			} else if (pet.petSource === 'transaction') {
 				// Transaction pets: check status
 				const status = pet.transactionStatus || 'Unknown';
 				
 				if (status === 'Application Placed' || status === 'Application Approved') {
 					buttonText = 'Pending';
-					navigationUrl = 'user-application-page.html';
+					navigationUrl = 'user-application-page.php';
 				} else if (status === 'Meet and Greet Scheduled') {
 					buttonText = 'Meet and Greet';
-					navigationUrl = 'user-application-page.html';
+					navigationUrl = 'user-application-page.php';
 				} else if (status === 'Ready for Adoption') {
 					buttonText = 'Payment';
-					navigationUrl = 'user-application-page.html';
+					navigationUrl = 'user-application-page.php';
 				} else {
 					buttonText = status;
-					navigationUrl = 'user-application-page.html';
+					navigationUrl = 'user-application-page.php';
 				}
 			}
 

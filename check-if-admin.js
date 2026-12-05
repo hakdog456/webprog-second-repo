@@ -13,12 +13,12 @@ function checkIfAdmin() {
         document.documentElement.style.display = '';
       } else {
         alert('Access Denied');
-        window.location.href = 'index.html';
+        window.location.href = 'index.php';
       }
     })
     .catch(() => {
       alert('Access Denied');
-      window.location.href = 'index.html';
+      window.location.href = 'index.php';
     });
 }
 

@@ -97,7 +97,7 @@
 
 			// Navigate to next page
 			setTimeout(() => {
-				window.location.href = 'meet-and-greet-evaluation.html?transactionId=' + currentTransaction.transactionId;
+				window.location.href = 'meet-and-greet-evaluation.php?transactionId=' + currentTransaction.transactionId;
 			}, 500);
 		} catch (err) {
 			console.error('Failed to update:', err);

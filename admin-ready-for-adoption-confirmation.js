@@ -95,7 +95,7 @@
 
 			// Reload or redirect as needed
 			setTimeout(() => {
-				window.location.href = 'admin-review.html';
+				window.location.href = 'admin-review.php';
 			}, 500);
 		} catch (err) {
 			console.error('Failed to update status:', err);

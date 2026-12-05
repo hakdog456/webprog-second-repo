@@ -91,12 +91,12 @@
 			// Navigate based on status
 			if (newStatus === 'Ready for Adoption') {
 				setTimeout(() => {
-					window.location.href = 'admin-ready-for-adoption.html?transactionId=' + currentTransaction.transactionId;
+					window.location.href = 'admin-ready-for-adoption.php?transactionId=' + currentTransaction.transactionId;
 				}, 500);
 			} else {
 				// Rejected: could reload or redirect elsewhere
 				setTimeout(() => {
-					window.location.href = 'admin-review.html';
+					window.location.href = 'admin-review.php';
 				}, 500);
 			}
 		} catch (err) {

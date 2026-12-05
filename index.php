@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Homepage - Pet Adoption</title>
     <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="globalFooterNav.css">
     <script defer src="index.js" ></script>
     <script defer src="adminNavRedirect.js"></script>
 
@@ -25,62 +26,8 @@
     <!-- <img  src="images/homeImages/home-bg-1.webp" alt=""> -->
     <!-- <img  src="images/homeImages/Home-Bg-2.webp" alt=""> -->
 
-    <!-- NAV BAR -->
-    <div class="nav">
-        <!-- Burger menu button for mobile -->
-        <div class="burgerMenuCon" >
-            <div class="burgerMenuBtn" >
-                <div></div>
-                <div></div>
-                <div></div>
-            </div>
-        </div>
+    <?php include 'partials/nav.php'; ?>
 
-        <div class="navLogo">
-            <img src="images/homeImages/Jurassic Bark.webp" alt="">
-        </div>
-        <div class="mainNav">
-            <p><a href="index.php">Home</a></p>
-            <p> <a href="aboutUs.html">About Us</a></p>
-            <p> <a href="ourAnimals.php">Our Animals</a></p>
-            <p><a href="contact.html">Contact Us</a></p>
-            <p><a href="faqs.html">FAQs</a></p>
-        </div>
-        <div class="navControls">
-
-            <!-- User Svg -->
-            <a href="user-profile.html">
-                <svg class="userIcon" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M33.3337 35V31.6667C33.3337 29.8986 32.6313 28.2029 31.381 26.9526C30.1308 25.7024 28.4351 25 26.667 25H13.3337C11.5655 25 9.86986 25.7024 8.61961 26.9526C7.36937 28.2029 6.66699 29.8986 6.66699 31.6667V35" stroke="#223125" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M19.9997 18.3333C23.6816 18.3333 26.6663 15.3486 26.6663 11.6667C26.6663 7.98477 23.6816 5 19.9997 5C16.3178 5 13.333 7.98477 13.333 11.6667C13.333 15.3486 16.3178 18.3333 19.9997 18.3333Z" stroke="#223125" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </a>
-
-        </div>
-    </div>
-
-    <div class="navMobileSlide">
-        <div class="navItem">
-            <a href="index.php"><p>HOME</p></a>
-        </div>
-        
-        <div class="navItem">
-            <a href="aboutUs.html"><p>ABOUT US</p></a>
-        </div>
-
-        <div class="navItem">
-            <a href="ourAnimals.php"><p>OUR ANIMALS</p></a>
-        </div>
-
-        <div class="navItem">
-            <a href="contact.html"><p>CONTACT US</p></a>
-        </div>
-
-        <div class="navItem">
-            <a href="faqs.html"><p>FAQs</p></a>
-        </div>
-
-    </div>
 
     <!-- MAIN CONTENT -->
     <!-- Home Back ground -->
@@ -246,79 +193,8 @@
     <div class="grassFooter"></div>
     <img class="grassFooter" src="images/homeImages/grass-footer.webp" alt="">
      
-    <!-- FOOTER -->
-     <div class="HomeFooter">
-        <div class="footerBg" ></div>
-        <div class="foot1" >
-            <div class="footerLogoIcons" >
-                <img class="footLogo" src="images/homeImages/Jurassic Bark.svg" alt="">
-                <div class="smallIconsCon">
-                    <a href="https://www.facebook.com">
-                    <img class="smallIcons" src="images/homeImages/facebook.svg" alt="">
-                    </a>
-                    <a href="https://www.instagram.com">
-                    <img class="smallIcons" src="images/homeImages/instagram.svg" alt="">
-                    </a>
-                    <a href="https://www.tiktok.com">
-                    <img class="smallIcons" src="images/homeImages/tiktok.svg" alt=""> 
-                    </a>
-                </div>
-                </div>
-            <div class="foot1Text" >
-                © 2025 Jurassic Bark. All Rights Reserved.
-                <br>
-                Registered Nonstock, Nonprofit Organization — SEC Registration No. CN2025-XXXXXX
-                <br>   
-                Accredited under the Animal Welfare Act of 1998 (Republic Act No. 8485, as amended by RA 10631).
-            </div>
+     <?php include 'partials/footer.php'; ?>
 
-        </div>
-
-        <!-- bottom foot1 text for mobile -->
-        <div class="bottomFoot1Text" >
-            © 2025 Jurassic Bark. All Rights Reserved.
-            <br>
-            Registered Nonstock, Nonprofit Organization — SEC Registration No. CN2025-XXXXXX
-            <br>   
-            Accredited under the Animal Welfare Act of 1998 (Republic Act No. 8485, as amended by RA 10631).
-        </div>
-            
-        <div class="foot2" style="display: flex; padding-top: 0; flex-direction: column;">
-            <a href="index.php">Home</a>
-            <a href="aboutUs.html">About Us</a>
-            <a href="ourAnimals.php">
-            Our Animals
-            </a>
-            <a href="contact.html">
-            Contact Us
-            </a>
-            FAQs
-        </div>
-        <div class="foot3" >
-            Privacy Policy
-            <br>
-            Terms of Service
-            <br>
-            Adoption Policy
-            <br>
-            Licensing or nonprofit 
-            <br>
-            registration info
-        </div>
-        <div class="foot4" >
-            Tarlac State University - San Isidro Campus, 
-            <br>
-            Brgy. San Isidro, Tarlac City, 2300 Tarlac
-            <br>
-            +63 912 345 6789
-            <br>
-            jurassicbark@gmail.com
-            <br>
-            MON to SAT, 10 AM - 6 PM
-            <br>
-            No Noon Time Break
-        </div>
-     </div>
     
 
 </body>

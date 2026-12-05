@@ -10,9 +10,9 @@ document.addEventListener('DOMContentLoaded', function() {
         .then(session => {
             if (session && session.loggedIn && session.isAdmin) {
                 // Redirect all "Our Animals" links (desktop + mobile nav)
-                const ourAnimalsLinks = document.querySelectorAll('a[href="ourAnimals.html"], a[href="ourAnimals.php"]');
+                const ourAnimalsLinks = document.querySelectorAll('a[href="ourAnimals.php"], a[href="ourAnimals.php"]');
                 ourAnimalsLinks.forEach(link => {
-                    link.href = 'adminAnimals.html';
+                    link.href = 'adminAnimals.php';
                 });
                 console.log('Admin detected: Our Animals links redirected to admin panel');
             }

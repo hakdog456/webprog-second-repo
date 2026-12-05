@@ -162,7 +162,7 @@ navBurger.addEventListener("click", () => {
 
 const meetPetsBtn = document.querySelector(".startYoursBtn")
 meetPetsBtn.addEventListener("click", () =>{
-  window.location.href = "ourAnimals.html"
+  window.location.href = "ourAnimals.php"
 } )
 
 // Contact form: alert confirmation then clear inputs/textarea

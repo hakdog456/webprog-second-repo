@@ -80,7 +80,7 @@
 
 			// Navigate to adopted page
 			setTimeout(() => {
-				window.location.href = 'user-adopted.html?transactionId=' + currentTransaction.transactionId;
+				window.location.href = 'user-adopted.php?transactionId=' + currentTransaction.transactionId;
 			}, 500);
 		} catch (err) {
 			console.error('Failed to process payment:', err);

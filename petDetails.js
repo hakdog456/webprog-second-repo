@@ -52,7 +52,7 @@
 				
 				// User is logged in, proceed to application page
 				localStorage.setItem('petID', String(petId));
-				window.location.href = `user-application-page.html?petId=${petId}`;
+				window.location.href = `user-application-page.php?petId=${petId}`;
 				return false;
 			};
 		});

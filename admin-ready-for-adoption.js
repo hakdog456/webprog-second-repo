@@ -99,12 +99,12 @@
 			// Navigate to confirmation page on approve
 			if (newStatus === 'Paid - Approved') {
 				setTimeout(() => {
-					window.location.href = 'admin-ready-for-adoption-confirmation.html?transactionId=' + currentTransaction.transactionId;
+					window.location.href = 'admin-ready-for-adoption-confirmation.php?transactionId=' + currentTransaction.transactionId;
 				}, 500);
 			} else {
 				// Refunded: go back to admin review
 				setTimeout(() => {
-					window.location.href = 'admin-review.html';
+					window.location.href = 'admin-review.php';
 				}, 500);
 			}
 		} catch (err) {
