@@ -1,6 +1,10 @@
 <?php
 header('Content-Type: application/json');
 
+require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/auth.php';
+require_user();
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     echo json_encode([
@@ -43,21 +47,10 @@ if (!$total) {
     exit;
 }
 
-$conn = new mysqli('127.0.0.1', 'root', '', 'adoptiondb', 3306);
+$conn = db_mysqli();
 
-if ($conn->connect_error) {
-    http_response_code(500);
-    echo json_encode([
-        'success' => false,
-        'message' => 'Database connection failed'
-    ]);
-    exit;
-}
-
-$conn->set_charset('utf8mb4');
-
-// Fetch current evaluation JSON
-$fetch = $conn->prepare('SELECT evaluation FROM transactions WHERE transactionId = ?');
+// Fetch current evaluation JSON (and owner, for the permission check)
+$fetch = $conn->prepare('SELECT evaluation, userId FROM transactions WHERE transactionId = ?');
 if (!$fetch) {
     http_response_code(500);
     echo json_encode([
@@ -84,6 +77,12 @@ if ($result->num_rows === 0) {
 }
 
 $row = $result->fetch_assoc();
+
+// Only the transaction's owner (or an admin) may pay for it
+if (!is_admin() && (int) ($row['userId'] ?? 0) !== current_user_id()) {
+    json_forbidden('This transaction belongs to another account.');
+}
+
 $evaluation = json_decode($row['evaluation'], true) ?? [];
 
 // Add payment info to the JSON, preserving existing data

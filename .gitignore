@@ -1,0 +1,6 @@
+# Local configuration with real credentials - never commit
+config.php
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

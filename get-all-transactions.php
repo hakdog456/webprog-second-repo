@@ -1,19 +1,12 @@
 <?php
 header('Content-Type: application/json');
 
+require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/auth.php';
+require_admin();
+
 // Connect to database
-$conn = new mysqli('127.0.0.1', 'root', '', 'adoptiondb', 3306);
-
-if ($conn->connect_error) {
-    http_response_code(500);
-    echo json_encode([
-        'success' => false,
-        'message' => 'Database connection failed'
-    ]);
-    exit;
-}
-
-$conn->set_charset('utf8mb4');
+$conn = db_mysqli();
 
 // Query to fetch all transactions with user and pet details
 $stmt = $conn->prepare(

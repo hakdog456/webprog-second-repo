@@ -1,16 +1,7 @@
 <?php
-$servername = "localhost";
-$username = "root"; 
-$password = "";     
-$dbname = "adoptiondb";
+require_once __DIR__ . '/db.php';
 
-// Connect to MySQL
-$conn = new mysqli($servername, $username, $password, $dbname);
-
-// Check connection
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
+$conn = db_mysqli();
 
 // If form submitted
 if ($_SERVER["REQUEST_METHOD"] == "POST") {

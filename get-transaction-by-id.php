@@ -1,6 +1,10 @@
 <?php
 header('Content-Type: application/json');
 
+require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/auth.php';
+require_user();
+
 if (!isset($_GET['transactionId'])) {
     http_response_code(400);
     echo json_encode([
@@ -12,18 +16,7 @@ if (!isset($_GET['transactionId'])) {
 
 $transactionId = (int) $_GET['transactionId'];
 
-$conn = new mysqli('127.0.0.1', 'root', '', 'adoptiondb', 3306);
-
-if ($conn->connect_error) {
-    http_response_code(500);
-    echo json_encode([
-        'success' => false,
-        'message' => 'Database connection failed'
-    ]);
-    exit;
-}
-
-$conn->set_charset('utf8mb4');
+$conn = db_mysqli();
 
 $stmt = $conn->prepare(
     'SELECT t.transactionId, t.petId, t.userId, t.userPayment, t.dateTimeCreated, t.meetGreetDateTime, t.status, t.location, t.evaluation, p.price AS petPrice
@@ -69,6 +62,11 @@ if ($result->num_rows === 0) {
 }
 
 $transaction = $result->fetch_assoc();
+
+// Only the transaction's owner (or an admin) may read it
+if (!is_admin() && (int) ($transaction['userId'] ?? 0) !== current_user_id()) {
+    json_forbidden('This transaction belongs to another account.');
+}
 
 // Decode evaluation JSON
 if ($transaction['evaluation']) {

@@ -1,45 +1,15 @@
 <?php
 header('Content-Type: application/json');
 
-$conn = new mysqli('127.0.0.1', 'root', '', 'adoptiondb', 3306);
+require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/auth.php';
+require_user();
 
-if ($conn->connect_error) {
-    http_response_code(500);
-    echo json_encode([
-        'success' => false,
-        'message' => 'Database connection failed'
-    ]);
-    exit;
-}
+$conn = db_mysqli();
 
-$conn->set_charset('utf8mb4');
-
-// Get userId or username from request
-$userId = isset($_GET['userId']) ? (int)$_GET['userId'] : null;
-$username = isset($_GET['username']) ? trim($_GET['username']) : null;
-
-// If username provided, resolve to userId
-if ($username && !$userId) {
-    $stmt = $conn->prepare('SELECT userId FROM users WHERE username = ?');
-    if ($stmt) {
-        $stmt->bind_param('s', $username);
-        $stmt->execute();
-        $result = $stmt->get_result();
-        if ($row = $result->fetch_assoc()) {
-            $userId = $row['userId'];
-        }
-        $stmt->close();
-    }
-}
-
-if (!$userId) {
-    http_response_code(400);
-    echo json_encode([
-        'success' => false,
-        'message' => 'userId or username required'
-    ]);
-    exit;
-}
+// Identity comes from the login session - a user can only ever fetch
+// their own pets, whatever userId/username the client sends.
+$userId = current_user_id();
 
 // Query to fetch pets associated with the user (liked, in transaction, or adopted)
 $stmt = $conn->prepare(

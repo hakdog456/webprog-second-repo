@@ -1,18 +1,11 @@
 <?php
 header('Content-Type: application/json');
 
-$conn = new mysqli('127.0.0.1', 'root', '', 'adoptiondb', 3306);
+require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/auth.php';
 
-if ($conn->connect_error) {
-    http_response_code(500);
-    echo json_encode([
-        'success' => false,
-        'message' => 'Database connection failed'
-    ]);
-    exit;
-}
 
-$conn->set_charset('utf8mb4');
+$conn = db_mysqli();
 
 $stmt = $conn->prepare(
     'SELECT p.petID AS petId, p.name, p.type, p.breed, p.age, p.price, p.details, p.imageDirectory, p.adoptedById,

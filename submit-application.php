@@ -3,6 +3,10 @@ session_start();
 mysqli_report(MYSQLI_REPORT_OFF);
 header('Content-Type: application/json');
 
+require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/auth.php';
+require_user();
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     echo json_encode([
@@ -24,11 +28,10 @@ if (!is_array($payload)) {
     exit;
 }
 
-$userId = $_SESSION['user_id'] ?? ($payload['userId'] ?? null);
-$userId = $userId ? (int) $userId : 27; // placeholder userId when none provided
+// The applicant is ALWAYS the logged-in user - never a client-supplied id.
+$userId = current_user_id();
 
 $petId = isset($payload['petId']) ? (int) $payload['petId'] : 0;
-$petId = $petId > 0 ? $petId : 1; // placeholder petId when selection is absent
 $userPayment = isset($payload['userPayment']) ? (float) $payload['userPayment'] : 0.0;
 $meetGreetDateTime = $payload['meetGreetDateTime'] ?? null;
 $status = trim($payload['status'] ?? 'Application Placed');
@@ -40,10 +43,9 @@ if (strlen($status) > 50) {
 }
 
 $errors = [];
-if ($userId) {
-    $userId = (int) $userId;
+if ($petId <= 0) {
+    $errors[] = 'a valid petId is required';
 }
-$userId = $userId ? $userId : 27; // placeholder userId when none provided
 
 $evaluationJson = json_encode($evaluation, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 if ($evaluationJson === false) {
@@ -66,62 +68,24 @@ if ($meetGreetDateTime) {
     $meetGreetDateTime = date('Y-m-d H:i:s');
 }
 
-$conn = new mysqli('127.0.0.1', 'root', '', 'adoptiondb', 3306);
+$conn = db_mysqli();
 
-if ($conn->connect_error) {
-    http_response_code(500);
-    echo json_encode([
-        'success' => false,
-        'message' => 'Database connection failed'
-    ]);
-    exit;
-}
-
-$conn->set_charset('utf8mb4');
-
-// Ensure user exists; create placeholder if missing
-$checkUser = $conn->prepare('SELECT userId FROM users WHERE userId = ?');
-$checkUser->bind_param('i', $userId);
-$checkUser->execute();
-$checkUser->store_result();
-
-if ($checkUser->num_rows === 0) {
-    $username = 'placeholder_' . time();
-    $email = 'placeholder+' . time() . '@example.com';
-    $name = 'Placeholder User';
-    $password = password_hash('placeholder', PASSWORD_BCRYPT);
-    $privilege = 'user';
-
-    $insertUser = $conn->prepare('INSERT INTO users (name, username, password, privilege, email) VALUES (?, ?, ?, ?, ?)');
-    $insertUser->bind_param('sssss', $name, $username, $password, $privilege, $email);
-    if ($insertUser->execute()) {
-        $userId = $insertUser->insert_id;
-    }
-    $insertUser->close();
-}
-
-$checkUser->close();
-
-// Ensure pet exists; create placeholder if missing
+// The pet must be a real pet - applications are never created against
+// invented placeholder rows.
 $checkPet = $conn->prepare('SELECT petID FROM pets WHERE petID = ?');
 $checkPet->bind_param('i', $petId);
 $checkPet->execute();
 $checkPet->store_result();
 
 if ($checkPet->num_rows === 0) {
-    $petName = 'Placeholder Pet';
-    $petType = 'Dog';
-    $petBreed = 'Mixed';
-    $petAge = 0;
-    $petPrice = 0;
-    $petDetails = '{}';
-
-    $insertPet = $conn->prepare('INSERT INTO pets (name, type, breed, age, price, details) VALUES (?, ?, ?, ?, ?, ?)');
-    $insertPet->bind_param('sssids', $petName, $petType, $petBreed, $petAge, $petPrice, $petDetails);
-    if ($insertPet->execute()) {
-        $petId = $insertPet->insert_id;
-    }
-    $insertPet->close();
+    http_response_code(404);
+    echo json_encode([
+        'success' => false,
+        'message' => 'Pet not found'
+    ]);
+    $checkPet->close();
+    $conn->close();
+    exit;
 }
 
 $checkPet->close();
@@ -157,10 +121,10 @@ if (!$stmt->execute()) {
     if ($conn->errno === 1062) {
         $message = 'A transaction for this pet and user already exists.';
     } elseif ($conn->errno === 1452) {
-        $message = 'Foreign key check failed: ensure petId and userId exist.';
-    } else {
-        $message = $conn->error;
+        $message = 'Pet or user does not exist.';
     }
+    // Any other SQL error is never sent to the browser - only the generic
+    // message above goes out.
 
     http_response_code(500);
     echo json_encode([

@@ -4,6 +4,10 @@
 
 header('Content-Type: application/json');
 
+require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/auth.php';
+require_admin();
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     echo json_encode(['success' => false, 'message' => 'Invalid request method']);
     exit;
@@ -19,9 +23,6 @@ if (!isset($input['petId'])) {
 $petId = intval($input['petId']);
 
 try {
-    $pdo = new PDO('mysql:host=127.0.0.1;dbname=adoptiondb;charset=utf8mb4', 'root', '');
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    
     // Get image path before deleting
     $stmt = $pdo->prepare('SELECT imageDirectory FROM pets WHERE petID = ?');
     $stmt->execute([$petId]);

@@ -8,15 +8,7 @@ $error = null;
 
 if ($petId > 0) {
     try {
-        // Database configuration
-        $host = '127.0.0.1';
-        $dbname = 'adoptiondb';
-        $username = 'root';
-        $password = '';
-        
-        // Create PDO connection
-        $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $username, $password);
-        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        require_once __DIR__ . '/db.php';
         
         // Fetch specific pet from database
         $stmt = $pdo->prepare("SELECT petID, name, type, breed, age, price, details, imageDirectory FROM pets WHERE petID = :petId");

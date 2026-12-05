@@ -1,0 +1,46 @@
+<?php
+// ============================================
+// Jurassic Bark - single shared database connection
+//
+// Every script that needs the database starts with:
+//     require_once __DIR__ . '/db.php';
+//
+// - `$pdo`        : PDO connection (preferred for new code)
+// - `db_mysqli()` : mysqli connection (used by the existing mysqli scripts)
+//
+// Credentials come from config.php only - never hard-code them here.
+// ============================================
+
+require_once __DIR__ . '/config.php';
+
+date_default_timezone_set(APP_TIMEZONE);
+
+$pdo = new PDO(
+    'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4',
+    DB_USER,
+    DB_PASS,
+    [
+        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES   => false,
+    ]
+);
+
+// Shared mysqli connection for the existing mysqli-based scripts.
+// Returns a connected connection; on failure it answers with a generic
+// 500 JSON error and stops (same behaviour the scripts had inline).
+function db_mysqli(): mysqli
+{
+    static $conn = null;
+    if ($conn === null) {
+        $conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
+        if ($conn->connect_error) {
+            http_response_code(500);
+            header('Content-Type: application/json');
+            echo json_encode(['success' => false, 'message' => 'Database connection failed']);
+            exit;
+        }
+        $conn->set_charset('utf8mb4');
+    }
+    return $conn;
+}

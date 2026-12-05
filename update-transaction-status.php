@@ -1,6 +1,10 @@
 <?php
 header('Content-Type: application/json');
 
+require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/auth.php';
+require_admin();
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     echo json_encode([
@@ -65,18 +69,7 @@ if (!in_array($status, $allowedStatuses)) {
     exit;
 }
 
-$conn = new mysqli('127.0.0.1', 'root', '', 'adoptiondb', 3306);
-
-if ($conn->connect_error) {
-    http_response_code(500);
-    echo json_encode([
-        'success' => false,
-        'message' => 'Database connection failed'
-    ]);
-    exit;
-}
-
-$conn->set_charset('utf8mb4');
+$conn = db_mysqli();
 
 // Fetch transaction to know petId/userId
 $fetch = $conn->prepare('SELECT petId, userId FROM transactions WHERE transactionId = ?');

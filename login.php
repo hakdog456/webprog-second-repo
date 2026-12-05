@@ -1,13 +1,9 @@
 <?php
 session_start(); // Start session to store user info
 
-// Connect to MySQL
-$conn = new mysqli("localhost", "root", "", "adoptiondb");
+require_once __DIR__ . '/db.php';
 
-// Check connection
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
+$conn = db_mysqli();
 
 $error = ""; // Initialize error message
 
@@ -29,6 +25,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         // Verify password
         if (password_verify($password, $hashed_password)) {
+            // New session ID on privilege change (blocks session fixation:
+            // an attacker can't pre-plant a session id and wait for login)
+            session_regenerate_id(true);
+
             // Successful login
             $_SESSION['user_id'] = $id;
             $_SESSION['user_name'] = $name;

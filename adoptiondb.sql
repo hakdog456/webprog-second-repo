@@ -182,12 +182,13 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`userId`, `name`, `username`, `password`, `privilege`, `email`) VALUES
-(27, 'dustin', 'hakdog', '$2y$10$aN5zrbrFUktU9rkG/UIiPeqDWwZ.bS/wfLE2jxEvmK1.oPc2LEsw.', 'admin', 'dustingualberto7@gmail.com'),
-(28, 'kyran', 'kyky', '$2y$10$nVjpza/ERG5XdLRmH9VFyOriHOZHnvV4wRQqdSfYZYbmhOJ1qXyx2', 'admin', 'kyran@gmail.com'),
-(29, 'mennard', 'nardy', '$2y$10$qHZNKZqJmPW0LBk56MZ6vusxGfcfEn.SelxkkDBnZF4ry1tCWzhcK', 'user', 'nardy@gmail.com'),
-(32, 'chingchong', 'cheng', '$2y$10$daKG8dK6KjnMRZk.HLAAJeKz8ZheDIQRwmllGw1xyqWsoIyt01Pu2', 'user', 'cheng@gmail.com'),
-(33, 'hope', 'lovejoyhope', '$2y$10$cB0qt3RNZDDYsY3niRE62eReXCdwOTjp.wiS/LO/rJkjbeuf3H6dO', 'user', 'hope@gmail.com'),
-(34, 'carl', 'admin', '$2y$10$38VqNPl0mNcreQ6Hu0YbPuJP0AJj/7CsKuWg4ZKUNNAPLmQtCcUYS', 'user', 'carl@gmail.com');
+-- Demo accounts only. Real accounts (names, emails, password hashes)
+-- were removed before publishing this repo.
+--   admin  / Adopt123!   (admin)
+--   demo   / Adopt123!   (regular user)
+(27, 'Admin', 'admin', '$2y$12$Yl3iV7fqbJ1DXK7DArlskO/yfLAPEJxGzVleh5y/M6G5KEmk4ldjG', 'admin', 'admin@jurassicbark.example'),
+(28, 'Admin 2', 'admin2', '$2y$12$Yl3iV7fqbJ1DXK7DArlskO/yfLAPEJxGzVleh5y/M6G5KEmk4ldjG', 'admin', 'admin2@jurassicbark.example'),
+(29, 'Demo User', 'demo', '$2y$12$Yl3iV7fqbJ1DXK7DArlskO/yfLAPEJxGzVleh5y/M6G5KEmk4ldjG', 'user', 'demo@jurassicbark.example');
 
 --
 -- Indexes for dumped tables

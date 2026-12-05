@@ -4,6 +4,10 @@
 
 header('Content-Type: application/json');
 
+require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/auth.php';
+require_admin();
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     echo json_encode(['success' => false, 'message' => 'Invalid request method']);
     exit;
@@ -25,8 +29,12 @@ try {
     $price = floatval($_POST['price']);
     $details = $_POST['details']; // Already JSON string from client
     
-    // Handle image upload if new image provided
-    $imageDirectory = $_POST['currentImagePath'] ?? '';
+    // Existing image path comes from the DATABASE row, never from the
+    // client (a client-supplied path could delete arbitrary files).
+    $imgLookup = $pdo->prepare('SELECT imageDirectory FROM pets WHERE petID = ?');
+    $imgLookup->execute([$petId]);
+    $existingRow = $imgLookup->fetch();
+    $imageDirectory = $existingRow ? (string) ($existingRow['imageDirectory'] ?? '') : '';
     
     if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
         $uploadDir = 'images/homeImages/petPics/';
@@ -47,18 +55,18 @@ try {
         $targetPath = $uploadDir . $fileName;
         
         if (move_uploaded_file($_FILES['image']['tmp_name'], $targetPath)) {
-            // Delete old image if it exists
+            // Delete the old image, but only if it lives inside the upload dir
             if (!empty($imageDirectory) && file_exists($imageDirectory)) {
-                unlink($imageDirectory);
+                $realOld = realpath($imageDirectory);
+                $realDir = realpath($uploadDir);
+                if ($realOld && $realDir && strpos($realOld, $realDir) === 0) {
+                    unlink($realOld);
+                }
             }
             $imageDirectory = $targetPath;
         }
     }
 
-    // Database connection
-    $pdo = new PDO('mysql:host=127.0.0.1;dbname=adoptiondb;charset=utf8mb4', 'root', '');
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    
     // Update pet in database
     $stmt = $pdo->prepare('UPDATE pets SET name = ?, type = ?, breed = ?, age = ?, price = ?, details = ?, imageDirectory = ? WHERE petID = ?');
     $stmt->execute([$name, $type, $breed, $age, $price, $details, $imageDirectory, $petId]);

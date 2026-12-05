@@ -1,21 +1,17 @@
 <?php
 header('Content-Type: application/json');
 
-$mysqli = new mysqli('127.0.0.1', 'root', '', 'adoptiondb', 3306);
-if ($mysqli->connect_error) {
-    http_response_code(500);
-    echo json_encode(['error' => 'Database connection failed']);
-    exit;
-}
-$mysqli->set_charset('utf8mb4');
+require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/auth.php';
+require_user();
+
+$mysqli = db_mysqli();
 
 $action = $_GET['action'] ?? '';
 $petId = intval($_GET['petId'] ?? 0);
-$username = $_GET['username'] ?? '';
-$userId = intval($_GET['userId'] ?? 0);
-
-error_log('==== manage-liked-pet.php ====');
-error_log('Received params: action=' . $action . ', petId=' . $petId . ', username=' . $username . ', userId=' . $userId);
+// Likes always belong to the logged-in user - client-supplied
+// userId/username parameters are ignored.
+$userId = current_user_id();
 
 if (!$action || !$petId) {
     http_response_code(400);
@@ -23,29 +19,9 @@ if (!$action || !$petId) {
     exit;
 }
 
-// Resolve userId from username if provided
-if ($username && !$userId) {
-    error_log('Attempting to resolve userId from username: ' . $username);
-    $stmt = $mysqli->prepare("SELECT userId FROM users WHERE username = ?");
-    if ($stmt) {
-        $stmt->bind_param("s", $username);
-        $stmt->execute();
-        $result = $stmt->get_result();
-        if ($result && $result->num_rows > 0) {
-            $row = $result->fetch_assoc();
-            $userId = intval($row['userId']);
-            error_log('✅ Found userId: ' . $userId);
-        } else {
-            error_log('❌ Username not found in database');
-        }
-        $stmt->close();
-    }
-}
-
-error_log('Final userId: ' . $userId);
 if (!$userId) {
     http_response_code(400);
-    echo json_encode(['error' => 'Could not resolve userId']);
+    echo json_encode(['error' => 'Could not resolve user']);
     exit;
 }
 

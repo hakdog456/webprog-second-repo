@@ -4,10 +4,11 @@
 
 header('Content-Type: application/json');
 
+require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/auth.php';
+require_admin();
+
 try {
-    $pdo = new PDO('mysql:host=127.0.0.1;dbname=adoptiondb;charset=utf8mb4', 'root', '');
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    
     // Get all pets (including adopted ones)
     $stmt = $pdo->query('SELECT petID, name, type, breed, age, price, details, imageDirectory, adoptedById FROM pets ORDER BY petID DESC');
     $pets = $stmt->fetchAll(PDO::FETCH_ASSOC);

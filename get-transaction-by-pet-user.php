@@ -1,6 +1,10 @@
 <?php
 header('Content-Type: application/json');
 
+require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/auth.php';
+require_user();
+
 // Handle both GET and POST requests
 $data = null;
 
@@ -11,40 +15,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $data = $_GET;
 }
 
-// Validate required parameters
-if (!isset($data['petID']) || !isset($data['username'])) {
+// Validate required parameters. The username parameter is accepted for
+// backwards compatibility but IGNORED - identity always comes from the
+// login session so one user can never read another user's transactions.
+if (!isset($data['petID'])) {
     http_response_code(400);
     echo json_encode([
         'success' => false,
-        'message' => 'petID and username are required'
+        'message' => 'petID is required'
     ]);
     exit;
 }
 
 $petID = (int) $data['petID'];
-$username = trim($data['username']);
+$userId = current_user_id();
 
 // Connect to database
-$conn = new mysqli('127.0.0.1', 'root', '', 'adoptiondb', 3306);
+$conn = db_mysqli();
 
-if ($conn->connect_error) {
-    http_response_code(500);
-    echo json_encode([
-        'success' => false,
-        'message' => 'Database connection failed'
-    ]);
-    exit;
-}
-
-$conn->set_charset('utf8mb4');
-
-// Query to find transaction by petId and username (via userId -> users table)
+// Query to find the session user's transaction for this pet
 $stmt = $conn->prepare(
     'SELECT t.transactionId, t.petId, t.userId, t.userPayment, t.dateTimeCreated, 
             t.meetGreetDateTime, t.status, t.location, t.evaluation
      FROM transactions t
-     INNER JOIN users u ON t.userId = u.userId
-     WHERE t.petId = ? AND u.username = ?'
+     WHERE t.petId = ? AND t.userId = ?'
 );
 
 if (!$stmt) {
@@ -57,7 +51,7 @@ if (!$stmt) {
     exit;
 }
 
-$stmt->bind_param('is', $petID, $username);
+$stmt->bind_param('ii', $petID, $userId);
 
 if (!$stmt->execute()) {
     http_response_code(500);
