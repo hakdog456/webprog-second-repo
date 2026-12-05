@@ -654,9 +654,10 @@
         };
 
         const handleLogout = () => {
+            // Server-side session destroy (localStorage cache cleared too)
             localStorage.removeItem('username');
             localStorage.removeItem('jurassicBark_user');
-            window.location.href = 'login.php';
+            window.location.href = 'logout.php';
         };
 
         // Load default dataset when page loads

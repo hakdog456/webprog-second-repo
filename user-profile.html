@@ -875,8 +875,9 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
   function logout() {
+    // Server-side session destroy (localStorage cache cleared too)
     localStorage.removeItem('jurassicBark_user');
-    window.location.href = 'login.php';
+    window.location.href = 'logout.php';
   }
 
 </script>

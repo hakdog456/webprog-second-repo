@@ -1,6 +1,17 @@
 // Fetch pets from ourAnimals.php and render dynamically
 let allPets = [];
 
+// Escape HTML so a pet name/breed containing markup can never inject
+// script into the page (stored XSS via the admin pet form).
+function escapeHtml(value) {
+	return String(value ?? '')
+		.replaceAll('&', '&amp;')
+		.replaceAll('<', '&lt;')
+		.replaceAll('>', '&gt;')
+		.replaceAll('"', '&quot;')
+		.replaceAll("'", '&#39;');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
 	const petsList = document.getElementById('petsList');
 	const searchBar = document.querySelector('.searchBar');
@@ -56,12 +67,12 @@ document.addEventListener('DOMContentLoaded', () => {
 			petCard.innerHTML = `
 				<div class="petCardBg"></div>
 				<div class="petPicCon">
-					<img src="${pet.imageDirectory}" alt="${pet.name}">
+					<img src="${escapeHtml(pet.imageDirectory)}" alt="${escapeHtml(pet.name)}">
 				</div>
 				<div class="petDetails">
-					<p class="petName">${pet.name}</p>
-					<p class="petGender">${gender}</p>
-					<p class="petType">${pet.breed}, ${ageText}</p>
+					<p class="petName">${escapeHtml(pet.name)}</p>
+					<p class="petGender">${escapeHtml(gender)}</p>
+					<p class="petType">${escapeHtml(pet.breed)}, ${escapeHtml(ageText)}</p>
 				</div>
 				<div class="buttons">
 					<img class="heartBtn" src="images/ourAnimalsImages/heart icon.svg" alt="">
