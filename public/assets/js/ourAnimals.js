@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				</div>
 				<div class="buttons">
 					<img class="heartBtn" role="button" tabindex="0" aria-pressed="false" aria-label="Like ${escapeHtml(pet.name)}" src="/assets/images/ourAnimalsImages/heart icon.svg" alt="">
-					<a href="petDetails.php">
+					<a href="petDetails.php?petId=${Number(pet.petId || pet.petID)}">
 						<div class="knowMoreBtn"><p>Know More</p></div>
 					</a>
 				</div>
@@ -141,13 +141,12 @@ document.addEventListener('DOMContentLoaded', () => {
 				// Check if pet is already liked
 				checkIfLiked(pet, heartBtn);
 			}
-			// Know More button click
+			// Know More button click — the anchor href already carries ?petId=N;
+			// this just remembers the id as a fallback for pages that read it.
 			const knowMoreBtn = petCard.querySelector('.knowMoreBtn');
 			if (knowMoreBtn) {
-				knowMoreBtn.addEventListener('click', (e) => {
-					e.preventDefault();
-					localStorage.setItem('petID', pet.petId || pet.petID || pet.petID);
-					window.location.href = 'petDetails.php';
+				knowMoreBtn.addEventListener('click', () => {
+					localStorage.setItem('petID', String(pet.petId || pet.petID || ''));
 				});
 			}
 			petsList.appendChild(petCard);

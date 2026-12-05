@@ -1,6 +1,7 @@
 (() => {
-	// Get petID and username from localStorage
-	let petID = localStorage.getItem('petID');
+	// Get petID from the URL query (?petId=N) first, then localStorage
+	const qs = new URLSearchParams(window.location.search);
+	let petID = qs.get('petId') || qs.get('petID') || localStorage.getItem('petID');
 	let username = localStorage.getItem('username');
 	
 	// If username not found, try to get it from jurassicBark_user JSON
@@ -19,15 +20,18 @@
 	
 	console.log('[user-stage-router] init', { petID, username });
 
-	// If either is missing, redirect to application page as default
-	if (!petID || !username) {
-		window.location.href = 'user-application-page.php';
-		console.warn('Missing petID or username in localStorage, redirecting to application page');
+	// Get current page filename
+	const currentPage = window.location.pathname.split('/').pop() || 'index.php';
+
+	// If either is missing, redirect to application page as default.
+	// Keep the query string so a ?petId=N deep link survives the redirect.
+	// Never redirect if we're already ON the application page — that loops.
+	if ((!petID || !username) && currentPage !== 'user-application-page.php') {
+		window.location.href = 'user-application-page.php' + (petID ? `?petId=${petID}` : window.location.search);
+		console.warn('Missing petID or username, redirecting to application page');
 		return;
 	}
 
-	// Get current page filename
-	const currentPage = window.location.pathname.split('/').pop() || 'index.php';
 	console.log('[user-stage-router] currentPage', currentPage);
 
 	// Fetch the transaction data from the backend

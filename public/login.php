@@ -624,9 +624,18 @@ $conn->close();
         };
         
         localStorage.setItem('jurassicBark_user', JSON.stringify(userData));
-        
-        // Redirect after storing
-        window.location.href = 'index.php';
+
+        // Redirect after storing. If the user was sent here from a pet page
+        // (pendingPetId saved by petDetails.js), continue that application
+        // instead of dumping them on the homepage.
+        const pendingPetId = localStorage.getItem('pendingPetId');
+        if (pendingPetId && !Number.isNaN(Number(pendingPetId))) {
+            localStorage.removeItem('pendingPetId');
+            localStorage.setItem('petID', pendingPetId);
+            window.location.href = 'user-application-page.php?petId=' + Number(pendingPetId);
+        } else {
+            window.location.href = 'index.php';
+        }
     </script>
     <?php 
         unset($_SESSION['login_success']); // Clear the flag

@@ -1,6 +1,7 @@
 <?php
-// Get pet ID from URL
-$petId = isset($_GET['id']) ? intval($_GET['id']) : 0;
+// Get pet ID from URL. The site links here with ?petId=N (ourAnimals cards,
+// admin data-overview); accept the legacy ?id=N too.
+$petId = intval($_GET['petId'] ?? $_GET['id'] ?? 0);
 
 // Database connection and pet fetching
 $pet = null;

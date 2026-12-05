@@ -1,9 +1,11 @@
 (() => {
 	console.log('==== load-pet-header.js ====');
 	
-	// Get petID from localStorage
-	let petID = localStorage.getItem('petID');
-	console.log('petID from localStorage:', petID);
+	// Get petID from the URL query (?petId=N) first, then localStorage
+	let petID = new URLSearchParams(window.location.search).get('petId')
+		|| new URLSearchParams(window.location.search).get('petID')
+		|| localStorage.getItem('petID');
+	console.log('petID resolved:', petID);
 	
 	if (!petID) {
 		console.error('❌ No petID found in localStorage');
