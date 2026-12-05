@@ -119,6 +119,10 @@ body{
 
 .ourStoryImg{
     position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 42%;
+    height: auto;
     mix-blend-mode: overlay;
     align-self: flex-end;
     z-index: -1;
