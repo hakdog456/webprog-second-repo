@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="assets/css/global-application-styles.css">
+    <link rel="stylesheet" href="assets/css/global-application-styles.css?v=<?php echo filemtime(__DIR__ . '/assets/css/global-application-styles.css'); ?>">
     <title>Payment - Bark Twain Adoption</title>
-    <link rel="stylesheet" href="assets/css/globalFooterNav.css">
+    <link rel="stylesheet" href="assets/css/globalFooterNav.css?v=<?php echo filemtime(__DIR__ . '/assets/css/globalFooterNav.css'); ?>">
     
-    <script defer src="assets/js/global.js"></script>
-    <script defer src="assets/js/load-pet-header.js"></script>
-    <script defer src="assets/js/user-stage-router.js"></script>
+    <script defer src="assets/js/global.js?v=<?php echo filemtime(__DIR__ . '/assets/js/global.js'); ?>"></script>
+    <script defer src="assets/js/load-pet-header.js?v=<?php echo filemtime(__DIR__ . '/assets/js/load-pet-header.js'); ?>"></script>
+    <script defer src="assets/js/user-stage-router.js?v=<?php echo filemtime(__DIR__ . '/assets/js/user-stage-router.js'); ?>"></script>
 
     <style>
 

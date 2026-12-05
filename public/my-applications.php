@@ -66,9 +66,9 @@ function escape(string $v): string
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jurassic Bark | My Applications</title>
-    <link rel="stylesheet" href="assets/css/global-application-styles.css">
-    <link rel="stylesheet" href="assets/css/globalFooterNav.css">
-    <script defer src="assets/js/global.js"></script>
+    <link rel="stylesheet" href="assets/css/global-application-styles.css?v=<?php echo filemtime(__DIR__ . '/assets/css/global-application-styles.css'); ?>">
+    <link rel="stylesheet" href="assets/css/globalFooterNav.css?v=<?php echo filemtime(__DIR__ . '/assets/css/globalFooterNav.css'); ?>">
+    <script defer src="assets/js/global.js?v=<?php echo filemtime(__DIR__ . '/assets/js/global.js'); ?>"></script>
     <style>
         body {
             font-family: 'Chakra Petch', sans-serif;

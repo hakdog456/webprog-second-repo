@@ -8,10 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&family=Slackey&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/faqs.css">
-  <link rel="stylesheet" href="assets/css/globalFooterNav.css">
-  <script defer src="assets/js/global.js"></script>
-  <script defer src="assets/js/adminNavRedirect.js"></script>
+  <link rel="stylesheet" href="assets/css/faqs.css?v=<?php echo filemtime(__DIR__ . '/assets/css/faqs.css'); ?>">
+  <link rel="stylesheet" href="assets/css/globalFooterNav.css?v=<?php echo filemtime(__DIR__ . '/assets/css/globalFooterNav.css'); ?>">
+  <script defer src="assets/js/global.js?v=<?php echo filemtime(__DIR__ . '/assets/js/global.js'); ?>"></script>
+  <script defer src="assets/js/adminNavRedirect.js?v=<?php echo filemtime(__DIR__ . '/assets/js/adminNavRedirect.js'); ?>"></script>
 </head>
 
 <body>

@@ -28,12 +28,12 @@ if (isset($_GET['json'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jurassic Bark | Animals List</title>
-    <link rel="stylesheet" href="assets/css/ourAnimals.css">
-    <link rel="stylesheet" href="assets/css/global-application-styles.css">
-    <link rel="stylesheet" href="assets/css/globalFooterNav.css">
-    <script defer src="assets/js/ourAnimals.js"></script>
-    <script defer src="assets/js/global.js"></script>
-    <script defer src="assets/js/adminNavRedirect.js"></script>
+    <link rel="stylesheet" href="assets/css/ourAnimals.css?v=<?php echo filemtime(__DIR__ . '/assets/css/ourAnimals.css'); ?>">
+    <link rel="stylesheet" href="assets/css/global-application-styles.css?v=<?php echo filemtime(__DIR__ . '/assets/css/global-application-styles.css'); ?>">
+    <link rel="stylesheet" href="assets/css/globalFooterNav.css?v=<?php echo filemtime(__DIR__ . '/assets/css/globalFooterNav.css'); ?>">
+    <script defer src="assets/js/ourAnimals.js?v=<?php echo filemtime(__DIR__ . '/assets/js/ourAnimals.js'); ?>"></script>
+    <script defer src="assets/js/global.js?v=<?php echo filemtime(__DIR__ . '/assets/js/global.js'); ?>"></script>
+    <script defer src="assets/js/adminNavRedirect.js?v=<?php echo filemtime(__DIR__ . '/assets/js/adminNavRedirect.js'); ?>"></script>
 </head>
 <body>
     <div id="petsData" data-pets='<?php echo htmlspecialchars(json_encode($pets, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8'); ?>' hidden></div>

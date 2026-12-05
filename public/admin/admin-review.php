@@ -6,11 +6,11 @@
     <title>Jurassic Bark - Admin Review</title>
     <link rel="stylesheet" href="../assets/css/global-application-styles.css\">
     <link rel="stylesheet" href="../assets/css/globalFooterNav.css\">
-    <script defer src="../assets/js/global.js"></script>
-    <script async src="../assets/js/check-if-admin.js"></script>
-    <script defer src="../assets/js/admin-stage-router.js"></script>
-        <script defer src="../assets/js/admin-review.js"></script>
-            <script defer src="../assets/js/load-pet-header.js"></script>
+    <script defer src="../assets/js/global.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/global.js'); ?>"></script>
+    <script async src="../assets/js/check-if-admin.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/check-if-admin.js'); ?>"></script>
+    <script defer src="../assets/js/admin-stage-router.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/admin-stage-router.js'); ?>"></script>
+        <script defer src="../assets/js/admin-review.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/admin-review.js'); ?>"></script>
+            <script defer src="../assets/js/load-pet-header.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/load-pet-header.js'); ?>"></script>
 
 
     <style>

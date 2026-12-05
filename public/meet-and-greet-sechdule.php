@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="assets/css/global-application-styles.css">
-    <script async src="assets/js/check-if-admin.js"></script>
-    <script defer src="assets/js/admin-stage-router.js"></script>
-        <script defer src="assets/js/load-pet-header.js"></script>
+    <link rel="stylesheet" href="assets/css/global-application-styles.css?v=<?php echo filemtime(__DIR__ . '/assets/css/global-application-styles.css'); ?>">
+    <script async src="assets/js/check-if-admin.js?v=<?php echo filemtime(__DIR__ . '/assets/js/check-if-admin.js'); ?>"></script>
+    <script defer src="assets/js/admin-stage-router.js?v=<?php echo filemtime(__DIR__ . '/assets/js/admin-stage-router.js'); ?>"></script>
+        <script defer src="assets/js/load-pet-header.js?v=<?php echo filemtime(__DIR__ . '/assets/js/load-pet-header.js'); ?>"></script>
 
     <title>Meet and Greet - Bark Twain</title>
     <style>
@@ -196,9 +196,9 @@
             }
 
     </style>
-    <link rel="stylesheet" href="assets/css/globalFooterNav.css">
-    <script defer src="assets/js/global.js"></script>
-    <script defer src="assets/js/meet-and-greet-schedule.js"></script>
+    <link rel="stylesheet" href="assets/css/globalFooterNav.css?v=<?php echo filemtime(__DIR__ . '/assets/css/globalFooterNav.css'); ?>">
+    <script defer src="assets/js/global.js?v=<?php echo filemtime(__DIR__ . '/assets/js/global.js'); ?>"></script>
+    <script defer src="assets/js/meet-and-greet-schedule.js?v=<?php echo filemtime(__DIR__ . '/assets/js/meet-and-greet-schedule.js'); ?>"></script>
 </head>
 <body>
 

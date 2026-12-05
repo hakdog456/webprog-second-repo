@@ -59,15 +59,15 @@ $ageText = $pet ? ($pet['age'] > 1 ? $pet['age'] . ' years old' : $pet['age'] . 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jurassic Bark | <?php echo $pet ? htmlspecialchars($pet['name']) : 'Pet Detail'; ?></title>
-    <link rel="stylesheet" href="assets/css/petDetails.css">
-    <link rel="stylesheet" href="assets/css/global-application-styles.css">
-    <link rel="stylesheet" href="assets/css/globalFooterNav.css">
-    <script defer src="assets/js/petDetails.js"></script>
-    <script defer src="assets/js/global.js"></script>
+    <link rel="stylesheet" href="assets/css/petDetails.css?v=<?php echo filemtime(__DIR__ . '/assets/css/petDetails.css'); ?>">
+    <link rel="stylesheet" href="assets/css/global-application-styles.css?v=<?php echo filemtime(__DIR__ . '/assets/css/global-application-styles.css'); ?>">
+    <link rel="stylesheet" href="assets/css/globalFooterNav.css?v=<?php echo filemtime(__DIR__ . '/assets/css/globalFooterNav.css'); ?>">
+    <script defer src="assets/js/petDetails.js?v=<?php echo filemtime(__DIR__ . '/assets/js/petDetails.js'); ?>"></script>
+    <script defer src="assets/js/global.js?v=<?php echo filemtime(__DIR__ . '/assets/js/global.js'); ?>"></script>
 </head>
 <body>
 
-<?php $showUserProfileLink = false; include __DIR__ . '/../includes/partials/nav.php'; ?>
+<?php include __DIR__ . '/../includes/partials/nav.php'; ?>
     
 
     

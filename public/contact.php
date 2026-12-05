@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jurassic Bark | Contact Us</title>
-    <link rel="stylesheet" href="assets/css/contact.css" />
-    <script defer src="assets/js/adminNavRedirect.js"></script>
+    <link rel="stylesheet" href="assets/css/contact.css?v=<?php echo filemtime(__DIR__ . '/assets/css/contact.css'); ?>" />
+    <script defer src="assets/js/adminNavRedirect.js?v=<?php echo filemtime(__DIR__ . '/assets/js/adminNavRedirect.js'); ?>"></script>
     <script
       src="https://kit.fontawesome.com/a2e0ad8c1a.js"
       crossorigin="anonymous"
@@ -14,8 +14,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Slackey&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/globalFooterNav.css" />
-    <script defer src="assets/js/global.js"></script>
+    <link rel="stylesheet" href="assets/css/globalFooterNav.css?v=<?php echo filemtime(__DIR__ . '/assets/css/globalFooterNav.css'); ?>" />
+    <script defer src="assets/js/global.js?v=<?php echo filemtime(__DIR__ . '/assets/js/global.js'); ?>"></script>
   </head>
   <body>
     <?php include __DIR__ . '/../includes/partials/nav.php'; ?>
