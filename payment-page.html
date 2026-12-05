@@ -11,7 +11,7 @@
         <script defer src="load-pet-header.js"></script>
 
 
-    <title>Payment - Bark Twain Adoption</title>
+    <title>Payment - Jurassic Bark</title>
     <style>
 
                 body{
@@ -367,6 +367,13 @@
         </div>
 
         <div class="payment-container">
+            <!-- Sandbox notice: no real payment gateway is wired up. The
+                 amount is taken from the database and the transaction is
+                 marked Paid locally. Remove this notice only when a real
+                 gateway (with keys kept OUT of the repo) is integrated. -->
+            <div class="sandbox-notice" role="note" style="background:#fff4d6; border:1px solid #e0b400; color:#6b5300; padding:10px 14px; border-radius:8px; margin-bottom:18px; font-size:14px; text-align:center;">
+                <strong>Test mode</strong> — this is a demo checkout. No real payment is processed and no card details are stored or sent anywhere.
+            </div>
             <h3 class="section-title">Payment Method</h3>
             
             <div class="payment-methods">

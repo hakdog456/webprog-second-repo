@@ -19,3 +19,10 @@ define('DB_PASS', '');          // InfinityFree: your assigned database password
 
 // --- Site behaviour ---
 define('APP_TIMEZONE', 'Asia/Manila'); // used for scheduling validation and date math
+
+// --- Payments ---
+// 'sandbox' = demo checkout: no gateway, amount comes from the DB,
+//             transaction is marked Paid locally (what this project uses).
+// No real gateway keys (Stripe/PayPal/GCash/etc.) belong in this repo.
+// When you integrate one, keep its keys in config.php (git-ignored).
+define('PAYMENT_MODE', 'sandbox');

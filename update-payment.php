@@ -26,6 +26,18 @@ if (!is_array($payload)) {
     exit;
 }
 
+// Payments are demo-only (see config.example.php). This guard makes sure a
+// real gateway can never be half-configured: until PAYMENT_MODE changes,
+// no endpoint pretends to take real money.
+if (!defined('PAYMENT_MODE') || PAYMENT_MODE !== 'sandbox') {
+    http_response_code(501);
+    echo json_encode([
+        'success' => false,
+        'message' => 'Real payments are not configured on this deployment.'
+    ]);
+    exit;
+}
+
 $transactionId = isset($payload['transactionId']) ? (int) $payload['transactionId'] : 0;
 $total = trim($payload['total'] ?? '');
 
