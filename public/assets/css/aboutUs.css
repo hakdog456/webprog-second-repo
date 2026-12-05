@@ -30,6 +30,7 @@ body {
 img, picture, video, canvas, svg {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 
 /* 7. Inherit fonts for form controls */
@@ -223,6 +224,12 @@ body{
     border-radius: 100px;
     margin-top: 27px;
     overflow: hidden;
+}
+
+.profile img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .details{

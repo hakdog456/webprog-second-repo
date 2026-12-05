@@ -139,7 +139,8 @@ a{
   position: absolute;
   /* border: 2px solid red; */
   width: 100%;
-  height: 217px;
+  height: auto;
+  min-height: 217px;
   display: grid;
   grid-template-columns: 4fr 1fr 1.5fr 2fr;
   color: var(--bgColor);
