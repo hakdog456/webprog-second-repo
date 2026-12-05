@@ -26,6 +26,9 @@
             <p> <a href="<?php echo htmlspecialchars($navOurAnimalsHref ?? 'ourAnimals.php'); ?>">Our Animals</a></p>
             <p><a href="contact.php">Contact Us</a></p>
             <p><a href="faqs.php">FAQs</a></p>
+            <?php if (current_user_id() !== 0): ?>
+            <p><a href="my-applications.php">My Applications</a></p>
+            <?php endif; ?>
         </div>
         <div class="navControls">
 
