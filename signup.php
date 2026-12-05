@@ -36,7 +36,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if ($conn->errno == 1062) {
             echo "<script>alert('Username or email already exists.'); window.history.back();</script>";
         } else {
-            echo "Error: " . $conn->error;
+            // Never echo raw SQL errors to the page
+            echo "<script>alert('Could not create account. Please try again.'); window.history.back();</script>";
         }
     }
 

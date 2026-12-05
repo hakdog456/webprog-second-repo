@@ -152,6 +152,7 @@
         }
     </style>
     <script defer src="global.js"></script>
+    <script defer src="check-if-admin.js"></script>
 </head>
 <body>
 
@@ -249,6 +250,13 @@
     <script>
         let allPets = [];
 
+        // Load the CSRF token once; deletePet sends it with every POST.
+        // The server refuses delete-pet.php calls without it.
+        fetch('csrf-token.php')
+            .then(r => r.json())
+            .then(data => { window.__csrfToken = data.token; })
+            .catch(() => {});
+
         document.addEventListener('DOMContentLoaded', () => {
             const petsList = document.getElementById('petsList');
             const searchBar = document.querySelector('.searchBar');
@@ -345,7 +353,7 @@
             fetch('delete-pet.php', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ petId: petId })
+                body: JSON.stringify({ petId: petId, csrfToken: window.__csrfToken || '' })
             })
             .then(res => res.json())
             .then(data => {

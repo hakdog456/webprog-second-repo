@@ -15,6 +15,13 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $input = json_decode(file_get_contents('php://input'), true);
 
+// CSRF: reject POSTs that don't carry the session token
+if (!csrf_ok($input['csrfToken'] ?? null)) {
+    http_response_code(403);
+    echo json_encode(['success' => false, 'message' => 'Invalid or missing security token. Reload the page and try again.']);
+    exit;
+}
+
 if (!isset($input['petId'])) {
     echo json_encode(['success' => false, 'message' => 'No pet ID provided']);
     exit;

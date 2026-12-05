@@ -249,6 +249,7 @@
         }
     </style>
     <script defer src="global.js"></script>
+    <script defer src="check-if-admin.js"></script>
 </head>
 <body>
 
@@ -301,6 +302,7 @@
         <h1 class="formTitle">Update Animal</h1>
         
         <form id="updateAnimalForm" class="formContent">
+            <input type="hidden" id="csrfToken" name="csrf_token" value="">
             <input type="hidden" id="petId" name="petId">
             <input type="hidden" id="currentImagePath" name="currentImagePath">
             
@@ -439,6 +441,15 @@
     <script>
         let imageChanged = false;
 
+        // Load the CSRF token from the server and put it in the form.
+        // The server refuses update-pet.php POSTs without it.
+        fetch('csrf-token.php')
+            .then(r => r.json())
+            .then(data => {
+                document.getElementById('csrfToken').value = data.token;
+            })
+            .catch(() => {});
+
         // Load pet data on page load
         document.addEventListener('DOMContentLoaded', async () => {
             const urlParams = new URLSearchParams(window.location.search);
@@ -545,6 +556,9 @@
                 personality: document.getElementById('personality').value || null
             };
             formData.append('details', JSON.stringify(details));
+
+            // CSRF token from the hidden field (server rejects POSTs without it)
+            formData.append('csrf_token', document.getElementById('csrfToken').value);
 
             try {
                 const response = await fetch('update-pet.php', {

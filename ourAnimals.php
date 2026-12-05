@@ -3,13 +3,18 @@ if (isset($_GET['json'])) {
     require_once __DIR__ . '/db.php';
     $mysqli = db_mysqli();
     $result = $mysqli->query('SELECT petID AS petId, name, type, breed, age, price, details, imageDirectory FROM pets WHERE adoptedById IS NULL ORDER BY petID DESC');
-    $pets = [];
-    if ($result) {
-        while ($row = $result->fetch_assoc()) {
-            $pets[] = $row;
-        }
-        $result->free();
+    if (!$result) {
+        // Server error - never echo mysqli error text to the browser
+        http_response_code(500);
+        header('Content-Type: application/json');
+        echo json_encode(['error' => 'Could not load pets.']);
+        exit;
     }
+    $pets = [];
+    while ($row = $result->fetch_assoc()) {
+        $pets[] = $row;
+    }
+    $result->free();
     header('Content-Type: application/json');
     echo json_encode($pets);
     exit;

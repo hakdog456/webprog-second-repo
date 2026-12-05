@@ -13,6 +13,13 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+// CSRF: reject POSTs that don't carry the session token
+if (!csrf_ok($_POST['csrf_token'] ?? null)) {
+    http_response_code(403);
+    echo json_encode(['success' => false, 'message' => 'Invalid or missing security token. Reload the page and try again.']);
+    exit;
+}
+
 try {
     // Validate required fields
     if (empty($_POST['name']) || empty($_POST['breed']) || empty($_POST['age']) || 

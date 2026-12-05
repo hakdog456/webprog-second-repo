@@ -22,7 +22,8 @@ if ($petId > 0) {
         }
         
     } catch (PDOException $e) {
-        $error = "Database error: " . $e->getMessage();
+        // Generic message; the real error stays in the server log
+        $error = "We couldn't load this pet's details right now.";
     }
 } else {
     $error = "Invalid pet ID.";

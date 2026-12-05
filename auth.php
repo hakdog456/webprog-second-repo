@@ -103,3 +103,21 @@ function require_admin_page(): void
         exit;
     }
 }
+
+// --- CSRF protection ---------------------------------------------------
+// A token stored in the session, rendered into admin forms. The server
+// rejects any state-changing POST that doesn't carry it, so a third-party
+// site can't make the admin's browser submit forms on their behalf.
+
+function csrf_token(): string
+{
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_token'];
+}
+
+function csrf_ok(?string $token): bool
+{
+    return is_string($token) && $token !== '' && hash_equals($_SESSION['csrf_token'] ?? '', $token);
+}
