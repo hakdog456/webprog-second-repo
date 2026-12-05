@@ -15,6 +15,8 @@ try {
     
     echo json_encode(['success' => true, 'pets' => $pets]);
 } catch (PDOException $e) {
-    echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+    error_log('[jurassic-bark] DB error in get-all-pets-admin.php: ' . $e->getMessage());
+    http_response_code(500);
+    echo json_encode(['success' => false, 'message' => 'A server error occurred. Please try again later.']);
 }
 ?>

@@ -49,6 +49,37 @@ if (!$meetGreetDateTime || !$location) {
     exit;
 }
 
+// The schedule page sends "YYYY-MM-DD HH:MM:SS"; anything else is rejected
+// instead of being silently stored as garbage in the DB.
+$dt = DateTime::createFromFormat('Y-m-d H:i:s', $meetGreetDateTime);
+if (!$dt || $dt->format('Y-m-d H:i:s') !== $meetGreetDateTime) {
+    http_response_code(422);
+    echo json_encode([
+        'success' => false,
+        'message' => 'meetGreetDateTime must be in YYYY-MM-DD HH:MM:SS format'
+    ]);
+    exit;
+}
+
+// No scheduling meet & greets in the past (5-minute slack absorbs clock skew)
+if ($dt->getTimestamp() < time() - 300) {
+    http_response_code(422);
+    echo json_encode([
+        'success' => false,
+        'message' => 'Meet and greet date/time cannot be in the past'
+    ]);
+    exit;
+}
+
+if (mb_strlen($location) > 300) {
+    http_response_code(422);
+    echo json_encode([
+        'success' => false,
+        'message' => 'Location is too long (max 300 characters)'
+    ]);
+    exit;
+}
+
 $conn = db_mysqli();
 
 // First, fetch the current evaluation JSON (and owner, for the permission check)

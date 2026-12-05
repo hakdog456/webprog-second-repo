@@ -57,7 +57,7 @@ $ageText = $pet ? ($pet['age'] > 1 ? $pet['age'] . ' years old' : $pet['age'] . 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jurrasic Bark | <?php echo $pet ? htmlspecialchars($pet['name']) : 'Pet Detail'; ?></title>
+    <title>Jurassic Bark | <?php echo $pet ? htmlspecialchars($pet['name']) : 'Pet Detail'; ?></title>
     <link rel="stylesheet" href="petDetails.css">
     <link rel="stylesheet" href="global-application-styles.css">
     <link rel="stylesheet" href="globalFooterNav.css">
@@ -81,7 +81,7 @@ $ageText = $pet ? ($pet['age'] > 1 ? $pet['age'] . ' years old' : $pet['age'] . 
             <img src="images/homeImages/Jurassic Bark.webp" alt="">
         </div>
         <div class="mainNav">
-            <p><a href="index.html">Home</a></p>
+            <p><a href="index.php">Home</a></p>
             <p> <a href="aboutUs.html">About Us</a></p>
             <p> <a href="ourAnimals.php">Our Animals</a></p>
             <p><a href="contact.html">Contact Us</a></p>
@@ -105,7 +105,7 @@ $ageText = $pet ? ($pet['age'] > 1 ? $pet['age'] . ' years old' : $pet['age'] . 
 
     <div class="navMobileSlide">
         <div class="navItem">
-            <a href="index.html"><p>HOME</p></a>
+            <a href="index.php"><p>HOME</p></a>
         </div>
         
         <div class="navItem">
@@ -150,21 +150,21 @@ $ageText = $pet ? ($pet['age'] > 1 ? $pet['age'] . ' years old' : $pet['age'] . 
         <div class="petContent">
             <div class="petText">
                 <p class="name"><?php echo htmlspecialchars($pet['name']); ?></p>
-                <p class="details">
+                <div class="details">
                     <p class="petTypeText" style="text-align: center" >
                         <?php echo htmlspecialchars($pet['breed']); ?> | <?php echo $ageText; ?> | <?php echo htmlspecialchars($gender); ?>
                     </p>
                     <br>
-                    Coat Length: <?php echo htmlspecialchars($coatLength); ?> <br> 
+                    Coat Length: <?php echo htmlspecialchars($coatLength); ?> <br>
                     Color: <?php echo htmlspecialchars($color); ?> <br>
-                    Vaccinated: <?php echo htmlspecialchars($vaccinated); ?> <br> 
+                    Vaccinated: <?php echo htmlspecialchars($vaccinated); ?> <br>
                     Neutered/Spayed: <?php echo htmlspecialchars($neutered); ?>
                     <br><br>
                     <?php echo htmlspecialchars($personality); ?>
                     <br><br>
                     Adoption Fee: ₱<?php echo number_format($pet['price'], 2); ?>
-                </p>
-            </div>  
+                </div>
+            </div>
 
             <div class="petControls">
                 <img class="heartIcon" src="images/ourAnimalsImages/heart icon.svg" alt="">

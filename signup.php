@@ -6,12 +6,33 @@ $conn = db_mysqli();
 // If form submitted
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
-    $name = $_POST["name"];
-    $username = $_POST["username"];
-    $email = $_POST["email"];
-    $password = $_POST["password"];
-    $confirm_password = $_POST["confirm_password"];
+    $name = trim($_POST["name"] ?? '');
+    $username = trim($_POST["username"] ?? '');
+    $email = trim($_POST["email"] ?? '');
+    $password = $_POST["password"] ?? '';
+    $confirm_password = $_POST["confirm_password"] ?? '';
 
+    // Server-side validation so junk never reaches the DB
+    if ($name === '' || $username === '' || $email === '' || $password === '') {
+        echo "<script>alert('All fields are required.'); window.history.back();</script>";
+        exit;
+    }
+
+    // Usernames: letters, numbers, dot, underscore only, 3-30 chars
+    if (!preg_match('/^[A-Za-z0-9._]{3,30}$/', $username)) {
+        echo "<script>alert('Username must be 3-30 characters (letters, numbers, dot or underscore only).'); window.history.back();</script>";
+        exit;
+    }
+
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 100) {
+        echo "<script>alert('Please enter a valid email address.'); window.history.back();</script>";
+        exit;
+    }
+
+    if (mb_strlen($password) < 8) {
+        echo "<script>alert('Password must be at least 8 characters.'); window.history.back();</script>";
+        exit;
+    }
 
     // Check if passwords match
     if ($password !== $confirm_password) {

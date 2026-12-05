@@ -284,9 +284,9 @@
         </div>
             
         <div class="foot2" style="display: flex; padding-top: 0; flex-direction: column;">
-            <a href="index.html">Home</a>
+            <a href="index.php">Home</a>
             <a href="aboutUs.html">About Us</a>
-            <a href="ourAnimals.html">
+            <a href="ourAnimals.php">
             Our Animals
             </a>
             <a href="contact.html">

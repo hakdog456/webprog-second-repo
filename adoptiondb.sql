@@ -147,7 +147,7 @@ CREATE TABLE `transactions` (
   `userId` int(11) NOT NULL,
   `userPayment` double NOT NULL,
   `dateTimeCreated` datetime NOT NULL DEFAULT current_timestamp(),
-  `meetGreetDateTime` datetime NOT NULL,
+  `meetGreetDateTime` datetime DEFAULT NULL,
   `status` varchar(50) NOT NULL,
   `location` text NOT NULL,
   `evaluation` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`evaluation`))
@@ -174,7 +174,7 @@ CREATE TABLE `users` (
   `username` varchar(50) NOT NULL,
   `password` varchar(255) NOT NULL,
   `privilege` varchar(50) NOT NULL,
-  `email` varchar(50) NOT NULL
+  `email` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --

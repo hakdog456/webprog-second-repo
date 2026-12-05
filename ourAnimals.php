@@ -25,7 +25,7 @@ if (isset($_GET['json'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jurrasic Bark | Animals List</title>
+    <title>Jurassic Bark | Animals List</title>
     <link rel="stylesheet" href="ourAnimals.css">
     <link rel="stylesheet" href="global-application-styles.css">
     <link rel="stylesheet" href="globalFooterNav.css">
@@ -50,9 +50,9 @@ if (isset($_GET['json'])) {
             <img src="images/homeImages/Jurassic Bark.webp" alt="">
         </div>
         <div class="mainNav">
-            <p><a href="index.html">Home</a></p>
+            <p><a href="index.php">Home</a></p>
             <p> <a href="aboutUs.html">About Us</a></p>
-            <p> <a href="ourAnimals.html">Our Animals</a></p>
+            <p> <a href="ourAnimals.php">Our Animals</a></p>
             <p><a href="contact.html">Contact Us</a></p>
             <p><a href="faqs.html">FAQs</a></p>
         </div>
@@ -76,7 +76,7 @@ if (isset($_GET['json'])) {
 
     <div class="navMobileSlide">
         <div class="navItem">
-            <a href="index.html"><p>HOME</p></a>
+            <a href="index.php"><p>HOME</p></a>
         </div>
         
         <div class="navItem">
@@ -99,7 +99,7 @@ if (isset($_GET['json'])) {
 
     <div class="searchBarSection">
         <div class="searchBar">
-            <img src="images\ourAnimalsImages\search.svg" alt="">
+            <img src="images/ourAnimalsImages/search.svg" alt="">
         </div>
     </div>
 
