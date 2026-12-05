@@ -135,14 +135,19 @@ $stmt->bind_param(
 if (!$stmt->execute()) {
     $message = 'Failed to create transaction';
     if ($conn->errno === 1062) {
+        // Duplicate application is a user mistake, not a server failure.
+        http_response_code(409);
         $message = 'A transaction for this pet and user already exists.';
     } elseif ($conn->errno === 1452) {
+        http_response_code(422);
         $message = 'Pet or user does not exist.';
     }
     // Any other SQL error is never sent to the browser - only the generic
-    // message above goes out.
+    // message above goes out. 500 only remains for genuine server failures.
+    if ($conn->errno !== 1062 && $conn->errno !== 1452) {
+        http_response_code(500);
+    }
 
-    http_response_code(500);
     echo json_encode([
         'success' => false,
         'message' => $message

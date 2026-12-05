@@ -3,6 +3,11 @@
 // Optional vars BEFORE the include:
 //   $navOurAnimalsHref   - where 'Our Animals' points (default 'ourAnimals.php'; admin pages pass 'adminAnimals.php')
 //   $showUserProfileLink - hide the user-icon link (default shown)
+
+// The "My Applications" link needs the session; auth.php is require_once so
+// pages that already loaded it are unaffected, and pages that didn't (static
+// pages) still get session_start() + current_user_id() defined.
+require_once __DIR__ . '/../auth.php';
 ?>
 <!-- Skip link: visible only when keyboard-focused, jumps past the nav -->
     <a class="skipLink" href="#mainContent">Skip to main content</a>

@@ -33,6 +33,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION['user_id'] = $id;
             $_SESSION['user_name'] = $name;
             $_SESSION['username'] = $username;
+            $_SESSION['user_email'] = $email; // used by the application confirmation email
             $_SESSION['privilege'] = $privilege; // Store privilege in session
             $_SESSION['login_success'] = true; // Flag for localStorage storage
 
