@@ -63,8 +63,8 @@
 
         const mailtoLink = `mailto:jurassicbark@gmail.com?subject=${subject}&body=Name: ${name}%0AEmail: ${email}%0A%0A${message}`;
 
-        alert("Your email client will open. Please send the email from there.");
-        alert("If you do not have a default mail client, please contact us at jurassicbark@gmail.com or call 0912-345-6789.")
+        showToast("Your email client will open. Please send the email from there.", "info");
+        showToast("If you do not have a default mail client, please contact us at jurassicbark@gmail.com or call 0912-345-6789.", "info")
         window.location.href = mailtoLink; // opens default email client
         return false; // prevent actual form submit
       }

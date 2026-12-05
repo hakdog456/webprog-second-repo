@@ -38,7 +38,7 @@
 
 	const submitSchedule = async () => {
 		if (!currentTransaction) {
-			alert('No transaction loaded');
+			showToast('No transaction loaded', "info");
 			return;
 		}
 
@@ -48,7 +48,7 @@
 		const message = messageInput.value.trim();
 
 		if (!date || !time || !location) {
-			alert('Date, Time, and Location are required.');
+			showToast('Date, Time, and Location are required.', "error");
 			return;
 		}
 
@@ -68,7 +68,7 @@
 
 			meetGreetDateTime = `${year}-${month}-${day} ${hours}:${minutes}:00`;
 		} catch (err) {
-			alert('Invalid date/time format. Use YYYY-MM-DD for date and HH:MM for time.');
+			showToast('Invalid date/time format. Use YYYY-MM-DD for date and HH:MM for time.', "error");
 			return;
 		}
 
@@ -92,7 +92,7 @@
 				throw new Error(data.message || 'Update failed');
 			}
 
-			alert('Meet and Greet scheduled successfully');
+			showToast('Meet and Greet scheduled successfully', "success");
 			console.log('Updated transaction:', data.transaction);
 
 			// Navigate to next page
@@ -101,7 +101,7 @@
 			}, 500);
 		} catch (err) {
 			console.error('Failed to update:', err);
-			alert(`Could not schedule meet and greet: ${err.message}`);
+			showToast(`Could not schedule meet and greet: ${err.message}`, "error");
 		}
 	};
 

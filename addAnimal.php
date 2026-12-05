@@ -374,7 +374,7 @@
             // Image file
             const imageFile = document.getElementById('imageInput').files[0];
             if (!imageFile) {
-                alert('Please select an image for the pet.');
+                showToast('Please select an image for the pet.', "error");
                 return;
             }
             formData.append('image', imageFile);
@@ -409,13 +409,13 @@
                 const result = await response.json();
 
                 if (result.success) {
-                    alert('Pet added successfully!');
+                    showToast('Pet added successfully!', "success");
                     window.location.href = 'adminAnimals.php';
                 } else {
-                    alert('Failed to add pet: ' + (result.message || 'Unknown error'));
+                    showToast('Failed to add pet: ' + (result.message || 'Unknown error'), "error");
                 }
             } catch (error) {
-                alert('Error adding pet: ' + error.message);
+                showToast('Error adding pet: ' + error.message, "error");
             }
         });
     </script>

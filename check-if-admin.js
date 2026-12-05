@@ -12,12 +12,12 @@ function checkIfAdmin() {
         // Show page only if the SERVER says this is an admin
         document.documentElement.style.display = '';
       } else {
-        alert('Access Denied');
+        showToast('Access Denied', "info");
         window.location.href = 'index.php';
       }
     })
     .catch(() => {
-      alert('Access Denied');
+      showToast('Access Denied', "info");
       window.location.href = 'index.php';
     });
 }

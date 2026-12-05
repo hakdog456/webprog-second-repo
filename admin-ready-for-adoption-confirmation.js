@@ -68,7 +68,7 @@
 
 	const updateStatus = async (newStatus) => {
 		if (!currentTransaction) {
-			alert('No transaction loaded');
+			showToast('No transaction loaded', "info");
 			return;
 		}
 
@@ -90,7 +90,7 @@
 				throw new Error(data.message || 'Update failed');
 			}
 
-			alert(`Status updated to: ${newStatus}`);
+			showToast(`Status updated to: ${newStatus}`, "success");
 			console.log('Updated transaction:', data.transaction);
 
 			// Reload or redirect as needed
@@ -99,7 +99,7 @@
 			}, 500);
 		} catch (err) {
 			console.error('Failed to update status:', err);
-			alert(`Could not update status: ${err.message}`);
+			showToast(`Could not update status: ${err.message}`, "error");
 		}
 	};
 

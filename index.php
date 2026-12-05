@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="index.css">
     <link rel="stylesheet" href="globalFooterNav.css">
     <script defer src="index.js" ></script>
+    <script defer src="global.js"></script>
     <script defer src="adminNavRedirect.js"></script>
 
     <!-- FONTS -->

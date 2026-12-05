@@ -233,7 +233,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 		if (!userId && !username) {
 			console.error('❌ No userId or username found! Alert: Please log in');
-			alert('Please log in to like pets.');
+			showToast('Please log in to like pets.', "info");
 			return;
 		}
 

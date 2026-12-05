@@ -127,7 +127,7 @@
 			
 			if (!transactionID) {
 				console.warn('No transactionID in localStorage');
-				alert('No transaction selected. Please select a transaction from the list.');
+				showToast('No transaction selected. Please select a transaction from the list.', "error");
 				window.location.href = 'data-overview.php';
 				return;
 			}
@@ -151,7 +151,7 @@
 
 			if (!data.success || !data.transaction) {
 				console.warn('No transaction found');
-				alert('Transaction not found.');
+				showToast('Transaction not found.', "error");
 				return;
 			}
 
@@ -180,13 +180,13 @@
 			console.log('Evaluation data:', evaluation);
 		} catch (err) {
 			console.error('Failed to fetch transaction:', err);
-			alert('Failed to load transaction data.');
+			showToast('Failed to load transaction data.', "error");
 		}
 	};
 
 	const updateTransactionStatus = async (newStatus) => {
 		if (!currentTransaction) {
-			alert('No transaction loaded');
+			showToast('No transaction loaded', "info");
 			return;
 		}
 
@@ -208,7 +208,7 @@
 				throw new Error(data.message || 'Update failed');
 			}
 
-			alert(`Application ${newStatus}`);
+			showToast(`Application ${newStatus}`, "success");
 			currentTransaction.status = newStatus;
 			console.log('Updated transaction:', currentTransaction);
 
@@ -216,7 +216,7 @@
 			// fetchFirstTransaction();
 		} catch (err) {
 			console.error('Failed to update status:', err);
-			alert(`Could not update application: ${err.message}`);
+			showToast(`Could not update application: ${err.message}`, "error");
 		}
 	};
 

@@ -46,14 +46,14 @@
 
 	const processPayment = async () => {
 		if (!currentTransaction) {
-			alert('No transaction loaded');
+			showToast('No transaction loaded', "info");
 			return;
 		}
 
 		const total = totalElement.textContent.trim();
 
 		if (!total) {
-			alert('Total amount is missing');
+			showToast('Total amount is missing', "error");
 			return;
 		}
 
@@ -75,7 +75,7 @@
 				throw new Error(data.message || 'Payment failed');
 			}
 
-			alert('Payment successful! Adoption finalized.');
+			showToast('Payment successful! Adoption finalized.', "success");
 			console.log('Updated transaction:', data.transaction);
 
 			// Navigate to adopted page
@@ -84,7 +84,7 @@
 			}, 500);
 		} catch (err) {
 			console.error('Failed to process payment:', err);
-			alert(`Payment failed: ${err.message}`);
+			showToast(`Payment failed: ${err.message}`, "error");
 		}
 	};
 

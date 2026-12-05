@@ -384,7 +384,7 @@
             const petId = urlParams.get('petId');
 
             if (!petId) {
-                alert('No pet ID provided');
+                showToast('No pet ID provided', "error");
                 window.location.href = 'adminAnimals.php';
                 return;
             }
@@ -396,11 +396,11 @@
                 if (result.success && result.pet) {
                     populateForm(result.pet);
                 } else {
-                    alert('Failed to load pet data');
+                    showToast('Failed to load pet data', "error");
                     window.location.href = 'adminAnimals.php';
                 }
             } catch (error) {
-                alert('Error loading pet: ' + error.message);
+                jbFlash('Error loading pet: ' + error.message, "error");
                 window.location.href = 'adminAnimals.php';
             }
         });
@@ -497,13 +497,13 @@
                 const result = await response.json();
 
                 if (result.success) {
-                    alert('Pet updated successfully!');
+                    showToast('Pet updated successfully!', "success");
                     window.location.href = 'adminAnimals.php';
                 } else {
-                    alert('Failed to update pet: ' + (result.message || 'Unknown error'));
+                    showToast('Failed to update pet: ' + (result.message || 'Unknown error'), "error");
                 }
             } catch (error) {
-                alert('Error updating pet: ' + error.message);
+                showToast('Error updating pet: ' + error.message, "error");
             }
         });
     </script>

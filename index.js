@@ -172,7 +172,7 @@ const contactFields = document.querySelectorAll(".contactUsForm .input input, .c
 if (sendMsgBtn) {
   sendMsgBtn.addEventListener("click", (event) => {
     event.preventDefault()
-    alert("Thanks! We received your message.")
+    showToast("Thanks! We received your message.", "success")
     contactFields.forEach((field) => {
       field.value = ""
     })

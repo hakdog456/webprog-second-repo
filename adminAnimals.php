@@ -286,14 +286,14 @@
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    alert('Pet deleted successfully!');
+                    jbFlash('Pet deleted successfully!', 'success');
                     location.reload();
                 } else {
-                    alert('Failed to delete pet: ' + (data.message || 'Unknown error'));
+                    showToast('Failed to delete pet: ' + (data.message || 'Unknown error'), "error");
                 }
             })
             .catch(err => {
-                alert('Error deleting pet: ' + err.message);
+                showToast('Error deleting pet: ' + err.message, "error");
             });
         }
     </script>

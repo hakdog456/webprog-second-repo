@@ -151,7 +151,7 @@
 		const errors = validatePayload(payload);
 
 		if (errors.length) {
-			alert(errors.join('\n'));
+			showToast(errors.join("\n"), "error");
 			return;
 		}
 
@@ -187,13 +187,13 @@
 				localStorage.setItem('transactionID', String(createdId));
 			}
 
-			alert('Application submitted successfully.');
+			showToast('Application submitted successfully.', "success");
 			const target = createdId ? `meet-greet-page.php?transactionId=${createdId}` : 'meet-greet-page.php';
 			window.location.href = target;
 			
 		} catch (err) {
 			console.error('Submit failed', err);
-			alert(`Could not submit application: ${err.message}`);
+			showToast(`Could not submit application: ${err.message}`, "error");
 		} finally {
 			setLoading(false);
 		}

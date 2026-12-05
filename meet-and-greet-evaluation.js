@@ -52,7 +52,7 @@
 
 	const submitEvaluation = async (newStatus) => {
 		if (!currentTransaction) {
-			alert('No transaction loaded');
+			showToast('No transaction loaded', "info");
 			return;
 		}
 
@@ -61,7 +61,7 @@
 
 		// Check if at least one question is answered
 		if (Object.values(scores).every(v => v === null)) {
-			alert('Please answer at least one evaluation question.');
+			showToast('Please answer at least one evaluation question.', "info");
 			return;
 		}
 
@@ -85,7 +85,7 @@
 				throw new Error(data.message || 'Update failed');
 			}
 
-			alert(`Evaluation submitted and status updated to: ${newStatus}`);
+			showToast(`Evaluation submitted and status updated to: ${newStatus}`, "success");
 			console.log('Updated transaction:', data.transaction);
 
 			// Navigate based on status
@@ -101,7 +101,7 @@
 			}
 		} catch (err) {
 			console.error('Failed to submit evaluation:', err);
-			alert(`Could not submit evaluation: ${err.message}`);
+			showToast(`Could not submit evaluation: ${err.message}`, "error");
 		}
 	};
 
