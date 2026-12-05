@@ -120,10 +120,19 @@
 
 	const fetchTransactionById = async () => {
 		try {
-			// Get transactionID from localStorage
-			const transactionID = localStorage.getItem('transactionID');
-			
-			console.log('TransactionID from localStorage:', transactionID);
+			// The URL is the source of truth so deep links work
+			// (?transactionId=N). localStorage is only a fallback for the
+			// row-click flow from data-overview.php.
+			const urlTransactionID = new URLSearchParams(window.location.search).get('transactionId');
+			const transactionID = urlTransactionID || localStorage.getItem('transactionID');
+
+			if (urlTransactionID) {
+				// Keep localStorage in sync so follow-up actions stay on the
+				// same application even if the URL is lost.
+				localStorage.setItem('transactionID', urlTransactionID);
+			}
+
+			console.log('TransactionID resolved to:', transactionID, '(url:', urlTransactionID, ')');
 			
 			if (!transactionID) {
 				console.warn('No transactionID in localStorage');
@@ -211,21 +220,33 @@
 			showToast(`Application ${newStatus}`, "success");
 			currentTransaction.status = newStatus;
 			console.log('Updated transaction:', currentTransaction);
+			return true;
 
-			// Optionally reload the next transaction
-			// fetchFirstTransaction();
-		} catch (err) {
-			console.error('Failed to update status:', err);
-			showToast(`Could not update application: ${err.message}`, "error");
-		}
-	};
+	} catch (err) {
+		console.error('Failed to update status:', err);
+		showToast(`Could not update application: ${err.message}`, "error");
+		return false;
+	}
+};
 
-	approveBtn.addEventListener('click', () => {
-		updateTransactionStatus('Application Approved');
+// The applicant must have paid before the application can move forward
+const applicantHasPaid = () => {
+	return currentTransaction && parseFloat(currentTransaction.userPayment) > 0;
+};
+
+approveBtn.addEventListener('click', async () => {
+	if (!applicantHasPaid()) {
+		showToast('Applicant has not paid yet — payment is required before approval.', "error");
+		return;
+	}
+
+	const ok = await updateTransactionStatus('Application Approved');
+	if (ok) {
 		setTimeout(() => {
-			window.location.href = '../meet-and-greet-sechdule.php?transactionId=' + currentTransaction.transactionId;
+			window.location.href = '../meet-and-greet-schedule.php?transactionId=' + currentTransaction.transactionId;
 		}, 500);
-	});
+	}
+});
 
 	rejectBtn.addEventListener('click', () => {
 		updateTransactionStatus('Application Rejected');

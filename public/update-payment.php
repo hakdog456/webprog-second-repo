@@ -50,11 +50,11 @@ if ($transactionId <= 0) {
     exit;
 }
 
-if (!$total) {
+if ($total === '' || !is_numeric($total) || (float) $total <= 0) {
     http_response_code(422);
     echo json_encode([
         'success' => false,
-        'message' => 'total is required'
+        'message' => 'total must be a positive amount'
     ]);
     exit;
 }
@@ -65,7 +65,7 @@ $conn = db_mysqli();
 // real price. The amount paid comes from the DB, never from the client —
 // otherwise anyone could pay ₱1 for any pet.
 $fetch = $conn->prepare(
-    'SELECT t.evaluation, t.userId, p.price
+    'SELECT t.evaluation, t.userId, t.status, t.userPayment, p.price
      FROM transactions t
      JOIN pets p ON p.petID = t.petId
      WHERE t.transactionId = ?'
@@ -102,6 +102,18 @@ if (!is_admin() && (int) ($row['userId'] ?? 0) !== current_user_id()) {
     json_forbidden('This transaction belongs to another account.');
 }
 
+// Block duplicate payments — the fee is charged once per transaction
+if ((float) ($row['userPayment'] ?? 0) > 0) {
+    http_response_code(409);
+    echo json_encode([
+        'success' => false,
+        'message' => 'This transaction has already been paid.'
+    ]);
+    $fetch->close();
+    $conn->close();
+    exit;
+}
+
 $evaluation = json_decode($row['evaluation'], true) ?? [];
 
 // The authoritative amount: the pet's price in the DB.
@@ -110,9 +122,16 @@ $serverPrice = (float) ($row['price'] ?? 0);
 
 // Add payment info to the JSON, preserving existing data
 $existingPayment = is_array($evaluation['payment'] ?? null) ? $evaluation['payment'] : [];
+// Mock reference for the sandbox payment. Never store raw card data — the
+// client never sends it and this endpoint never accepts it.
+$reference = sprintf('JB-SBX-%s-%06d', gmdate('Ymd'), $transactionId)
+    . '-' . strtoupper(bin2hex(random_bytes(3)));
+
 $evaluation['payment'] = array_merge($existingPayment, [
     'total' => number_format($serverPrice, 2, '.', ''),
     'clientTotal' => $total,
+    'method' => 'Card (sandbox demo)',
+    'reference' => $reference,
     'date' => gmdate('c'), // capture payment timestamp at processing
     'status' => 'Paid'
 ]);
@@ -132,7 +151,12 @@ if ($evaluationJson === false) {
 
 $fetch->close();
 
-$newStatus = 'Paid';
+// Only mark the transaction 'Paid' when payment completes the Ready for
+// Adoption stage. Paying earlier (e.g. right after placing the application)
+// records the fee but leaves the application in the admin's review queue —
+// the admin, not the payment, advances the flow.
+$currentStatus = trim($row['status'] ?? '');
+$newStatus = ($currentStatus === 'Ready for Adoption') ? 'Paid' : $currentStatus;
 
 // Update the transaction with new evaluation and status
 $stmt = $conn->prepare(
@@ -199,7 +223,9 @@ $conn->close();
 
 echo json_encode([
     'success' => true,
-    'message' => 'Payment processed and status updated to Paid',
+    'message' => $newStatus === 'Paid'
+        ? 'Payment processed and status updated to Paid'
+        : 'Payment received — awaiting review',
     'transaction' => $transaction
 ]);
 ?>

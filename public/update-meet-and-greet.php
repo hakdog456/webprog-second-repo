@@ -116,6 +116,39 @@ if (!is_admin() && (int) ($row['userId'] ?? 0) !== current_user_id()) {
     json_forbidden('This transaction belongs to another account.');
 }
 
+// Double-booking guard: the same pet (or the same user) cannot have two
+// meet & greets within 30 minutes of each other. Cancelled/Denied
+// transactions do not block the slot.
+$conflict = $conn->prepare(
+    'SELECT transactionId, petId FROM transactions
+     WHERE transactionId <> ?
+       AND meetGreetDateTime IS NOT NULL
+       AND meetGreetDateTime <> \'\'
+       AND ABS(TIMESTAMPDIFF(MINUTE, meetGreetDateTime, ?)) < 30
+       AND status NOT IN (\'Cancelled\', \'Denied\')
+       AND (petId = (SELECT petId FROM transactions WHERE transactionId = ?)
+            OR userId = (SELECT userId FROM transactions WHERE transactionId = ?))
+     LIMIT 1'
+);
+
+if ($conflict) {
+    $conflict->bind_param('isii', $transactionId, $meetGreetDateTime, $transactionId, $transactionId);
+    $conflict->execute();
+    $conflictResult = $conflict->get_result();
+    if ($conflictResult && $conflictResult->num_rows > 0) {
+        http_response_code(409);
+        echo json_encode([
+            'success' => false,
+            'message' => 'That time slot conflicts with an existing meet and greet for this pet or your account. Please pick a different time.'
+        ]);
+        $conflict->close();
+        $fetch->close();
+        $conn->close();
+        exit;
+    }
+    $conflict->close();
+}
+
 $evaluation = json_decode($row['evaluation'], true) ?? [];
 
 // Add/update the meet and greet info

@@ -36,6 +36,9 @@ require_once __DIR__ . '/../auth.php';
             <?php if (current_user_id() !== 0): ?>
             <p><a href="<?php echo $navBase; ?>my-applications.php">My Applications</a></p>
             <?php endif; ?>
+            <?php if (is_admin()): ?>
+            <p><a href="<?php echo $navBase; ?>logout.php">Logout</a></p>
+            <?php endif; ?>
         </div>
         <div class="navControls">
 
@@ -71,4 +74,9 @@ require_once __DIR__ . '/../auth.php';
             <a href="<?php echo $navBase; ?>faqs.php"><p>FAQs</p></a>
         </div>
 
+        <?php if (is_admin()): ?>
+        <div class="navItem">
+            <a href="<?php echo $navBase; ?>logout.php"><p>LOGOUT</p></a>
+        </div>
+        <?php endif; ?>
     </div>

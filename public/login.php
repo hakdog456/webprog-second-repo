@@ -87,8 +87,8 @@ $conn->close();
         min-height: 100vh;
         padding: 1rem;
         font-size: 1rem;
-        padding-bottom: 14.375rem;
-        padding-top: 4.375rem;
+        padding-bottom: 0;
+        padding-top: 6.25rem;
       }
 
       /* Main Frame*/
@@ -477,7 +477,7 @@ $conn->close();
 
       @media (max-width: 480px) {
         body{
-          padding-bottom: 9.375rem;
+          padding-bottom: 0;
         }
         form {
           width: 90%;
@@ -633,6 +633,11 @@ $conn->close();
             localStorage.removeItem('pendingPetId');
             localStorage.setItem('petID', pendingPetId);
             window.location.href = 'user-application-page.php?petId=' + Number(pendingPetId);
+        } else if (userData.privilege === 'admin') {
+            // Admins land on the admin dashboard, not the user-scoped
+            // My Applications page (which only shows the admin's OWN
+            // applications and reads as a broken queue).
+            window.location.href = 'admin/data-overview.php';
         } else {
             window.location.href = 'index.php';
         }

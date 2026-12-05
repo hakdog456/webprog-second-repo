@@ -7,8 +7,18 @@
 		return;
 	}
 
-	// Get current page filename
-	const currentPage = window.location.pathname.split('/').pop() || '../index.php';
+	// Stage routes expressed relative to the SITE ROOT, so the same table is
+	// correct whether this script runs on an /admin/ page or a root-level page
+	// (the old ../-relative targets broke and could redirect a page to itself).
+	const ROUTES = {
+		'Application Placed': 'admin/admin-review.php',
+		'Application Approved': 'meet-and-greet-schedule.php',
+		'Meet and Greet Scheduled': 'admin/meet-and-greet-evaluation.php',
+		'Ready for Adoption': 'admin/admin-ready-for-adoption.php',
+		'Paid': 'admin/admin-ready-for-adoption.php',
+		'Paid - Approved': 'admin/admin-ready-for-adoption-confirmation.php',
+		'Adopted-Final': 'admin/data-overview.php'
+	};
 
 	// Fetch the transaction data from the backend
 	const findAdminTransaction = async () => {
@@ -18,47 +28,34 @@
 
 			// If no transaction found, go back to transactions list
 			if (!data || !data.transaction) {
-				if (currentPage !== 'data-overview.php') {
-					window.location.href = 'data-overview.php';
+				if (window.location.pathname !== '/admin/data-overview.php') {
+					window.location.href = '/admin/data-overview.php';
 				}
 				return;
 			}
 
-			const transaction = data.transaction;
-			const status = transaction.status?.trim();
-			let targetPage = 'data-overview.php';
+			const status = data.transaction.status?.trim();
+			const target = ROUTES[status] || 'admin/data-overview.php';
+			const targetPath = '/' + target;
+			// Root-absolute href: resolves correctly from /admin/ pages too
+			const targetUrl = `/${target}?transactionId=${transactionID}`;
 
-			// Determine target page based on status
-			if (status === 'Application Placed') {
-				targetPage = 'admin-review.php';
-			} else if (status === 'Application Approved') {
-				targetPage = '../meet-and-greet-sechdule.php';
-			} else if (status === 'Meet and Greet Scheduled') {
-				targetPage = 'meet-and-greet-evaluation.php';
-			} else if (status === 'Ready for Adoption' || status === 'Paid') {
-				targetPage = 'admin-ready-for-adoption.php';
-			} else if (status === 'Paid - Approved') {
-				targetPage = 'admin-ready-for-adoption-confirmation.php';
-			} else if (status === 'Adopted-Final') {
-				targetPage = 'data-overview.php';
-			}
-
-			// Only redirect if not already on the target page
+			// Only redirect if not already on the target page (compared as
+			// root-relative paths, so '/meet-and-greet-schedule.php' equals
+			// itself instead of endlessly reloading = the "flashing" bug)
 			const hasQueryId = new URLSearchParams(window.location.search).has('transactionId');
-			const needsId = targetPage !== 'data-overview.php';
-			const targetUrl = needsId ? `${targetPage}?transactionId=${transactionID}` : targetPage;
 
-			if (currentPage !== targetPage) {
+			if (window.location.pathname !== targetPath) {
 				window.location.href = targetUrl;
-			} else if (needsId && !hasQueryId) {
+			} else if (!hasQueryId) {
 				// Add missing transactionId to current page without changing page otherwise
 				window.location.href = targetUrl;
 			}
 		} catch (err) {
 			console.error('Error finding transaction:', err);
 			// On error, go back to transactions list (if not already there)
-			if (currentPage !== 'data-overview.php') {
-				window.location.href = 'data-overview.php';
+			if (window.location.pathname !== '/admin/data-overview.php') {
+				window.location.href = '/admin/data-overview.php';
 			}
 		}
 	};

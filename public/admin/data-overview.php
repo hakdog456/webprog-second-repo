@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jurassic Bark - Transactions</title>
-    <link rel="stylesheet" href="../assets/css/global-application-styles.css\">
-    <link rel="stylesheet" href="../assets/css/globalFooterNav.css\">
+    <link rel="stylesheet" href="../assets/css/global-application-styles.css">
+    <link rel="stylesheet" href="../assets/css/globalFooterNav.css">
     <script defer src="../assets/js/global.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/global.js'); ?>"></script>
     <script defer src="../assets/js/adminNavRedirect.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/adminNavRedirect.js'); ?>"></script>
 
@@ -16,7 +16,7 @@
             align-items: center;
             flex-direction: column;
             position: relative;
-            padding-bottom: 500px;
+            padding-bottom: 0;
         }
 
         .container {
@@ -36,6 +36,31 @@
             font-weight: bold;
             font-family: 'Slackey';
             letter-spacing: 0.3px;
+        }
+
+        .admin-links {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 26px;
+        }
+
+        .admin-links a {
+            padding: 9px 20px;
+            border-radius: 14px;
+            border: 1px solid rgba(61, 47, 31, 0.4);
+            background: rgba(238, 232, 213, 0.7);
+            color: #3d2f1f;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 150ms ease;
+        }
+
+        .admin-links a:hover,
+        .admin-links a.active {
+            background: rgba(107, 68, 35, 0.15);
+            border-color: rgba(107, 68, 35, 0.6);
         }
 
         .filter-row {
@@ -221,6 +246,12 @@
             border: 1px solid rgba(156, 39, 176, 0.3);
         }
 
+.status-rejected {
+            background-color: rgba(234, 67, 53, 0.15);
+            color: #a52714;
+            border: 1px solid rgba(234, 67, 53, 0.3);
+        }
+
         /* Responsive */
         @media (max-width: 1024px) {
             .transactions-container {
@@ -328,6 +359,13 @@
 
     <div class="container">
         <h1 class="page-title">Data Overview</h1>
+
+        <div class="admin-links">
+            <a href="data-overview.php" class="active">Transactions</a>
+            <a href="admin-payments.php">Payments</a>
+            <a href="admin-users.php">Users</a>
+            <a href="admin-reports.php">Reports</a>
+        </div>
 
         <div class="filter-row">
             <button class="logout-btn" onclick="handleLogout()">Logout</button>
@@ -641,6 +679,9 @@
                     return 'status-ready';
                 case 'Adopted-Final':
                     return 'status-adopted';
+                case 'Application Rejected':
+                case 'Cancelled':
+                    return 'status-rejected';
                 default:
                     return 'status-placed';
             }

@@ -1,9 +1,20 @@
+<?php
+// Profile gate is server-side: the session is the source of truth, not
+// localStorage (stale/absent localStorage used to bounce admins to a
+// non-existent /data-overview.php and guests to sign-up).
+require_once __DIR__ . '/../includes/auth.php';
+require_login_page();
+if (is_admin()) {
+    header('Location: admin/data-overview.php');
+    exit;
+}
+?>
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Dog Grid (overlay aligned)</title>
+<title>My Profile - Jurassic Bark</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&family=Slackey&display=swap" rel="stylesheet">
@@ -810,71 +821,8 @@
 </style>
 
 <script>
-// Check if user is logged in, redirect to sign-up if not
-(function() {
-  var jurassicBarkUser = localStorage.getItem('jurassicBark_user');
-  var usernamelocal = localStorage.getItem('username');
-  
-  // If no user data exists, redirect to sign-up
-  if (!jurassicBarkUser && !usernamelocal) {
-    window.location.href = 'sign-up.php';
-    return;
-  }
-  
-  // Redirect admin users to data-overview.php
-  if (usernamelocal && usernamelocal.toLowerCase() === 'admin') {
-    window.location.href = 'data-overview.php';
-    return;
-  }
-  if (jurassicBarkUser) {
-    try {
-      var userObj = JSON.parse(jurassicBarkUser);
-      if (userObj.username && userObj.username.toLowerCase() === 'admin') {
-        window.location.href = 'data-overview.php';
-      }
-    } catch(e) {}
-  }
-})();
-
-document.addEventListener('DOMContentLoaded', function() {
-  var userNameDiv = document.querySelector('.user-name');
-  var jurassicBarkUser = localStorage.getItem('jurassicBark_user');
-  var username = localStorage.getItem('username');
-  
-  console.log('jurassicBark_user raw:', jurassicBarkUser);
-  console.log('username from localStorage:', username);
-  console.log('userNameDiv found:', !!userNameDiv);
-  
-  if (!userNameDiv) {
-    console.warn('userNameDiv not found');
-    return;
-  }
-  
-  // Try to get name from jurassicBark_user first
-  if (jurassicBarkUser) {
-    try {
-      var userObj = JSON.parse(jurassicBarkUser);
-      console.log('Parsed userObj:', userObj);
-      
-      if (userObj.name) {
-        userNameDiv.textContent = userObj.name;
-        console.log('Set username to:', userObj.name);
-        return;
-      }
-    } catch(e) {
-      console.error('Failed to parse jurassicBark_user:', e);
-    }
-  }
-  
-  // Fallback to simple username from localStorage
-  if (username) {
-    userNameDiv.textContent = username;
-    console.log('Set username to (fallback):', username);
-  } else {
-    console.warn('No username found in localStorage');
-  }
-});
-
+// Login and admin routing are handled server-side (top of this file) from
+// the session, so no localStorage checks here.
   function logout() {
     // Server-side session destroy (localStorage cache cleared too)
     localStorage.removeItem('jurassicBark_user');
@@ -893,7 +841,7 @@ document.addEventListener('DOMContentLoaded', function() {
         class="logout-btn"
         onclick="logout()"
       >Log out</div>
-      <div class="user-name">Username</div>
+      <div class="user-name"><?php echo htmlspecialchars($_SESSION['user_name'] ?? $_SESSION['username'] ?? ''); ?></div>
     </div>
 
     <div class="pet-header-shell">

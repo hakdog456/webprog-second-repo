@@ -10,7 +10,7 @@
     <script defer src="assets/js/user-stage-router.js?v=<?php echo filemtime(__DIR__ . '/assets/js/user-stage-router.js'); ?>"></script>
         <script defer src="assets/js/load-pet-header.js?v=<?php echo filemtime(__DIR__ . '/assets/js/load-pet-header.js'); ?>"></script>
 
-    <title>Meet and Greet - Bark Twain</title>
+    <title>Meet and Greet - Jurassic Bark</title>
     <style>
 
         body{
@@ -18,7 +18,7 @@
             align-items: center;
             flex-direction: column;
             position: relative;
-            padding-bottom: 500px;
+            padding-bottom: 0;
         }
         
         .details-container {
@@ -114,7 +114,7 @@
 
                         <div class="progress-meta">
                             <div class="progress-label">Application Placed</div>
-                            <div class="progress-date">October 20, 2025</div>
+                            <div class="progress-date">—</div>
                         </div>
                     </div>
 
@@ -135,7 +135,7 @@
 
                         <div class="progress-meta">
                             <div class="progress-label">Meet and Greet</div>
-                            <div class="progress-date"></div>
+                            <div class="progress-date">—</div>
                         </div>
                     </div>
 
@@ -155,7 +155,7 @@
 
                         <div class="progress-meta">
                             <div class="progress-label">Ready for Adoption</div>
-                            <div class="progress-date"></div>
+                            <div class="progress-date">—</div>
                         </div>
                     </div>
 
@@ -175,12 +175,12 @@
 
                         <div class="progress-meta">
                             <div class="progress-label">Adopted</div>
-                            <div class="progress-date"></div>
+                            <div class="progress-date">—</div>
                         </div>
                     </div>
 
                 </div>
-                <div class="status-message">Your meet and greet with Bark Twain has been set!
+                <div class="status-message" id="mg-status">Loading…
             </div>
             </div>
         </div>
@@ -210,7 +210,49 @@
             const dateEl = document.getElementById('mg-date');
             const timeEl = document.getElementById('mg-time');
             const locationEl = document.getElementById('mg-location');
+            const statusEl = document.getElementById('mg-status');
             const fallbackText = 'To be decided by admin';
+
+            // Resolve the current pet's name the same way load-pet-header.js
+            // does (cached selectedPet if it matches the URL petId, else the
+            // pets API) so the banner never shows a hardcoded name.
+            const resolvePetName = async () => {
+                const petID = new URLSearchParams(window.location.search).get('petId')
+                    || new URLSearchParams(window.location.search).get('petID')
+                    || localStorage.getItem('petID');
+                try {
+                    const cached = localStorage.getItem('selectedPet');
+                    if (cached && petID) {
+                        const pet = JSON.parse(cached);
+                        if ((pet.petId == petID || pet.petID == petID) && pet.name) return pet.name;
+                    }
+                    if (petID) {
+                        const res = await fetch('../ourAnimals.php?json=1&includeAdopted=1');
+                        const pets = await res.json();
+                        const pet = pets.find(p => p.petId == petID || p.petID == petID);
+                        if (pet && pet.name) return pet.name;
+                    }
+                } catch (e) {
+                    console.warn('Could not resolve pet name', e);
+                }
+                return 'the pet';
+            };
+
+            // Only claim the meet and greet "has been set" when the admin
+            // actually scheduled one. submit-application.php auto-stamps
+            // meetGreetDateTime = dateTimeCreated on apply, so a date equal
+            // to the creation time is NOT a real booking; and this page is
+            // also routed to while the transaction is still 'Application
+            // Placed', where nothing is scheduled at all.
+            const setStatusMessage = (petName, hasMeet, pending) => {
+                if (hasMeet) {
+                    statusEl.textContent = `Your meet and greet with ${petName} has been set!`;
+                } else if (pending) {
+                    statusEl.textContent = `Your meet and greet with ${petName} is being scheduled — the admin is still deciding the date and details.`;
+                } else {
+                    statusEl.textContent = `Your meet and greet with ${petName} is yet to be scheduled — we'll update this page once the admin sets a date.`;
+                }
+            };
 
             const fillFields = (tx) => {
                 if (!tx) return;
@@ -245,6 +287,9 @@
             };
 
             const loadMeetGreet = async () => {
+                let petName = 'the pet';
+                let hasMeet = false;
+                let pending = false; // transaction in the M&G stage but no real date yet
                 try {
                     const status = encodeURIComponent('Meet and Greet Scheduled');
                     const res = await fetch(`ensure-transaction-by-status.php?status=${status}`);
@@ -255,15 +300,30 @@
                         dateEl.textContent = fallbackText;
                         timeEl.textContent = fallbackText;
                         locationEl.textContent = fallbackText;
-                        return;
+                    } else {
+                        const tx = data.transaction;
+                        fillFields(tx);
+                        pending = true;
+                        const evalData = typeof tx.evaluation === 'string'
+                            ? JSON.parse(tx.evaluation || '{}')
+                            : (tx.evaluationDecoded || tx.evaluation || {});
+                        const evalDate = evalData && evalData.meetAndGreet && evalData.meetAndGreet.date;
+                        // apply auto-stamps meetGreetDateTime ~at creation time
+                        // (server/DB clocks can skew hours apart, so compare
+                        // instead of matching); a REAL booking is a future date.
+                        const isFutureDate = tx.meetGreetDateTime && tx.dateTimeCreated
+                            && (Date.parse(String(tx.meetGreetDateTime).replace(' ', 'T'))
+                                - Date.parse(String(tx.dateTimeCreated).replace(' ', 'T'))) > 60000;
+                        hasMeet = Boolean((tx.meetGreetDateTime && isFutureDate) || evalDate);
                     }
-                    fillFields(data.transaction);
                 } catch (err) {
                     console.error('Failed to load meet and greet details', err);
                     dateEl.textContent = fallbackText;
                     timeEl.textContent = fallbackText;
                     locationEl.textContent = fallbackText;
                 }
+                petName = await resolvePetName();
+                setStatusMessage(petName, hasMeet, pending);
             };
 
             loadMeetGreet();
@@ -274,7 +334,7 @@
 
         <div style="position:fixed; bottom:20px; right:20px; display:flex; gap:2px; align-items:center; z-index:9999;">
         <a href="admin-review.php" aria-label="Page 1" style="width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; text-decoration:none; color:#fff; background:#6e6e6e; font-weight:600; font-size:14px; box-shadow:0 4px 10px rgba(0,0,0,0.12);">1</a>
-        <a href="meet-and-greet-sechdule.php" aria-label="Page 2" style="width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; text-decoration:none; color:#fff; background:#6e6e6e; font-weight:600; font-size:14px; box-shadow:0 4px 10px rgba(0,0,0,0.12);">2</a>
+        <a href="meet-and-greet-schedule.php" aria-label="Page 2" style="width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; text-decoration:none; color:#fff; background:#6e6e6e; font-weight:600; font-size:14px; box-shadow:0 4px 10px rgba(0,0,0,0.12);">2</a>
         <a href="meet-and-greet-evaluation.php" aria-label="Page 3" style="width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; text-decoration:none; color:#fff; background:#6e6e6e; font-weight:600; font-size:14px; box-shadow:0 4px 10px rgba(0,0,0,0.12);">3</a>
         <a href="admin-ready-for-adoption.php" aria-label="Page 4" style="width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; text-decoration:none; color:#fff; background:#6e6e6e; font-weight:600; font-size:14px; box-shadow:0 4px 10px rgba(0,0,0,0.12);">4</a>
         <a href="admin-ready-for-adoption-confirmation.php" aria-label="Page 5" style="width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; text-decoration:none; color:#fff; background:#6e6e6e; font-weight:600; font-size:14px; box-shadow:0 4px 10px rgba(0,0,0,0.12);">5</a>
@@ -294,5 +354,6 @@
 
         <!-- Space for footer -->
     </div>
+<script defer src="assets/js/progress-tracker.js?v=<?php echo filemtime(__DIR__ . '/assets/js/progress-tracker.js'); ?>"></script>
 </body>
 </html>

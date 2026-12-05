@@ -31,7 +31,7 @@
 	// If no cached pet or doesn't match, fetch all pets and find it
 	if (!pet) {
 		console.log('Fetching pets from API...');
-		fetch('../ourAnimals.php?json=1')
+		fetch('../ourAnimals.php?json=1&includeAdopted=1')
 			.then(res => res.json())
 			.then(pets => {
 				console.log('Fetched pets:', pets);
@@ -110,6 +110,12 @@
 			<p>${gender}</p>
 		`;
 		console.log('✅ Pet info updated');
+
+		// Fill any data-pet-name placeholders on the page (adoption copy,
+		// confirmation prompts) with the REAL pet name.
+		document.querySelectorAll('[data-pet-name]').forEach(el => {
+			el.textContent = pet.name;
+		});
 
 		// Update document title
 		document.title = `Meet and Greet - ${pet.name}`;

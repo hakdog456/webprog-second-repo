@@ -2,9 +2,15 @@
 if (isset($_GET['json'])) {
     require_once __DIR__ . '/../includes/db.php';
     $mysqli = db_mysqli();
-    // Include adopted pets too so the status filter can show them; the
-    // client-side filter defaults to hiding them.
-    $result = $mysqli->query('SELECT petID AS petId, name, type, breed, age, price, details, imageDirectory, adoptedById FROM pets ORDER BY petID DESC');
+    // The public listing is available pets only. Adopted pets are excluded
+    // SERVER-SIDE so the availability truth lives in one place; consumers
+    // that need the full roster (admin tooling, pet headers) pass
+    // ?includeAdopted=1.
+    $includeAdopted = isset($_GET['includeAdopted']);
+    $sql = 'SELECT petID AS petId, name, type, breed, age, price, details, imageDirectory, adoptedById FROM pets'
+         . ($includeAdopted ? '' : ' WHERE adoptedById IS NULL OR adoptedById = 0')
+         . ' ORDER BY petID DESC';
+    $result = $mysqli->query($sql);
     if (!$result) {
         // Server error - never echo mysqli error text to the browser
         http_response_code(500);

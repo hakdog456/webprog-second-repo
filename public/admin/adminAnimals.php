@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jurassic Bark | Manage Animals</title>
-    <link rel="stylesheet" href="../assets/css/ourAnimals.css\">
-    <link rel="stylesheet" href="../assets/css/global-application-styles.css\">
-    <link rel="stylesheet" href="../assets/css/globalFooterNav.css\">
+    <link rel="stylesheet" href="../assets/css/ourAnimals.css">
+    <link rel="stylesheet" href="../assets/css/global-application-styles.css">
+    <link rel="stylesheet" href="../assets/css/globalFooterNav.css">
     <style>
         .adminPetCard {
             position: relative;

@@ -9,7 +9,7 @@
 	const fetchPetName = async (petId) => {
 		if (!petId) return null;
 		try {
-			const res = await fetch('../ourAnimals.php?json=1');
+			const res = await fetch('../ourAnimals.php?json=1&includeAdopted=1');
 			const pets = await res.json();
 			const pet = Array.isArray(pets)
 				? pets.find(p => p.petId == petId || p.petID == petId)
@@ -33,7 +33,7 @@
 				const response = await fetch('../get-transaction-by-id.php?transactionId=' + transactionId);
 				data = await response.json();
 			} else {
-				const response = await fetch('../ensure-transaction-by-status.php?status=' + encodeURIComponent('Paid - approved'));
+				const response = await fetch('../ensure-transaction-by-status.php?status=' + encodeURIComponent('Paid - Approved'));
 				data = await response.json();
 			}
 

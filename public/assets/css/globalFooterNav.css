@@ -21,8 +21,13 @@ html {
   --bgColor: #DEDCCA;
 }
 
+/* Footer reserves its own space: body is a flex column and the footer is in
+   normal flow (margin-top:auto), so it always sits at the document bottom and
+   can never overlap content — no page needs a magic padding-bottom anymore. */
 body{
-    padding-bottom: 18.75rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     padding-top: 6.25rem;
 }
 
@@ -173,8 +178,10 @@ a{
 }
 
 .HomeFooter{
-  position: absolute;
-  bottom: 0;
+  /* in normal flow at the end of the flex body; margin-top:auto pins it to
+     the document bottom on short pages and keeps clear of content on long ones */
+  position: relative;
+  margin-top: auto;
   width: 100%;
   min-height: 13.5625rem;
   display: grid;

@@ -35,10 +35,17 @@
 			console.log('Loaded transaction:', currentTransaction);
 
 			// Set total based on pet price (fallback to userPayment)
-			const amount = currentTransaction.petPrice ?? currentTransaction.userPayment;
-			if (totalElement) {
-				totalElement.textContent = formatAmount(amount);
-			}
+		const amount = currentTransaction.petPrice ?? currentTransaction.userPayment;
+		if (totalElement) {
+			totalElement.textContent = formatAmount(amount);
+		}
+
+		// Already paid? Disable the pay button so the fee can't be charged twice.
+		if (parseFloat(currentTransaction.userPayment) > 0) {
+			payButton.disabled = true;
+			payButton.textContent = 'Payment Already Received';
+			showToast('Payment already received for this transaction.', "info");
+		}
 		} catch (err) {
 			console.error('Failed to fetch transaction:', err);
 		}
@@ -75,13 +82,22 @@
 				throw new Error(data.message || 'Payment failed');
 			}
 
-			showToast('Payment successful! Adoption finalized.', "success");
-			console.log('Updated transaction:', data.transaction);
+			const resultingStatus = data.transaction?.status?.trim();
 
-			// Navigate to adopted page
-			setTimeout(() => {
-				window.location.href = 'user-adopted.php?transactionId=' + currentTransaction.transactionId;
-			}, 500);
+			if (resultingStatus === 'Paid') {
+				// Payment completed the Ready-for-Adoption stage — adoption finalized.
+				showToast('Payment successful! Adoption finalized.', "success");
+				setTimeout(() => {
+					window.location.href = 'user-adopted.php?transactionId=' + currentTransaction.transactionId;
+				}, 500);
+			} else {
+				// Paid ahead of review — the application now waits for the admin.
+				showToast('Payment received! Your application is now awaiting review.', "success");
+				setTimeout(() => {
+					window.location.href = 'meet-greet-page.php?transactionId=' + currentTransaction.transactionId;
+				}, 1200);
+			}
+			console.log('Updated transaction:', data.transaction);
 		} catch (err) {
 			console.error('Failed to process payment:', err);
 			showToast(`Payment failed: ${err.message}`, "error");

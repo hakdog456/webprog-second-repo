@@ -16,7 +16,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding-bottom: 300px;
+            padding-bottom: 0;
         }
             
         .set-details-container {
@@ -228,7 +228,7 @@
 
                         <div class="progress-meta">
                             <div class="progress-label">Application Placed</div>
-                            <div class="progress-date">October 20, 2025</div>
+                            <div class="progress-date">—</div>
                         </div>
                     </div>
 
@@ -249,7 +249,7 @@
 
                         <div class="progress-meta">
                             <div class="progress-label">Meet and Greet</div>
-                            <div class="progress-date"></div>
+                            <div class="progress-date">—</div>
                         </div>
                     </div>
 
@@ -269,7 +269,7 @@
 
                         <div class="progress-meta">
                             <div class="progress-label">Ready for Adoption</div>
-                            <div class="progress-date"></div>
+                            <div class="progress-date">—</div>
                         </div>
                     </div>
 
@@ -289,7 +289,7 @@
 
                         <div class="progress-meta">
                             <div class="progress-label">Adopted</div>
-                            <div class="progress-date"></div>
+                            <div class="progress-date">—</div>
                         </div>
                     </div>
 
@@ -339,7 +339,7 @@
 
         <div style="position:fixed; bottom:20px; right:20px; display:flex; gap:2px; align-items:center; z-index:9999;">
         <a href="admin-review.php" aria-label="Page 1" style="width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; text-decoration:none; color:#fff; background:#6e6e6e; font-weight:600; font-size:14px; box-shadow:0 4px 10px rgba(0,0,0,0.12);">1</a>
-        <a href="meet-and-greet-sechdule.php" aria-label="Page 2" style="width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; text-decoration:none; color:#fff; background:#6e6e6e; font-weight:600; font-size:14px; box-shadow:0 4px 10px rgba(0,0,0,0.12);">2</a>
+        <a href="meet-and-greet-schedule.php" aria-label="Page 2" style="width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; text-decoration:none; color:#fff; background:#6e6e6e; font-weight:600; font-size:14px; box-shadow:0 4px 10px rgba(0,0,0,0.12);">2</a>
         <a href="meet-and-greet-evaluation.php" aria-label="Page 3" style="width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; text-decoration:none; color:#fff; background:#6e6e6e; font-weight:600; font-size:14px; box-shadow:0 4px 10px rgba(0,0,0,0.12);">3</a>
         <a href="admin-ready-for-adoption.php" aria-label="Page 4" style="width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; text-decoration:none; color:#fff; background:#6e6e6e; font-weight:600; font-size:14px; box-shadow:0 4px 10px rgba(0,0,0,0.12);">4</a>
         <a href="admin-ready-for-adoption-confirmation.php" aria-label="Page 5" style="width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; text-decoration:none; color:#fff; background:#6e6e6e; font-weight:600; font-size:14px; box-shadow:0 4px 10px rgba(0,0,0,0.12);">5</a>
@@ -355,5 +355,6 @@
      <?php include __DIR__ . '/../includes/partials/footer.php'; ?>
 
 
+<script defer src="assets/js/progress-tracker.js?v=<?php echo filemtime(__DIR__ . '/assets/js/progress-tracker.js'); ?>"></script>
 </body>
 </html>

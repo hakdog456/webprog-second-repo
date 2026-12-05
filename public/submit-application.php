@@ -83,10 +83,11 @@ if (!rate_limit_allowed($conn, 'application', 10, 3600)) {
     exit;
 }
 
-// The pet must be a real pet - applications are never created against
-// invented placeholder rows.
+// The pet must be a real, still-available pet - applications are never
+// created against invented placeholder rows or pets that are already adopted.
 $petName = '';
-$checkPet = $conn->prepare('SELECT name FROM pets WHERE petID = ?');
+$petAdoptedById = 0;
+$checkPet = $conn->prepare('SELECT name, adoptedById FROM pets WHERE petID = ?');
 $checkPet->bind_param('i', $petId);
 $checkPet->execute();
 $checkPet->store_result();
@@ -102,9 +103,19 @@ if ($checkPet->num_rows === 0) {
     exit;
 }
 
-$checkPet->bind_result($petName);
+$checkPet->bind_result($petName, $petAdoptedById);
 $checkPet->fetch();
 $checkPet->close();
+
+if (!empty($petAdoptedById)) {
+    http_response_code(409);
+    echo json_encode([
+        'success' => false,
+        'message' => 'Sorry, ' . $petName . ' has already been adopted and is no longer available.'
+    ]);
+    $conn->close();
+    exit;
+}
 
 $stmt = $conn->prepare(
     'INSERT INTO transactions (petId, userId, userPayment, meetGreetDateTime, status, location, evaluation)

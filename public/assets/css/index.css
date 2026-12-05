@@ -80,9 +80,8 @@ body{
     align-items: center;
     /* border: 0.125rem solid violet; */
     overflow-x: hidden;
-    
-    /* Temporary bottom padding */
-    padding-bottom: 18.75rem;
+    /* footer sits in normal flow at the flex body's bottom (margin-top:auto) —
+       no magic padding-bottom needed (it used to leave a big gap under the footer) */
 
 }
 

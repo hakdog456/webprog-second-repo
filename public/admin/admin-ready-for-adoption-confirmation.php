@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../assets/css/global-application-styles.css\">
-    <title>Meet and Greet - Bark Twain</title>
-        <link rel="stylesheet" href="../assets/css/globalFooterNav.css\">
+    <link rel="stylesheet" href="../assets/css/global-application-styles.css">
+    <title>Jurassic Bark - Finalize Adoption</title>
+        <link rel="stylesheet" href="../assets/css/globalFooterNav.css">
     <script defer src="../assets/js/global.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/global.js'); ?>"></script>
     <script defer src="../assets/js/admin-ready-for-adoption-confirmation.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/admin-ready-for-adoption-confirmation.js'); ?>"></script>
     <script async src="../assets/js/check-if-admin.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/check-if-admin.js'); ?>"></script>
@@ -19,7 +19,7 @@
             align-items: center;
             flex-direction: column;
             position: relative;
-            padding-bottom: 500px;
+            padding-bottom: 0;
         }
 
         .admin-ready-final-container {
@@ -148,7 +148,7 @@
 
                         <div class="progress-meta">
                             <div class="progress-label">Application Placed</div>
-                            <div class="progress-date">October 20, 2025</div>
+                            <div class="progress-date">—</div>
                         </div>
                     </div>
 
@@ -169,7 +169,7 @@
 
                         <div class="progress-meta">
                             <div class="progress-label">Meet and Greet</div>
-                            <div class="progress-date">October 22, 2025</div>
+                            <div class="progress-date">—</div>
                         </div>
                     </div>
 
@@ -189,7 +189,7 @@
 
                         <div class="progress-meta">
                             <div class="progress-label">Ready for Adoption</div>
-                            <div class="progress-date">October 25, 2025</div>
+                            <div class="progress-date">—</div>
                         </div>
                     </div>
 
@@ -209,7 +209,7 @@
 
                         <div class="progress-meta">
                             <div class="progress-label">Adopted</div>
-                            <div class="progress-date"></div>
+                            <div class="progress-date">—</div>
                         </div>
                     </div>
 
@@ -222,7 +222,7 @@
             <h3 class="section-title">Adoption Confirmation</h3>
 
             <p class="verify-text">
-                Verify and approve Bark Twain's adoption to [name]?
+                Verify and approve <span data-pet-name>the pet's</span> adoption to <span data-adopter-name>the adopter</span>?
             </p>
         </div>
 
@@ -237,7 +237,7 @@
 
         <div style="position:fixed; bottom:20px; right:20px; display:flex; gap:2px; align-items:center; z-index:9999;">
         <a href="admin-review.php" aria-label="Page 1" style="width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; text-decoration:none; color:#fff; background:#6e6e6e; font-weight:600; font-size:14px; box-shadow:0 4px 10px rgba(0,0,0,0.12);">1</a>
-        <a href="meet-and-greet-sechdule.php" aria-label="Page 2" style="width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; text-decoration:none; color:#fff; background:#6e6e6e; font-weight:600; font-size:14px; box-shadow:0 4px 10px rgba(0,0,0,0.12);">2</a>
+        <a href="meet-and-greet-schedule.php" aria-label="Page 2" style="width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; text-decoration:none; color:#fff; background:#6e6e6e; font-weight:600; font-size:14px; box-shadow:0 4px 10px rgba(0,0,0,0.12);">2</a>
         <a href="meet-and-greet-evaluation.php" aria-label="Page 3" style="width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; text-decoration:none; color:#fff; background:#6e6e6e; font-weight:600; font-size:14px; box-shadow:0 4px 10px rgba(0,0,0,0.12);">3</a>
         <a href="admin-ready-for-adoption.php" aria-label="Page 4" style="width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; text-decoration:none; color:#fff; background:#6e6e6e; font-weight:600; font-size:14px; box-shadow:0 4px 10px rgba(0,0,0,0.12);">4</a>
         <a href="admin-ready-for-adoption-confirmation.php" aria-label="Page 5" style="width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; text-decoration:none; color:#fff; background:#6e6e6e; font-weight:600; font-size:14px; box-shadow:0 4px 10px rgba(0,0,0,0.12);">5</a>
@@ -254,5 +254,6 @@
     </div>
          <?php include __DIR__ . '/../../includes/partials/footer.php'; ?>
 
+<script defer src="../assets/js/progress-tracker.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/progress-tracker.js'); ?>"></script>
 </body>
 </html>

@@ -30,8 +30,8 @@
             min-height: 100vh;
             padding: 1rem;
             font-size: 1rem;
-            padding-bottom: 18.75rem;
-            padding-top: 4.375rem;
+            padding-bottom: 0;
+            padding-top: 6.25rem;
           }
 
           /* Main Frame*/
@@ -409,7 +409,7 @@
           @media (max-width: 768px) {
             body {
               padding-top: 6.25rem;
-              padding-bottom: 6.875rem;
+              padding-bottom: 0;
               min-height: 100vh;
             }
 

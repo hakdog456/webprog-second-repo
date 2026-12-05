@@ -38,10 +38,12 @@ body {
     /* background-attachment: ; */
     min-height: 100vh;
     color: #4a3728;
-    /* Smooth, responsive vertical padding across breakpoints.
+    /* Smooth, responsive top padding across breakpoints.
         Uses clamp so the padding decreases gradually instead of jumping
-        when media queries activate. */
-    padding: clamp(1.75rem, 6.5vw, 7.5rem) 0 clamp(1rem, 4.5vw, 5rem) 0;
+        when media queries activate. No bottom padding: the footer sits at
+        the flex body's bottom edge, so padding-bottom would only leave a
+        gap below the footer. */
+    padding: clamp(1.75rem, 6.5vw, 7.5rem) 0 0 0;
 }
 
         .pet-image {
@@ -70,7 +72,6 @@ body {
 
 .container {
     max-width: 93.75rem;
-    max-height: 144.4375rem;
     margin: 0 auto;
     padding: 0 2.5rem;
 }
