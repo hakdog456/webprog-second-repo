@@ -80,6 +80,42 @@
             align-items: center;
         }
 
+        .filter-controls input[type="search"] {
+            padding: 10px 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(61, 47, 31, 0.3);
+            background: rgba(238, 232, 213, 0.6);
+            color: #3d2f1f;
+            font-weight: 600;
+            font-family: inherit;
+            min-width: 200px;
+        }
+
+        .pager {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 18px 0 4px;
+            font-weight: 600;
+            color: #3d2f1f;
+        }
+
+        .pager button {
+            padding: 8px 18px;
+            border-radius: 14px;
+            border: 1px solid rgba(61, 47, 31, 0.4);
+            background: rgba(238, 232, 213, 0.7);
+            color: #3d2f1f;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .pager button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
         .transactions-container {
             position: relative;
             overflow: hidden;
@@ -302,6 +338,7 @@
                     <option value="users">Users</option>
                     <option value="pets">Pets</option>
                 </select>
+                <input type="search" id="datasetSearch" placeholder="Search..." aria-label="Search rows">
             </div>
         </div>
 
@@ -316,12 +353,52 @@
 
 
     <script>
+        // ---------- shared search + pagination ----------
+        const PER_PAGE = 10;
+        const paging = { dataset: 'transactions', query: '', page: 1 };
+
+        const rowMatches = (row, fields, query) => {
+            if (!query) return true;
+            const hay = fields.map(f => String(row[f] ?? '').toLowerCase()).join(' ');
+            return hay.includes(query);
+        };
+
+        const filterAndPage = (rows, fields) => {
+            const query = paging.query.trim().toLowerCase();
+            const filtered = rows.filter(r => rowMatches(r, fields, query));
+            const pageCount = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+            if (paging.page > pageCount) paging.page = pageCount;
+            const start = (paging.page - 1) * PER_PAGE;
+            return { slice: filtered.slice(start, start + PER_PAGE), filtered, pageCount };
+        };
+
+        const pagerHTML = (filtered, pageCount) => {
+            if (filtered.length <= PER_PAGE) return '';
+            return `
+                <div class="pager">
+                    <button id="prevPage" ${paging.page <= 1 ? 'disabled' : ''}>Prev</button>
+                    <span>Page ${paging.page} of ${pageCount} (${filtered.length} rows)</span>
+                    <button id="nextPage" ${paging.page >= pageCount ? 'disabled' : ''}>Next</button>
+                </div>
+            `;
+        };
+
+        const wirePager = (rerender) => {
+            const prev = document.getElementById('prevPage');
+            const next = document.getElementById('nextPage');
+            if (prev) prev.addEventListener('click', () => { paging.page--; rerender(); });
+            if (next) next.addEventListener('click', () => { paging.page++; rerender(); });
+        };
+
         const renderTransactions = (transactions) => {
             const contentDiv = document.getElementById('transactionsContent');
-            if (!transactions.length) {
+            const { slice, filtered, pageCount } = filterAndPage(transactions,
+                ['transactionId', 'petId', 'petName', 'userId', 'userName', 'username', 'status', 'location']);
+            if (!filtered.length) {
                 contentDiv.innerHTML = '<div class="loading-message">No transactions found.</div>';
                 return;
             }
+            transactions = slice;
 
             let tableHTML = `
                 <table class="transactions-table">
@@ -371,15 +448,19 @@
                 </table>
             `;
 
-            contentDiv.innerHTML = tableHTML;
+            contentDiv.innerHTML = tableHTML + pagerHTML(filtered, pageCount);
+            wirePager(() => renderTransactions(window.__transactionsCache || []));
         };
 
         const renderUsers = (users) => {
             const contentDiv = document.getElementById('transactionsContent');
-            if (!users.length) {
+            const { slice, filtered, pageCount } = filterAndPage(users,
+                ['userId', 'name', 'username', 'email', 'privilege']);
+            if (!filtered.length) {
                 contentDiv.innerHTML = '<div class="loading-message">No users found.</div>';
                 return;
             }
+            users = slice;
 
             let tableHTML = `
                 <table class="transactions-table">
@@ -412,15 +493,19 @@
                 </table>
             `;
 
-            contentDiv.innerHTML = tableHTML;
+            contentDiv.innerHTML = tableHTML + pagerHTML(filtered, pageCount);
+            wirePager(() => renderUsers(window.__usersCache || []));
         };
 
         const renderPets = (pets) => {
             const contentDiv = document.getElementById('transactionsContent');
-            if (!pets.length) {
+            const { slice, filtered, pageCount } = filterAndPage(pets,
+                ['petId', 'name', 'type', 'breed', 'age', 'adoptedById', 'adoptedByName']);
+            if (!filtered.length) {
                 contentDiv.innerHTML = '<div class="loading-message">No pets found.</div>';
                 return;
             }
+            pets = slice;
 
             let tableHTML = `
                 <table class="transactions-table">
@@ -459,7 +544,8 @@
                 </table>
             `;
 
-            contentDiv.innerHTML = tableHTML;
+            contentDiv.innerHTML = tableHTML + pagerHTML(filtered, pageCount);
+            wirePager(() => renderPets(window.__petsCache || []));
         };
 
         const loadTransactions = async () => {
@@ -485,6 +571,7 @@
                 if (!data.success || !data.users) {
                     throw new Error(data.message || 'No users found');
                 }
+                window.__usersCache = data.users;
                 renderUsers(data.users);
             } catch (err) {
                 console.error('Error loading users:', err);
@@ -512,6 +599,10 @@
         const datasetSelect = document.getElementById('datasetSelect');
         datasetSelect.addEventListener('change', (e) => {
             const value = e.target.value;
+            paging.dataset = value;
+            paging.query = '';
+            paging.page = 1;
+            document.getElementById('datasetSearch').value = '';
             document.getElementById('transactionsContent').innerHTML = '<div class="loading-message">Loading...</div>';
             if (value === 'users') {
                 loadUsers();
@@ -520,6 +611,24 @@
             } else {
                 loadTransactions();
             }
+        });
+
+        // Search re-filters the current dataset from its cache; typing resets to page 1.
+        const datasetSearch = document.getElementById('datasetSearch');
+        let searchTimer = null;
+        datasetSearch.addEventListener('input', (e) => {
+            paging.query = e.target.value;
+            paging.page = 1;
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(() => {
+                if (paging.dataset === 'users') {
+                    renderUsers(window.__usersCache || []);
+                } else if (paging.dataset === 'pets') {
+                    renderPets(window.__petsCache || []);
+                } else {
+                    renderTransactions(window.__transactionsCache || []);
+                }
+            }, 200);
         });
 
         const getStatusClass = (status) => {
