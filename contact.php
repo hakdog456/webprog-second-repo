@@ -31,13 +31,13 @@
           <h2>Contact us!</h2>
           <form onsubmit="return openMailto(this);">
             <label>Name:</label>
-            <input type="text" name="name" placeholder="Your Name" required />
+            <input type="text" name="name" placeholder="Your Name" aria-label="Your name" required />
 
             <label>Email:</label>
-            <input type="email" name="email" placeholder="Your Email" required />
+            <input type="email" name="email" placeholder="Your Email" aria-label="Your email" required />
 
             <label>Subject:</label>
-            <input type="text" name="subject" placeholder="Subject" required />
+            <input type="text" name="subject" placeholder="Subject" aria-label="Subject" required />
 
             <label>Message:</label>
             <textarea rows="4" name="message" placeholder="Your Message" required></textarea>

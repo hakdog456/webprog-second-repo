@@ -507,3 +507,19 @@ a{
   padding: 0 0.1rem;
 }
 .toast__close:focus-visible { outline: 2px solid #3d2c1e; border-radius: 2px; }
+
+/* ---------- SKIP LINK (accessibility) ---------- */
+.skipLink {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 9999;
+  background: var(--accent, #2c5f4a);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 0 0 6px 0;
+  font-weight: 600;
+}
+.skipLink:focus {
+  left: 0;
+}

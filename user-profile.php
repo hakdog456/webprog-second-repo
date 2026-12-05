@@ -1017,10 +1017,10 @@ document.addEventListener('DOMContentLoaded', function() {
           </div>
           <div class="editor-form">
             <div class="editor-fields">
-              <div class="field-row"><label>Name</label><input type="text" /></div>
-              <div class="field-row"><label>Breed</label><input type="text" /></div>
-              <div class="field-row"><label>Age</label><input type="text" /></div>
-              <div class="field-row"><label>Gender</label><input type="text" /></div>
+              <div class="field-row"><label>Name</label><input type="text" aria-label="Name" /></div>
+              <div class="field-row"><label>Breed</label><input type="text" aria-label="Breed" /></div>
+              <div class="field-row"><label>Age</label><input type="text" aria-label="Age" /></div>
+              <div class="field-row"><label>Gender</label><input type="text" aria-label="Gender" /></div>
               <div class="field-row"><label>Description</label><textarea></textarea></div>
             </div>
             <div class="editor-actions"><button class="editor-update-btn" type="button">Update</button></div>

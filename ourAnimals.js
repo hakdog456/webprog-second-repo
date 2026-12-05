@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
 					<p class="petType">${escapeHtml(pet.breed)}, ${escapeHtml(ageText)}</p>
 				</div>
 				<div class="buttons">
-					<img class="heartBtn" src="images/ourAnimalsImages/heart icon.svg" alt="">
+					<img class="heartBtn" role="button" tabindex="0" aria-pressed="false" aria-label="Like ${escapeHtml(pet.name)}" src="images/ourAnimalsImages/heart icon.svg" alt="">
 					<a href="petDetails.php">
 						<div class="knowMoreBtn"><p>Know More</p></div>
 					</a>
@@ -88,6 +88,13 @@ document.addEventListener('DOMContentLoaded', () => {
 					e.preventDefault();
 					e.stopPropagation();
 					toggleLike(pet, heartBtn);
+				});
+				// Keyboard support for the heart toggle
+				heartBtn.addEventListener('keydown', (e) => {
+					if (e.key === 'Enter' || e.key === ' ') {
+						e.preventDefault();
+						toggleLike(pet, heartBtn);
+					}
 				});
 				// Check if pet is already liked
 				checkIfLiked(pet, heartBtn);

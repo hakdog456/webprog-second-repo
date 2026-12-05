@@ -60,3 +60,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   } catch (e) {}
 })
+// ---------- SKIP LINK TARGET ----------
+// Pages don't all share a <main> wrapper, so tag the first real content
+// element after the nav with #mainContent for the skip link.
+(function () {
+  if (document.getElementById("mainContent")) return
+  const nav = document.querySelector(".nav")
+  if (!nav) return
+  let el = nav.nextElementSibling
+  while (el && el.classList.contains("navMobileSlide")) el = el.nextElementSibling
+  if (el) el.id = "mainContent"
+  // fall back to the footer nav's previous sibling if content follows nav oddly
+  if (el && !el.querySelector) return
+})()

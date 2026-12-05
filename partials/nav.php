@@ -4,6 +4,8 @@
 //   $navOurAnimalsHref   - where 'Our Animals' points (default 'ourAnimals.php'; admin pages pass 'adminAnimals.php')
 //   $showUserProfileLink - hide the user-icon link (default shown)
 ?>
+<!-- Skip link: visible only when keyboard-focused, jumps past the nav -->
+    <a class="skipLink" href="#mainContent">Skip to main content</a>
 <!-- NAV BAR -->
     <div class="nav">
         <!-- Burger menu button for mobile -->

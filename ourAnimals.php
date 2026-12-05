@@ -36,6 +36,9 @@ if (isset($_GET['json'])) {
 <body>
     <div id="petsData" data-pets='<?php echo htmlspecialchars(json_encode($pets, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8'); ?>' hidden></div>
 
+    <!-- Skip link: visible only when keyboard-focused, jumps past the nav -->
+    <a class="skipLink" href="#mainContent">Skip to main content</a>
+
     <div class="nav">
         <!-- Burger menu button for mobile -->
         <div class="burgerMenuCon" >

@@ -35,7 +35,7 @@
     <div class="homeIntro" >
         <!-- Main Content -->
         <div class="mainContent">
-            <img class="homeIntroLogo" src="images/3d Logo.png" alt="" width="518" height="419">
+            <img class="homeIntroLogo" src="images/3d Logo.png" alt="Jurassic Bark 3D logo" width="518" height="419">
             <h1>
                 EVERY TAIL
                 <br>
@@ -64,13 +64,13 @@
             </div>
             <div class="carouselCon">
                 <!-- <div class="petPic place1 ">
-                    <img src="images/Bark-Twaine-BEAGLE 1.png" alt="" width="575" height="572" loading="lazy">
+                    <img src="images/Bark-Twaine-BEAGLE 1.png" alt="Bark Twaine, a beagle available for adoption" width="575" height="572" loading="lazy">
                 </div>
                 <div class="petPic place2 ">
-                    <img src="images/Nina-Tucker-GERMAN_SHEPHERD 1.png" alt="" width="589" height="748" loading="lazy">
+                    <img src="images/Nina-Tucker-GERMAN_SHEPHERD 1.png" alt="Nina Tucker, a German Shepherd available for adoption" width="589" height="748" loading="lazy">
                 </div>
                 <div class="petPic place3 ">
-                    <img src="images/Turing-POODLE 1.png" alt="" width="552" height="719" loading="lazy">
+                    <img src="images/Turing-POODLE 1.png" alt="Turing, a poodle available for adoption" width="552" height="719" loading="lazy">
                 </div> -->
                 <!-- <div class="petPic place3 next3"></div> -->
             </div>
@@ -90,7 +90,7 @@
                 <img class="sideBranchImg" src="images/homeImages/side-branch.webp" alt="" width="636" height="476" loading="lazy">
     
                 <!-- Our Story Image Dogs -->
-                <img class="ourStoryDogsImg" src="images/homeImages/ourStory-Image.webp" alt="" width="834" height="633" loading="lazy">
+                <img class="ourStoryDogsImg" src="images/homeImages/ourStory-Image.webp" alt="Dogs resting together at the rescue" width="834" height="633" loading="lazy">
             </div>
             <div class="ourStorycontentHolder">
                 <h2>OUR STORY</h2>
@@ -118,7 +118,7 @@
 
             <div class="ourMissionImageHolder">
                 <!-- Cat Image for Our Mission -->
-                <img class="catImg" src="images/homeImages/cat-image.webp" alt="" width="853" height="625" loading="lazy">
+                <img class="catImg" src="images/homeImages/cat-image.webp" alt="A cat looking up, available for adoption" width="853" height="625" loading="lazy">
 
                 <!-- Right Branch after cat -->
                 <img class="rightBranchImg" src="images/homeImages/BranchRight.webp" alt="" width="684" height="560" loading="lazy">
@@ -131,7 +131,7 @@
 
             <div class="adoptionProcessImageHolder">
                 <!-- Adoption Process Image -->
-                <img class="adoptionProcessImg" src="images/homeImages/Adoption-Process-Panel.webp" alt="" width="735" height="1239" loading="lazy">
+                <img class="adoptionProcessImg" src="images/homeImages/Adoption-Process-Panel.webp" alt="Illustrated steps of the adoption process" width="735" height="1239" loading="lazy">
             </div>
 
             <div class="adoptionProcessContent">
@@ -157,7 +157,7 @@
     <div class="contactUs">
         <div class="contactUsImageHolder" >
             <!-- Cat Contact US Picture -->
-            <img class="contactUsCat" src="images/homeImages/cat.webp" alt="" width="637" height="774" loading="lazy">
+            <img class="contactUsCat" src="images/homeImages/cat.webp" alt="A cat sitting next to the contact details" width="637" height="774" loading="lazy">
         </div>       
 
         <div class="contactUsContent" >
@@ -166,15 +166,15 @@
                 <p class="contactHead" >CONTACT US!</p>
                 <div class="input">
                     <p>NAME: </p>
-                    <input type="text">
+                    <input type="text" aria-label="Name">
                 </div>
                 <div class="input">
                     <p>EMAIL: </p>
-                    <input type="text">
+                    <input type="text" aria-label="Email">
                 </div>
                 <div class="input">
                     <p>SUBJECT: </p>
-                    <input type="text">
+                    <input type="text" aria-label="Subject">
                 </div>
                 <div id="msgInput" class="input">
                     <p>MESSAGE: </p>

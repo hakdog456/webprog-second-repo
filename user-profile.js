@@ -123,8 +123,8 @@ document.addEventListener('DOMContentLoaded', () => {
 				</div>
 				<div class="pet-breed-age">${pet.breed}, ${ageText}</div>
 				<div class="pet-actions">
-					<div class="heart" aria-hidden="true">
-						<img class="heart-icon" src="svgs/heart.svg" alt="Like">
+					<div class="heart" role="button" tabindex="0" aria-pressed="false" aria-label="Like ${pet.name}">
+						<img class="heart-icon" src="svgs/heart.svg" alt="">
 					</div>
 					<button class="pet-btn" data-pet-id="${pet.petId}" data-nav-url="${navigationUrl}">${buttonText}</button>
 				</div>
@@ -135,12 +135,19 @@ document.addEventListener('DOMContentLoaded', () => {
 			overlayCell.className = 'pet-overlay-cell';
 
 			// Heart button functionality
-			const heartIcon = petCard.querySelector('.heart-icon');
+			const heartIcon = petCard.querySelector('.heart');
 			if (heartIcon) {
 				heartIcon.addEventListener('click', (e) => {
 					e.preventDefault();
 					e.stopPropagation();
 					toggleLike(pet, heartIcon);
+				});
+				// Keyboard support for the heart toggle
+				heartIcon.addEventListener('keydown', (e) => {
+					if (e.key === 'Enter' || e.key === ' ') {
+						e.preventDefault();
+						toggleLike(pet, heartIcon);
+					}
 				});
 
 				// Check if already liked
@@ -212,6 +219,7 @@ document.addEventListener('DOMContentLoaded', () => {
 						console.log('✅ Pet is liked, adding class');
 						heartIcon.classList.add('liked');
 						heartIcon.classList.remove('unliked');
+						heartIcon.setAttribute('aria-pressed', 'true');
 					} else {
 						console.log('❌ Pet is not liked');
 					}
@@ -270,9 +278,11 @@ document.addEventListener('DOMContentLoaded', () => {
 						if (data.liked) {
 							console.log('Adding liked class');
 							heartIcon.classList.add('liked');
+							heartIcon.setAttribute('aria-pressed', 'true');
 						} else {
 							console.log('Adding unliked class');
 							heartIcon.classList.add('unliked');
+							heartIcon.setAttribute('aria-pressed', 'false');
 						}
 					} else {
 						console.error('❌ Server returned success=false:', data);

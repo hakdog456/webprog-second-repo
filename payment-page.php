@@ -320,17 +320,17 @@
             
             <div class="payment-methods">
                 <div class="payment-method">
-                    <img src="svgs/credit_card.svg" class="payment-icon" viewBox="0 0 24 24">
+                    <img src="svgs/credit_card.svg" class="payment-icon" viewBox="0 0 24 24" alt="Credit card payment option">
                     <div class="payment-label">Credit Card</div>
                 </div>
                 
                 <div class="payment-method">
-                    <img src="svgs/gcash.svg" class="payment-icon" viewBox="0 0 24 24" fill="none">
+                    <img src="svgs/gcash.svg" class="payment-icon" viewBox="0 0 24 24" fill="none" alt="GCash payment option">
                     <div class="payment-label">GCash</div>
                 </div>
                 
                 <div class="payment-method">
-                    <img src="svgs/bank_transfer.svg" class="payment-icon" viewBox="0 0 24 24" fill="none">
+                    <img src="svgs/bank_transfer.svg" class="payment-icon" viewBox="0 0 24 24" fill="none" alt="Bank transfer payment option">
                     <div class="payment-label">Bank Transfer</div>
                 </div>
             </div>
@@ -338,22 +338,22 @@
             <div class="form-row form-row-2">
                 <div class="form-group">
                     <label>Card Number</label>
-                    <input type="text" class="w-579" placeholder="1234 5678 9012 3456">
+                    <input type="text" class="w-579" placeholder="1234 5678 9012 3456" aria-label="Card number">
                 </div>
                 <div class="form-group">
                     <label>Expiry Date</label>
-                    <input type="text" class="w-407" placeholder="MM/YY">
+                    <input type="text" class="w-407" placeholder="MM/YY" aria-label="Card expiry date">
                 </div>
             </div>
 
             <div class="form-row form-row-2">
                 <div class="form-group">
                     <label>Card Holder Name</label>
-                    <input type="text" class="w-579" placeholder="John Doe">
+                    <input type="text" class="w-579" placeholder="John Doe" aria-label="Cardholder name">
                 </div>
                 <div class="form-group">
                     <label>CVV</label>
-                    <input type="text" class="w-407" placeholder="123">
+                    <input type="text" class="w-407" placeholder="123" aria-label="Card verification code">
                 </div>
             </div>
 
