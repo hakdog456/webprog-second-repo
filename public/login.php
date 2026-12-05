@@ -86,9 +86,9 @@ $conn->close();
         flex-direction: column;
         min-height: 100vh;
         padding: 1rem;
-        font-size: 16px;
-        padding-bottom: 230px;
-        padding-top: 70px;
+        font-size: 1rem;
+        padding-bottom: 14.375rem;
+        padding-top: 4.375rem;
       }
 
       /* Main Frame*/
@@ -166,7 +166,7 @@ $conn->close();
 
       .form-group{
         display: grid;
-        grid-template-columns: 120px 1fr;
+        grid-template-columns: 7.5rem 1fr;
         align-items: center;
         position: relative;
         width: 100%;
@@ -199,7 +199,7 @@ $conn->close();
       .form-group input:-webkit-autofill:hover,
       .form-group input:-webkit-autofill:focus,
       .form-group input:-webkit-autofill:active {
-        -webkit-box-shadow: 0 0 0 30px transparent inset !important;
+        -webkit-box-shadow: 0 0 0 1.875rem transparent inset !important;
         -webkit-text-fill-color: #444E27 !important;
         transition: background-color 5000s ease-in-out 0s;
       }
@@ -477,7 +477,7 @@ $conn->close();
 
       @media (max-width: 480px) {
         body{
-          padding-bottom: 150px;
+          padding-bottom: 9.375rem;
         }
         form {
           width: 90%;
@@ -516,12 +516,12 @@ $conn->close();
           min-height: 100vh;
         }
         .HomeFooter{
-          margin-top: 40px;
+          margin-top: 2.5rem;
         }
 
         .footerBg{
           height: auto;
-          min-height: 240px;
+          min-height: 15rem;
         }
       }
     </style>
@@ -543,7 +543,7 @@ $conn->close();
             </div>
 
             <?php if (!empty($error)) : ?>
-                <div class="error-message" style="color:red; margin-bottom:10px;">
+                <div class="error-message" style="color:red; margin-bottom:0.625rem;">
                     <?php echo $error; ?>
                 </div>
             <?php endif; ?>

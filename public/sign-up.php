@@ -29,9 +29,9 @@
             flex-direction: column;
             min-height: 100vh;
             padding: 1rem;
-            font-size: 16px;
-            padding-bottom: 300px;
-            padding-top: 70px;
+            font-size: 1rem;
+            padding-bottom: 18.75rem;
+            padding-top: 4.375rem;
           }
 
           /* Main Frame*/
@@ -104,7 +104,7 @@
 
           .form-group{
             display: grid;
-            grid-template-columns: 120px 1fr;
+            grid-template-columns: 7.5rem 1fr;
             align-items: center;
             position: relative;
             width: 100%;
@@ -114,7 +114,7 @@
           }
 
           .form-group.confirm-password-group {
-            grid-template-columns: 120px 1fr;
+            grid-template-columns: 7.5rem 1fr;
           }
 
           .form-group.confirm-password-group label {
@@ -147,7 +147,7 @@
           .form-group input:-webkit-autofill:hover,
           .form-group input:-webkit-autofill:focus,
           .form-group input:-webkit-autofill:active {
-            -webkit-box-shadow: 0 0 0 30px transparent inset !important;
+            -webkit-box-shadow: 0 0 0 1.875rem transparent inset !important;
             -webkit-text-fill-color: #444E27 !important;
             transition: background-color 5000s ease-in-out 0s;
           }
@@ -350,13 +350,13 @@
             }
 
             .form-group {
-              grid-template-columns: 120px 1fr;
+              grid-template-columns: 7.5rem 1fr;
               gap: 1rem;
               margin-bottom: 1.5rem;
             }
 
             .form-group.confirm-password-group {
-              grid-template-columns: 120px 1fr;
+              grid-template-columns: 7.5rem 1fr;
             }
 
             .form-group label {
@@ -408,8 +408,8 @@
           /* Mobile Styles */
           @media (max-width: 768px) {
             body {
-              padding-top: 100px;
-              padding-bottom: 110px;
+              padding-top: 6.25rem;
+              padding-bottom: 6.875rem;
               min-height: 100vh;
             }
 
@@ -463,7 +463,7 @@
             }
 
             .form-group {
-              grid-template-columns: 140px 1fr;
+              grid-template-columns: 8.75rem 1fr;
               gap: 0.5rem;
               margin-bottom: 1rem;
               text-align: left;
@@ -471,7 +471,7 @@
             }
 
             .form-group.confirm-password-group {
-              grid-template-columns: 140px 1fr;
+              grid-template-columns: 8.75rem 1fr;
             }
 
             .form-group.confirm-password-group label {
@@ -594,11 +594,11 @@
               min-height: 100vh;
             }
             .HomeFooter{
-              margin-top: 40px;
+              margin-top: 2.5rem;
             }
             .footerBg{
               height: auto;
-              min-height: 240px;
+              min-height: 15rem;
             }
           }
         </style>

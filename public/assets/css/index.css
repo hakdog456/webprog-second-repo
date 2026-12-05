@@ -882,4 +882,8 @@ textarea {
 .catImg { width: 53.3125rem; height: auto; }
 .rightBranchImg { width: 42.75rem; height: auto; }
 .contactUsCat { width: 39.8125rem; height: auto; }
-.adoptionProcessImg { max-width: 88%; }
+/* desktop: sized in rem (HTML width="735" attr would otherwise pin it);
+   ≤930px keeps its own width:88% rule from the media block above */
+@media only screen and (min-width: 931px) {
+  .adoptionProcessImg { width: 45.9375rem; height: auto; }
+}

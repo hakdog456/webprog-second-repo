@@ -109,13 +109,25 @@ body{
   flex-wrap: wrap;
 }
 
+/* magnifier icon: HTML gives the svg width/height="40" attrs — override so it
+   scales with the root font-size */
+.searchIcon{
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.searchBar img{
+  width: 2.5rem;
+  height: auto;
+}
+
 /* the search input rendered inside the pill */
 .searchBar input{
   border: none;
   outline: none;
   background: transparent;
   width: 85%;
-  font-size: 1.1em;
+  font-size: 1.25rem;
   padding: 0.5em;
 }
 
@@ -129,8 +141,8 @@ body{
 
 .filterBar select{
   font-family: inherit;
-  font-size: 0.95rem;
-  padding: 0.5rem 0.875rem;
+  font-size: 1.0625rem;
+  padding: 0.5625rem 1.0625rem;
   border: 0.125rem solid #444E27;
   border-radius: 6.25rem;
   background: transparent;
@@ -245,6 +257,13 @@ body{
   position: relative;
 }
 
+/* heart img carries width/height="50" attributes — override so it scales with
+   the root font-size (≤730px keeps its own 2rem width in the media block) */
+.heartBtn{
+  width: 3.125rem;
+  height: auto;
+}
+
 /* TABLET BREAK */
 @media only screen and (max-width: 1000px) {
 
@@ -301,6 +320,11 @@ body{
 
   .searchBar img, .filterIconCon img{
     width: 1.5625rem;
+  }
+
+  .searchIcon{
+    width: 1.25rem;
+    height: 1.25rem;
   }
   
 

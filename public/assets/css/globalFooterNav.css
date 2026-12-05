@@ -92,6 +92,19 @@ a{
   justify-content: center;
 
 }
+
+/* the <img> carries fixed width/height attributes (168x36) — override them so
+   the logo scales with the root font-size instead of staying pixel-fixed */
+.navLogo img{
+  width: 10.5rem;
+  height: auto;
+}
+
+/* same for the inline user svg (width/height="40" attributes) */
+.navControls .userIcon{
+  width: 2.5rem;
+  height: 2.5rem;
+}
 .mainNav{
   display: flex;
   align-items: center;
