@@ -95,18 +95,17 @@ $ageText = $pet ? ($pet['age'] > 1 ? $pet['age'] . ' years old' : $pet['age'] . 
             <div class="petText">
                 <p class="name"><?php echo htmlspecialchars($pet['name']); ?></p>
                 <div class="details">
-                    <p class="petTypeText" style="text-align: center" >
+                    <p class="petTypeText">
                         <?php echo htmlspecialchars($pet['breed']); ?> | <?php echo $ageText; ?> | <?php echo htmlspecialchars($gender); ?>
                     </p>
-                    <br>
-                    Coat Length: <?php echo htmlspecialchars($coatLength); ?> <br>
-                    Color: <?php echo htmlspecialchars($color); ?> <br>
-                    Vaccinated: <?php echo htmlspecialchars($vaccinated); ?> <br>
-                    Neutered/Spayed: <?php echo htmlspecialchars($neutered); ?>
-                    <br><br>
-                    <?php echo htmlspecialchars($personality); ?>
-                    <br><br>
-                    Adoption Fee: ₱<?php echo number_format($pet['price'], 2); ?>
+                    <ul class="attrList">
+                        <li><span class="attrLabel">Coat Length</span><span class="attrValue"><?php echo htmlspecialchars($coatLength); ?></span></li>
+                        <li><span class="attrLabel">Color</span><span class="attrValue"><?php echo htmlspecialchars($color); ?></span></li>
+                        <li><span class="attrLabel">Vaccinated</span><span class="attrValue"><?php echo htmlspecialchars($vaccinated); ?></span></li>
+                        <li><span class="attrLabel">Neutered/Spayed</span><span class="attrValue"><?php echo htmlspecialchars($neutered); ?></span></li>
+                    </ul>
+                    <p class="petDesc"><?php echo htmlspecialchars($personality); ?></p>
+                    <p class="fee">Adoption Fee: <strong>₱<?php echo number_format($pet['price'], 2); ?></strong></p>
                 </div>
             </div>
 

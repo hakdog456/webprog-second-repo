@@ -152,17 +152,52 @@ body{
 .petContent{
     display: flex;
     color: var(--fontColor);
+    /* keep the text block away from the card edges and the photo at every width */
+    padding: 2.75rem 2.5rem 2.5rem 1.5rem;
+    gap: 1.5rem;
+    min-width: 0;
 }
 
 .petText{
     font-size: 1.5rem;
-    margin-top: 7%;
     font-weight: 100;
-    margin-right: 0.625rem;
+    min-width: 0;
+    flex: 1 1 auto;
 }
 
 .details {
-    white-space: pre-wrap !important;
+    margin-top: 0.875rem;
+    line-height: 1.6;
+}
+
+/* structured attribute rows — label and value on one clean line each */
+.attrList{
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0;
+}
+
+.attrList li{
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    border-bottom: 0.0625rem solid rgba(34, 49, 37, 0.18);
+    padding: 0.3rem 0;
+}
+
+.attrValue{
+    font-weight: 600;
+    text-align: right;
+}
+
+.petDesc{
+    margin-top: 0.875rem;
+    font-size: 1.125rem;
+    line-height: 1.65;
+}
+
+.fee{
+    margin-top: 1rem;
 }
 
 .name{
@@ -174,8 +209,9 @@ body{
   flex-direction: column;
   position: relative;
   justify-content: space-between;
-  padding-right: 2%;
-  margin-top: 7%;
+  flex: 0 0 auto;
+  width: 17.5rem;
+  margin-top: 0;
 }
 
 
@@ -271,8 +307,12 @@ body{
     margin-top: 0.625rem;
   }
 
+  /* .petControls still holds the heart icon inline with the text at this
+     width — sizing it 100% starved .petText of space and wrapped every
+     letter onto its own line */
   .petControls{
-    width: 100%;
+    width: auto;
+    flex: 0 0 auto;
   }
 
 }

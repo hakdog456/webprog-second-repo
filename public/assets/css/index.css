@@ -590,9 +590,12 @@ textarea {
   box-shadow: 0 0.1875rem 0.625rem rgba(34, 49, 37, 0.18);
 }
 
-.sideText{
-  font-family: "Chakra Petch";
-  font-size: 1rem;
+.sideText{ font-family: "Chakra Petch"; font-size: 1rem;
+  /* sits on the olive overlay background — the inherited dark olive text
+     (#444E27) had ~1.8:1 contrast and disappeared; use light cream + weight */
+  color: #f7f4e6;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .homeBg1{
