@@ -2,7 +2,9 @@
 if (isset($_GET['json'])) {
     require_once __DIR__ . '/db.php';
     $mysqli = db_mysqli();
-    $result = $mysqli->query('SELECT petID AS petId, name, type, breed, age, price, details, imageDirectory FROM pets WHERE adoptedById IS NULL ORDER BY petID DESC');
+    // Include adopted pets too so the status filter can show them; the
+    // client-side filter defaults to hiding them.
+    $result = $mysqli->query('SELECT petID AS petId, name, type, breed, age, price, details, imageDirectory, adoptedById FROM pets ORDER BY petID DESC');
     if (!$result) {
         // Server error - never echo mysqli error text to the browser
         http_response_code(500);
@@ -100,9 +102,34 @@ if (isset($_GET['json'])) {
 
     </div>
 
-    <div class="searchBarSection">
+    <div class="searchBarSection" id="mainContent">
         <div class="searchBar">
             <img src="images/ourAnimalsImages/search.svg" alt="">
+            <input type="search" id="petSearch" aria-label="Search pets" placeholder="Search pets...">
+        </div>
+        <div class="filterBar">
+            <select id="filterSpecies" aria-label="Filter by species">
+                <option value="">All species</option>
+                <option value="Dog">Dog</option>
+                <option value="Cat">Cat</option>
+            </select>
+            <select id="filterAge" aria-label="Filter by age">
+                <option value="">All ages</option>
+                <option value="young">Under 1 year</option>
+                <option value="adult">1 - 7 years</option>
+                <option value="senior">8+ years</option>
+            </select>
+            <select id="filterStatus" aria-label="Filter by adoption status">
+                <option value="">All statuses</option>
+                <option value="available" selected>Available</option>
+                <option value="adopted">Adopted</option>
+            </select>
+            <select id="sortBy" aria-label="Sort pets">
+                <option value="newest">Newest first</option>
+                <option value="name">Name A-Z</option>
+                <option value="ageAsc">Age: low to high</option>
+                <option value="ageDesc">Age: high to low</option>
+            </select>
         </div>
     </div>
 

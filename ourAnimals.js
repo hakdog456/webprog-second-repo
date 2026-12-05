@@ -28,29 +28,71 @@ document.addEventListener('DOMContentLoaded', () => {
 		.then(res => res.json())
 		.then(pets => {
 			allPets = pets;
-			renderPets(pets);
+			applyFilters();
 		})
 		.catch(() => {
 			petsList.innerHTML = '<p>Failed to load pets.</p>';
 		});
 
-	searchInput.addEventListener('input', (e) => {
-		const query = e.target.value.trim().toLowerCase();
-		if (!query) {
-			renderPets(allPets);
-			return;
+	// ---------- Search / filter / sort ----------
+	// All controls funnel through applyFilters() so they combine cleanly.
+	function parseDetails(pet) {
+		let details = {};
+		if (pet.details) {
+			try { details = JSON.parse(pet.details); } catch {}
 		}
-		const filtered = allPets.filter(pet => {
-			let details = {};
-			if (pet.details) {
-				try { details = JSON.parse(pet.details); } catch {}
-			}
+		return details;
+	}
+
+	function ageBand(pet) {
+		const n = Number(pet && pet.age) || 0;
+		if (n < 1) return 'young';
+		if (n <= 7) return 'adult';
+		return 'senior';
+	}
+
+	function applyFilters() {
+		const query = searchInput.value.trim().toLowerCase();
+		const species = (document.getElementById('filterSpecies') || {}).value || '';
+		const age = (document.getElementById('filterAge') || {}).value || '';
+		const status = (document.getElementById('filterStatus') || {}).value || '';
+		const sort = (document.getElementById('sortBy') || {}).value || 'newest';
+
+		let pets = allPets.filter(pet => {
+			const details = parseDetails(pet);
 			const gender = details.gender || '';
 			const text = [pet.name, pet.type, pet.breed, gender, pet.age, pet.price, pet.imageDirectory]
 				.map(x => String(x).toLowerCase()).join(' ');
-			return text.includes(query);
+			if (query && !text.includes(query)) return false;
+			if (species && String(pet.type || '').toLowerCase() !== species.toLowerCase()) return false;
+			if (age && ageBand(pet) !== age) return false;
+			const isAdopted = !!(pet.adoptedById || pet.adoptedbyId);
+			if (status === 'available' && isAdopted) return false;
+			if (status === 'adopted' && !isAdopted) return false;
+			return true;
 		});
-		renderPets(filtered);
+
+		pets = pets.slice().sort((a, b) => {
+			switch (sort) {
+				case 'name':
+					return String(a.name || '').localeCompare(String(b.name || ''), undefined, { sensitivity: 'base' });
+				case 'ageAsc':
+					return (Number(a.age) || 0) - (Number(b.age) || 0);
+				case 'ageDesc':
+					return (Number(b.age) || 0) - (Number(a.age) || 0);
+				case 'newest':
+				default:
+					return (Number(b.petId || b.petID) || 0) - (Number(a.petId || a.petID) || 0);
+			}
+		});
+
+		renderPets(pets);
+	}
+
+	searchInput.addEventListener('input', applyFilters);
+	['filterSpecies', 'filterAge', 'filterStatus', 'sortBy'].forEach(id => {
+		const el = document.getElementById(id);
+		if (el) el.addEventListener('change', applyFilters);
 	});
 
 	function renderPets(pets) {
@@ -70,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
 					<img src="${escapeHtml(pet.imageDirectory)}" alt="${escapeHtml(pet.name)}" loading="lazy">
 				</div>
 				<div class="petDetails">
-					<p class="petName">${escapeHtml(pet.name)}</p>
+					<p class="petName">${escapeHtml(pet.name)}${pet.adoptedById ? ' <span class="adoptedTag">Adopted</span>' : ''}</p>
 					<p class="petGender">${escapeHtml(gender)}</p>
 					<p class="petType">${escapeHtml(pet.breed)}, ${escapeHtml(ageText)}</p>
 				</div>

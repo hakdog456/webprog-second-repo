@@ -103,6 +103,51 @@ body{
   padding-right: 2%;
 }
 
+/* search + filter row wraps so the filter bar sits under the search field */
+.searchBarSection{
+  flex-wrap: wrap;
+}
+
+/* the search input rendered inside the pill */
+.searchBar input{
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 85%;
+  font-size: 1.1em;
+  padding: 0.5em;
+}
+
+.filterBar{
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.filterBar select{
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 8px 14px;
+  border: 2px solid #444E27;
+  border-radius: 100px;
+  background: transparent;
+  color: #223125;
+  cursor: pointer;
+}
+
+.adoptedTag{
+  font-size: 0.6em;
+  vertical-align: middle;
+  background: #444E27;
+  color: #fff;
+  border-radius: 100px;
+  padding: 2px 10px;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+
 .filterIconCon{
   
 }
