@@ -549,27 +549,34 @@
               font-size: 0.85rem;
             }
 
+            /* Stack label above input so long labels ("Confirm Password")
+               never get crushed into a narrow column on small phones */
             .form-group {
-              grid-template-columns: 80px 1fr;
-              gap: 0.5rem;
+              grid-template-columns: 1fr;
+              gap: 0.25rem;
             }
 
             .form-group.confirm-password-group {
-              grid-template-columns: 80px 1fr;
-            }
-
-            .form-group.confirm-password-group label {
-              white-space: normal;
-              line-height: 1.2;
+              grid-template-columns: 1fr;
             }
 
             .form-group label {
               font-size: 0.9rem;
+              white-space: normal;
+              line-height: 1.2;
             }
 
             .form-group input {
               height: 2.5rem;
               font-size: 0.95rem;
+            }
+
+            /* Eye icon now centers on the input (second grid row) */
+            .form-group .eyeicon,
+            .form-group .eyeicon1 {
+              top: auto;
+              bottom: 0.75rem;
+              transform: none;
             }
 
             .signup-button input {
