@@ -6,6 +6,7 @@ header('Content-Type: application/json');
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/rate_limit.php';
 require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/email-confirmation.php';
 require_user();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -84,7 +85,8 @@ if (!rate_limit_allowed($conn, 'application', 10, 3600)) {
 
 // The pet must be a real pet - applications are never created against
 // invented placeholder rows.
-$checkPet = $conn->prepare('SELECT petID FROM pets WHERE petID = ?');
+$petName = '';
+$checkPet = $conn->prepare('SELECT name FROM pets WHERE petID = ?');
 $checkPet->bind_param('i', $petId);
 $checkPet->execute();
 $checkPet->store_result();
@@ -100,6 +102,8 @@ if ($checkPet->num_rows === 0) {
     exit;
 }
 
+$checkPet->bind_result($petName);
+$checkPet->fetch();
 $checkPet->close();
 
 $stmt = $conn->prepare(
@@ -154,6 +158,18 @@ $transactionId = $stmt->insert_id;
 rate_limit_record($conn, 'application');
 
 $stmt->close();
+
+// Best-effort confirmation email (log-only stub; never blocks the application).
+$applicantEmail = $_SESSION['user_email'] ?? ($_SESSION['email'] ?? 'unknown@jurassicbark.local');
+$applicantName = $_SESSION['user_name'] ?? ($_SESSION['username'] ?? 'Adopter');
+email_confirmation_send([
+    'transactionId'     => $transactionId,
+    'petName'           => $petName,
+    'applicantName'     => $applicantName,
+    'applicantEmail'    => $applicantEmail,
+    'meetGreetDateTime' => $meetGreetDateTime,
+    'status'            => $status,
+]);
 
 // Fetch the inserted row for debugging/confirmation
 $rowData = null;
