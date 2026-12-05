@@ -1,4 +1,8 @@
 
+/* Body font: pages without index.css / global-application-styles.css would otherwise
+   render the nav and footer in the browser default font */
+body { font-family: 'Chakra Petch', monospace; }
+
 /* VARIABLES */
 :root{
   --fontColor: #223125;
