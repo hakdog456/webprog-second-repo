@@ -3,6 +3,16 @@
    render the nav and footer in the browser default font */
 body { font-family: 'Chakra Petch', monospace; }
 
+/* DYNAMIC SCALING FOR BIG SCREENS — every stylesheet sizes things in rem,
+   so growing the root font-size scales the whole layout proportionally.
+   ≤1440px viewport keeps the original 16px design; larger screens scale up. */
+html {
+  font-size: clamp(1rem, 0.625vw + 0.4375rem, 1.875rem);
+  /* decorative images intentionally bleed past the viewport edge
+     (e.g. .rightBranchImg) — clip them without creating a scroll container */
+  overflow-x: clip;
+}
+
 /* VARIABLES */
 :root{
   --fontColor: #223125;
@@ -12,8 +22,8 @@ body { font-family: 'Chakra Petch', monospace; }
 }
 
 body{
-    padding-bottom: 300px;
-    padding-top: 100px;
+    padding-bottom: 18.75rem;
+    padding-top: 6.25rem;
 }
 
 .searchIcon {
@@ -36,10 +46,10 @@ a{
 .navMobileSlide{
   display: none;
   top: 0;
-  padding-top: 85px;
+  padding-top: 5.3125rem;
     /* padding-bottom: 5%; */
     position: absolute;
-    /* height: 500px; */
+    /* height: 31.25rem; */
     /* background-image: url("../images/homeImages/nav\ slider\ bg.webp"); */
     background-repeat: no-repeat;
     background-size: cover;  
@@ -49,9 +59,9 @@ a{
     flex-direction: column;
     align-items: center;
     z-index: 2;
-    border-radius: 20px;
+    border-radius: 1.25rem;
     color: #223125;
-    box-shadow: 4px 1px 10px black;
+    box-shadow: 0.25rem 0.0625rem 0.625rem black;
     z-index: 200;
 }
 
@@ -64,15 +74,15 @@ a{
   align-items: center;
   flex-direction: row;
   justify-content: center;
-  height: 81px;
+  height: 5.0625rem;
   font-family: "Chakra Petch";
   color: var(--fontColor); 
-  font-size: 20px;
-  border-radius: 0px 0px 65px 65px;
+  font-size: 1.25rem;
+  border-radius: 0 0 4.0625rem 4.0625rem;
   width: 80%;
   background: var(--bgColor);
   z-index: 4;
-  box-shadow: 1px 2px 10px rgb(65, 65, 65);
+  box-shadow: 0.0625rem 0.125rem 0.625rem rgb(65, 65, 65);
   z-index: 1000;
 }
 
@@ -89,7 +99,7 @@ a{
   justify-content: center;
   gap: 4%;
   width: 100%;
-  /* border: 2px solid pink; */
+  /* border: 0.125rem solid pink; */
   height: 100%;
 }
 
@@ -127,7 +137,7 @@ a{
   width: 100%;
   height: auto;
   opacity: .5;
-  /* height: 800px; */
+  /* height: 50rem; */
 }
 
 .footerBg{
@@ -141,19 +151,19 @@ a{
 
 .HomeFooter{
   position: absolute;
-  /* border: 2px solid red; */
+  /* border: 0.125rem solid red; */
   width: 100%;
   height: auto;
-  min-height: 217px;
+  min-height: 13.5625rem;
   display: grid;
   grid-template-columns: 4fr 1fr 1.5fr 2fr;
   color: var(--bgColor);
-  font-size: 13px;
+  font-size: 0.8125rem;
   bottom: 0;
 }
 
 .HomeFooter div{
-  /* border: 1px blue solid; */
+  /* border: 0.0625rem blue solid; */
 }
 
 .foot1{
@@ -162,7 +172,7 @@ a{
 }
 
 .footLogo{
-  /* border: 1px solid green; */
+  /* border: 0.0625rem solid green; */
   width: 70%;
 }
 
@@ -235,7 +245,7 @@ a{
 
   .mainNav{
     gap: 3%;
-    font-size: 18px;
+    font-size: 1.125rem;
   }
 
   .navLogo{
@@ -249,13 +259,13 @@ a{
   
   /* FOOTER */
   .HomeFooter{
-    font-size: 11px;
+    font-size: 0.6875rem;
     grid-template-columns: 4fr 1fr 1.5fr 3fr;
-    height: 160px;
+    height: 10rem;
   }
 
   .HomeFooter div{
-    /* border: 1px solid blue; */
+    /* border: 0.0625rem solid blue; */
   }
 
   .foot1{
@@ -289,11 +299,11 @@ a{
   
   .nav{
     grid-template-columns: 1fr 2fr 1fr;
-    box-shadow: 4px 1px 10px gray;
+    box-shadow: 0.25rem 0.0625rem 0.625rem gray;
   }
 
   .nav div{
-    /* border: 1px solid blue; */
+    /* border: 0.0625rem solid blue; */
   }
 
   .mainNav{
@@ -303,7 +313,7 @@ a{
   .burgerMenuCon{
     display: flex;
     justify-content: flex-start;
-    margin-left: 45px;
+    margin-left: 2.8125rem;
     align-content: center;
     cursor: pointer;
   }
@@ -311,7 +321,7 @@ a{
   .burgerMenuBtn{
     display: flex;
     flex-direction: column;
-    width: 35px;
+    width: 2.1875rem;
     position: relative;
     transition: .2s;
   }
@@ -319,11 +329,11 @@ a{
   .burgerMenuBtn div{
     border: none;
     width: 100%;
-    height: 4px;
+    height: 0.25rem;
     background: #223125;
-    margin-top: 3px;
-    margin-bottom: 3px;
-    border-radius: 2px;
+    margin-top: 0.1875rem;
+    margin-bottom: 0.1875rem;
+    border-radius: 0.125rem;
     transition: .6s;
     transition-timing-function: ease;
   }
@@ -351,17 +361,17 @@ a{
 
 
   .navMobileSlide{
-    padding-top: 85px;
+    padding-top: 5.3125rem;
     /* padding-bottom: 5%; */
     position: absolute;
-    /* height: 500px; */
+    /* height: 31.25rem; */
     /* background-image: url("../images/homeImages/nav\ slider\ bg.webp"); */
     width: 100%;
     display: none;
     flex-direction: column;
     align-items: center;
     z-index: 2;
-    border-radius: 20px;
+    border-radius: 1.25rem;
     color: #223125;
     background: #f0f1df;
     font-weight: 1000;
@@ -369,8 +379,8 @@ a{
   }
 
   .navMobileSlide div{
-    border-bottom: solid 2px #223125;
-    height: 50px;
+    border-bottom: solid 0.125rem #223125;
+    height: 3.125rem;
     width: 90%;
     display: flex;
     align-items: center;
@@ -461,7 +471,7 @@ a{
 @media only screen and (max-width: 451px){
     /* footer */
     .HomeFooter{
-        font-size: 6px;
+        font-size: 0.375rem;
     }
 }
 
@@ -489,8 +499,8 @@ a{
   border-radius: 0.6rem;
   background: #fffdf5;
   color: #3d2c1e;
-  border: 1px solid #d8c9a3;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  border: 0.0625rem solid #d8c9a3;
+  box-shadow: 0 0.375rem 1.125rem rgba(0, 0, 0, 0.18);
   font-family: "Chakra Petch", sans-serif;
   font-size: 0.95rem;
   line-height: 1.35;
@@ -499,9 +509,9 @@ a{
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 .toast--show { opacity: 1; transform: translateX(0); }
-.toast--success { border-left: 5px solid #4a8f3c; }
-.toast--error   { border-left: 5px solid #c0392b; }
-.toast--info    { border-left: 5px solid #3d6b9e; }
+.toast--success { border-left: 0.3125rem solid #4a8f3c; }
+.toast--error   { border-left: 0.3125rem solid #c0392b; }
+.toast--info    { border-left: 0.3125rem solid #3d6b9e; }
 .toast__msg { flex: 1; word-break: break-word; }
 .toast__close {
   border: 0;
@@ -512,18 +522,18 @@ a{
   color: inherit;
   padding: 0 0.1rem;
 }
-.toast__close:focus-visible { outline: 2px solid #3d2c1e; border-radius: 2px; }
+.toast__close:focus-visible { outline: 0.125rem solid #3d2c1e; border-radius: 0.125rem; }
 
 /* ---------- SKIP LINK (accessibility) ---------- */
 .skipLink {
   position: absolute;
-  left: -9999px;
+  left: -624.9375rem;
   top: 0;
   z-index: 9999;
   background: var(--accent, #2c5f4a);
   color: #fff;
   padding: 0.6rem 1rem;
-  border-radius: 0 0 6px 0;
+  border-radius: 0 0 0.375rem 0;
   font-weight: 600;
 }
 .skipLink:focus {

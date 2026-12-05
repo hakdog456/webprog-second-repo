@@ -78,11 +78,11 @@ body{
     display: flex;
     flex-direction: column;
     align-items: center;
-    /* border: 2px solid violet; */
+    /* border: 0.125rem solid violet; */
     overflow-x: hidden;
     
     /* Temporary bottom padding */
-    padding-bottom: 300px;
+    padding-bottom: 18.75rem;
 
 }
 
@@ -101,7 +101,7 @@ a{
   flex-shrink: 0;
   z-index: -1;
   background-image: url("../images/homeImages/Mask group.webp");
-  height: 1100px;
+  height: 68.75rem;
   width: 100%;
   background-repeat: no-repeat;
   background-size: cover;  
@@ -110,7 +110,7 @@ a{
 .homeIntro{
   position: relative;
   display: flex;
-  /* border: 1px solid pink; */
+  /* border: 0.0625rem solid pink; */
   grid-template-columns: auto 1fr;
   align-items: center;
   justify-content: center;
@@ -122,15 +122,15 @@ a{
 
 .homeIntroLogo{
   margin-top: 2%;
-  padding-top: 81px;
-  width: 190px;
+  padding-top: 5.0625rem;
+  width: 11.875rem;
   height: auto;
 }
 
 .mainContent{
   position: relative;
   display: flex;
-  /* border: 1px solid pink; */
+  /* border: 0.0625rem solid pink; */
   align-items: center;
   justify-content: center;
   width: 100%;
@@ -149,16 +149,16 @@ a{
   line-height: .83;
   color: var(--bgColor);
   font-family: "Slackey";
-  font-size: 128px;
-  text-shadow: 0px 4px 4px #07080D;
+  font-size: 8rem;
+  text-shadow: 0 0.25rem 0.25rem #07080D;
 }
 
 .homeIntro h2{
   margin-top: 1%;
   color: #FFD900;
   font-family: "Slackey";
-  font-size: 36px;
-  text-shadow: 0px 4px 4px #07080D;
+  font-size: 2.25rem;
+  text-shadow: 0 0.25rem 0.25rem #07080D;
 }
 
 .startYoursBtn{
@@ -166,10 +166,10 @@ a{
   background: #13160bb1;
   align-items: center;
   justify-content: center;
-  padding: 10px 50px 10px 50px;
-  border: 1.5px solid #CCCBB9;
-  border-radius: 100px;
-  font-size: 24px;
+  padding: 0.625rem 3.125rem 0.625rem 3.125rem;
+  border: 0.0938rem solid #CCCBB9;
+  border-radius: 6.25rem;
+  font-size: 1.5rem;
   font-family: "Chakra Petch";
   font-weight: 600;
   color: #CCCBB9;
@@ -198,12 +198,12 @@ a{
 /* OUR PETS */
 .blurryBranchImg{
   /* position: absolute; */
-  /* border: 1px solid black; */
+  /* border: 0.0625rem solid black; */
 }
 
 .ourPets{
   display: flex;
-  /* border: 1px solid pink; */
+  /* border: 0.0625rem solid pink; */
   flex-direction: column;
   width: 100%;
 }
@@ -211,7 +211,7 @@ a{
 .ourPetsHeading{
   display: grid;
   grid-template-columns: 1fr 5fr 1fr;
-  /* border: 1px solid green; */
+  /* border: 0.0625rem solid green; */
   justify-content: center;
   align-items: center;
 }
@@ -229,7 +229,7 @@ a{
 
 .ourPetsViewMoreAnimalsBtn{
   grid-column: 3;
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 
 .ourPetsHeading div{
@@ -238,7 +238,7 @@ a{
 
 .ourPetsContent{
   position: relative;
-  /* border: 1px solid red; */
+  /* border: 0.0625rem solid red; */
   display: grid;
   grid-template-columns: .5fr 4fr .5fr;
   /* align-items: center; */
@@ -246,13 +246,13 @@ a{
   /* gap: 2%; */
   /* overflow-x: auto; */
   width: 100%;
-  height: 550px;
+  height: 34.375rem;
 }
 
 .carouselCon{
-  /* border: solid 2px violet; */
+  /* border: solid 0.125rem violet; */
   position: relative;
-  perspective: 1300px;
+  perspective: 81.25rem;
   width: 100%;
   position: relative;
   display: flex;
@@ -265,9 +265,9 @@ a{
 .petPic{
   position: absolute;
   width: 40%;
-  /* height: 526px; */
-  /* border: .5px solid var(--bgColor); */
-  border-radius: 40px;
+  /* height: 32.875rem; */
+  /* border: .0.3125rem solid var(--bgColor); */
+  border-radius: 2.5rem;
   /* background:lightcoral; */
   /* transform: rotateY(30deg); */
   flex-shrink: 0;
@@ -278,9 +278,9 @@ a{
 
 /* Carousel Positions */
 .left {
-  transform: rotateY(60deg) scale(.5) translateX(-1000px);
+  transform: rotateY(60deg) scale(.5) translateX(-62.5rem);
   opacity: .7;
-  filter: blur(5px);
+  filter: blur(0.3125rem);
   z-index: 0;
 }
 .center {
@@ -288,7 +288,7 @@ a{
   opacity: 1;
   filter: blur(0);
   z-index: 2;
-  box-shadow: 0px 4px 40px black;
+  box-shadow: 0 0.25rem 2.5rem black;
 }
 
 .center:hover{
@@ -296,15 +296,15 @@ a{
 }
 
 .right {
-  transform: rotateY(-60deg) scale(.5) translateX(1000px);
+  transform: rotateY(-60deg) scale(.5) translateX(62.5rem);
   opacity: .7;
-  filter: blur(5px);
+  filter: blur(0.3125rem);
   z-index: 0;
 }
 .hidden {
   opacity: 0;
   transform: scale(.5); 
-  filter: blur(10px);
+  filter: blur(0.625rem);
   z-index: -1;
 }
 
@@ -317,7 +317,7 @@ a{
   border: none;
   cursor: pointer;
   /* color: white; */
-  font-size: 40px;
+  font-size: 2.5rem;
   margin-bottom: 20%;
 }
 
@@ -326,7 +326,7 @@ a{
   align-items: center;
   justify-content: center;
   width: 100%;
-  /* border:solid 2px green;  */
+  /* border:solid 0.125rem green;  */
   z-index: 2;
 }
 
@@ -341,32 +341,32 @@ a{
 
 /* HOME INFORMATION SECTION */
 .homeInformation{
-  /* border: 2px solid blue; */
+  /* border: 0.125rem solid blue; */
   display: flex;
   flex-direction: column;
   width: 100%;
   margin-top: 5%;
   /* testing height */
-  /* height: 500px;  */
+  /* height: 31.25rem;  */
 }
 
 .ourStory, .ourMission{
   display: grid;
   grid-template-columns: 1fr 1fr;
-  /* border: 1px solid red; */
+  /* border: 0.0625rem solid red; */
   width: 100%;
 }
 
 .ourStoryimageHolder, .ourMissionImageHolder{
   position: relative;
-  /* border: 1px solid blue; */
+  /* border: 0.0625rem solid blue; */
   display: flex;
 }
 
 .sideBranchImg{
-  margin-top: -100px;
+  margin-top: -6.25rem;
   position: absolute;
-  /* border: 1px solid red; */
+  /* border: 0.0625rem solid red; */
   align-self: flex-start;
   z-index: -1;
 }
@@ -383,14 +383,14 @@ a{
   align-self: center;
   mix-blend-mode: hard-light;
   z-index: -2;
-  margin-bottom: -200px;
+  margin-bottom: -12.5rem;
 }
 
 .rightBranchImg{
   position: absolute;
   align-self: center;
-  right: -20px;
-  margin-bottom: -600px;
+  right: -1.25rem;
+  margin-bottom: -37.5rem;
 }
 
 .ourStorycontentHolder, .ourMissionContentHolder{
@@ -398,7 +398,7 @@ a{
   flex-direction: column;
   align-items: center;
   margin-top: 1%;
-  font-size: 24px;
+  font-size: 1.5rem;
   font-family: "Chakra Petch";
   font-weight: 600;
   line-height: 1.4;
@@ -408,7 +408,7 @@ a{
 
 .ourStorycontentHolder h2, .ourMissionContentHolder h2{
   font-family: "Slackey";
-  font-size: 36px;
+  font-size: 2.25rem;
   color: var(--fontColor2);
   margin-bottom: 2%;
 }
@@ -416,7 +416,7 @@ a{
 
 .adoptionProcess{
   position: relative;
-  /* border: 1px solid orange; */
+  /* border: 0.0625rem solid orange; */
   width: 100%;
   display: grid;
   grid-template-columns: 1.1fr 1fr;
@@ -424,7 +424,7 @@ a{
 }
 
 .adoptionProcessImageHolder{
-  /* border: 2px solid crimson; */
+  /* border: 0.125rem solid crimson; */
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -438,7 +438,7 @@ a{
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  font-size: 24px;
+  font-size: 1.5rem;
   font-weight: 1000;
   padding-top: 30%;
   padding-right: 20%;
@@ -447,7 +447,7 @@ a{
 .adoptionProcessContent h2{
   margin-left: 5%;
   font-family: "Slackey";
-  font-size: 30px;
+  font-size: 1.875rem;
   font-weight: 100;
   margin-bottom: 5%;
 }
@@ -460,12 +460,12 @@ a{
   margin-top: 10%;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  /* border: solid 1px violet; */
+  /* border: solid 0.0625rem violet; */
   width: 100%;
 }
 
 .contactUsImageHolder{
-  /* border: 1px solid blueviolet; */
+  /* border: 0.0625rem solid blueviolet; */
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -481,7 +481,7 @@ a{
 .contactUsContent{
   display: flex;
   flex-direction: column;
-  /* border: solid 1px red; */
+  /* border: solid 0.0625rem red; */
   align-items: flex-start;
   justify-content: center;
   font-family: "Slackey";
@@ -492,14 +492,14 @@ a{
   display: flex;
   position: relative; 
   flex-direction: column;
-  border: solid 1px #223125;
+  border: solid 0.0625rem #223125;
   width: 87%;
   margin-left: 1%;
   align-items: center;
-  border-radius: 51px;
+  border-radius: 3.1875rem;
   overflow: hidden;
-  font-size: 20px;
-  padding: 0 20px;
+  font-size: 1.25rem;
+  padding: 0 1.25rem;
 }
 
 .contactUsForm .bg{
@@ -517,7 +517,7 @@ a{
 }
 
 .input{
-  /* border: 1px solid green; */
+  /* border: 0.0625rem solid green; */
   display: grid ;
   grid-template-columns: 1fr 3fr;
   width: 100%;
@@ -525,23 +525,23 @@ a{
   align-items: center;
   margin-top: 1.5%;
   margin-bottom: 1.5%;
-  padding-left: 15px;
-  padding-right: 15px;
+  padding-left: 0.9375rem;
+  padding-right: 0.9375rem;
 }
 
 .input input, textarea{
   width: 100%;
-  border-radius: 50px;
-  border: 1px solid #444E27;
+  border-radius: 3.125rem;
+  border: 0.0625rem solid #444E27;
   background: none;
-  height: 57px;
-  padding-left: 20px;
-  padding-right: 20px;
+  height: 3.5625rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
 }
 
 textarea {
-  padding-top: 10px;
-  font-size: 14px;
+  padding-top: 0.625rem;
+  font-size: 0.875rem;
 }
 
 #msgInput{
@@ -549,7 +549,7 @@ textarea {
 }
 
 #msgTxtArea{
-  height: 200px;
+  height: 12.5rem;
 }
 
 .contactUsfooter{
@@ -563,17 +563,17 @@ textarea {
 .sendMsgBtn{
   font-family: "Chakra Petch";
   background-color: #E0D7C3;
-  border-radius: 50px;
-  border: 1px solid #444E27;
+  border-radius: 3.125rem;
+  border: 0.0625rem solid #444E27;
   mix-blend-mode: multiply;
-  width: 264px;
-  height: 61px;
+  width: 16.5rem;
+  height: 3.8125rem;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #444E27;
   font-weight: 1000;
-  font-size: 24px;
+  font-size: 1.5rem;
   cursor: pointer;
   transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease, border-color 140ms ease;
 }
@@ -581,32 +581,32 @@ textarea {
 .sendMsgBtn:hover{
   background-color: #f0e7d3;
   border-color: #2f3a1f;
-  box-shadow: 0 6px 18px rgba(34, 49, 37, 0.18);
-  transform: translateY(-1px);
+  box-shadow: 0 0.375rem 1.125rem rgba(34, 49, 37, 0.18);
+  transform: translateY(-0.0625rem);
 }
 
 .sendMsgBtn:active{
-  transform: translateY(1px) scale(0.99);
-  box-shadow: 0 3px 10px rgba(34, 49, 37, 0.18);
+  transform: translateY(0.0625rem) scale(0.99);
+  box-shadow: 0 0.1875rem 0.625rem rgba(34, 49, 37, 0.18);
 }
 
 .sideText{
   font-family: "Chakra Petch";
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 .homeBg1{
   position: absolute;
-  top: 100px;
+  top: 6.25rem;
   width: 100%;
   z-index: -3;
   /* background-image: url("../images/homeImages/home-bg-1.webp"); */
   background-image: url("../images/homeImages/page background.webp");
-  height: calc(100% - 100px);
+  height: calc(100% - 6.25rem);
   background-repeat: no-repeat;
   background-size: cover;  
   background-position: center center;
-  /* border: 7px solid deepskyblue; */
+  /* border: 0.4375rem solid deepskyblue; */
 }
 
 /* .homeBg2{
@@ -633,23 +633,23 @@ textarea {
   /* HOME INTRO */
 
   .homeIntroImgBg{
-    margin-top: -300px;
+    margin-top: -18.75rem;
   }
 
   .homeIntro{
-    /* border: 1px solid yellow; */
+    /* border: 0.0625rem solid yellow; */
   }
 
   .homeIntro h1{
-    font-size: 64px;
+    font-size: 4rem;
   }
 
   .homeIntro h2{
-    font-size: 24px;
+    font-size: 1.5rem;
   }
 
   .startYoursBtn{
-    font-size: 16px;
+    font-size: 1rem;
   }
 
 
@@ -676,41 +676,41 @@ textarea {
   }
 
   .ourStoryDogsImg{
-    margin-top: 50px;
+    margin-top: 3.125rem;
     position: relative; 
   }
 
   .ourStorycontentHolder, .ourMissionContentHolder{
     padding-left: 10%;
     padding-right: 10%;
-    font-size: 20px;
+    font-size: 1.25rem;
     position: relative;
   }
 
   .catImg{
     position: relative;
-    /* border: 1px solid black; */
+    /* border: 0.0625rem solid black; */
     margin-bottom: 0;
   }
 
   .rightBranchImg{
     position: absolute;
-    right: -20px;
+    right: -1.25rem;
     margin-bottom: 0 ;
-    bottom: -200px;
+    bottom: -12.5rem;
   }
 
   .ourMission{
-    /* border: 5px chartreuse; */
+    /* border: 0.3125rem chartreuse; */
     grid-template-rows: auto 1fr;
   }
 
   .ourMissionImageHolder{
-    /* border: 1px solid deeppink; */
+    /* border: 0.0625rem solid deeppink; */
   }
 
   .homeInformation{
-    /* border: solid 1px red; */
+    /* border: solid 0.0625rem red; */
   }
 
 
@@ -727,7 +727,7 @@ textarea {
     align-items: center;
     padding-right: 10%;
     padding-left: 10%;
-    font-size: 20px;
+    font-size: 1.25rem;
     padding-top: 20%;
   }
 
@@ -752,7 +752,7 @@ textarea {
     position: relative;
     grid-template-columns: 1fr;
     grid-template-rows: auto;
-    /* border: 5px #FFD900 solid; */
+    /* border: 0.3125rem #FFD900 solid; */
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -768,7 +768,7 @@ textarea {
   }
 
   .contactUsCat{
-    /* border: 3px solid darkblue; */
+    /* border: 0.1875rem solid darkblue; */
     opacity: .2;
     z-index: -2;
   }
@@ -797,16 +797,16 @@ textarea {
   /* HOME INTRO */
   
   .homeIntroLogo{
-    width: 220px;
+    width: 13.75rem;
     height: auto;
   }
 
   .homeIntro h1{
-    font-size: 48px;
+    font-size: 3rem;
   }
 
   .homeIntro h2{
-    font-size: 20px;
+    font-size: 1.25rem;
   }
 
   .startYoursBtn{
@@ -817,15 +817,15 @@ textarea {
   /* OUR PETS */
   .petPic{
     width: 80%;
-    border-radius: 20px;
+    border-radius: 1.25rem;
   }
 
   .left{
-    transform: rotateY(60deg) scale(.5) translateX(-500px);
+    transform: rotateY(60deg) scale(.5) translateX(-31.25rem);
   }
 
   .right{
-    transform: rotateY(-60deg) scale(.5) translateX(500px);
+    transform: rotateY(-60deg) scale(.5) translateX(31.25rem);
   }
 
 
@@ -836,38 +836,50 @@ textarea {
   }
 
   .contactUsForm{
-    font-size: 18px;
-    border-radius: 30px;
+    font-size: 1.125rem;
+    border-radius: 1.875rem;
   }
 
   .input input, textarea{
-    height: 32px;
+    height: 2rem;
   }
 
   #msgTxtArea{
-    height: 91px;
-    border-radius: 10px;
+    height: 5.6875rem;
+    border-radius: 0.625rem;
   }
   
   .input p{
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 
   .contactUsfooter{
     grid-template-columns: 1fr;
     grid-template-rows: auto auto;
-    /* border: 1px solid blue; */
+    /* border: 0.0625rem solid blue; */
     justify-items: center;
     align-items: center;
     margin-bottom: 0;
   }
 
   .sendMsgBtn{
-    font-size: 16px;
-    width: 168px;
-    height: 41px;
+    font-size: 1rem;
+    width: 10.5rem;
+    height: 2.5625rem;
     grid-row: 1;
   }
 
 }
 
+
+
+/* DYNAMIC BIG-SCREEN SCALING — decorative images are sized by their HTML
+   width attributes, which don't respond to the root font-size. Give them
+   rem widths (same rendered size at 16px root, scaled on big screens). */
+.blurryBranchImg { width: 96rem; height: auto; }
+.sideBranchImg { width: 39.75rem; height: auto; }
+.ourStoryDogsImg { width: 52.125rem; height: auto; }
+.catImg { width: 53.3125rem; height: auto; }
+.rightBranchImg { width: 42.75rem; height: auto; }
+.contactUsCat { width: 39.8125rem; height: auto; }
+.adoptionProcessImg { max-width: 88%; }

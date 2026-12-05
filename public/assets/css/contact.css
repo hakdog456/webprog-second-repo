@@ -123,19 +123,19 @@ body {
   display: none;
   flex-direction: column;
   justify-content: center;
-  gap: 5px;
-  width: 28px;
-  height: 22px;
+  gap: 0.3125rem;
+  width: 1.75rem;
+  height: 1.375rem;
   cursor: pointer;
   z-index: 1100;
   transition: all 0.3s ease;
 }
 
 .menu-btn span {
-  width: 25px;
-  height: 3px;
+  width: 1.5625rem;
+  height: 0.1875rem;
   background: #333;
-  border-radius: 2px;
+  border-radius: 0.125rem;
   transition: 0.3s ease;
 }
 
@@ -143,7 +143,7 @@ body {
 .contact-section {
   flex: none;
   align-items: center;
-  padding: 80px 40px;
+  padding: 5rem 2.5rem;
   font-family: "Slackey";
   color: #3f6032;
 }
@@ -152,8 +152,8 @@ body {
   display: flex;
   align-items: stretch;
   justify-content: space-between;
-  gap: 5px;
-  max-width: 1600px;
+  gap: 0.3125rem;
+  max-width: 100rem;
   width: 100%;
 }
 
@@ -167,20 +167,20 @@ body {
 .contact-image img {
   width: 100%;
   height: auto;
-  max-height: 600px;
-  max-width: 800px;
+  max-height: 37.5rem;
+  max-width: 50rem;
   object-fit: cover;
-  border-radius: 20px;
+  border-radius: 1.25rem;
   mix-blend-mode: overlay;
 }
 
 .contact-form {
   flex: none;
   background-color: #F4F1CF;
-  padding: 50px;
-  border-radius: 25px;
-  border: 2px solid #3F6032;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+  padding: 3.125rem;
+  border-radius: 1.5625rem;
+  border: 0.125rem solid #3F6032;
+  box-shadow: 0 0.25rem 1.125rem rgba(0, 0, 0, 0.25);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -188,30 +188,30 @@ body {
 
 .contact-form h2 {
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 1.25rem;
   font-weight: 700;
 }
 
 .contact-form label {
   display: block;
-  margin-bottom: 5px;
+  margin-bottom: 0.3125rem;
   font-weight: 600;
 }
 
 .contact-form input,
 .contact-form textarea {
   width: 100%;
-  padding: 10px 15px;
-  border: 1px solid #666;
-  border-radius: 20px;
-  margin-bottom: 15px;
-  font-size: 14px;
+  padding: 0.625rem 0.9375rem;
+  border: 0.0625rem solid #666;
+  border-radius: 1.25rem;
+  margin-bottom: 0.9375rem;
+  font-size: 0.875rem;
   mix-blend-mode: multiply;
 }
 
 /* Fixed message box size */
 .contact-form textarea {
-  height: 150px;
+  height: 9.375rem;
   resize: none;
 }
 
@@ -219,7 +219,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 10px;
+  margin-top: 0.625rem;
 }
 
 .contact-form .call {
@@ -230,10 +230,10 @@ body {
 
 .contact-form button {
   background-color: #c0a87b;
-  border: 1px solid #2f4a26;
+  border: 0.0625rem solid #2f4a26;
   color: #2f4a26;
-  padding: 10px 25px;
-  border-radius: 25px;
+  padding: 0.625rem 1.5625rem;
+  border-radius: 1.5625rem;
   font-weight: 600;
   cursor: pointer;
   transition: 0.2s;
@@ -287,22 +287,22 @@ body {
   }
 
   .contact-form {
-    max-width: 600px;
-    max-height: 800px;
+    max-width: 37.5rem;
+    max-height: 50rem;
     overflow-y: auto;
-    font-size: clamp(12px, 1.2vw, 16px); /* responsive text */
+    font-size: clamp(0.75rem, 1.2vw, 1rem); /* responsive text */
   }
 
   .contact-form h2 {
-    font-size: clamp(18px, 4vw, 24px);
+    font-size: clamp(1.125rem, 4vw, 1.5rem);
   }
 
   .contact-form label {
-    font-size: clamp(12px, 1.5vw, 14px);
+    font-size: clamp(0.75rem, 1.5vw, 0.875rem);
   }
 
   .HomeFooter {
-    margin-top: 40px;
+    margin-top: 2.5rem;
   }
 
   .footerBg {
@@ -341,7 +341,7 @@ body {
     position: relative;
     z-index: 2;
     background-color: #F4F1CF;
-    border: 2px solid #3F6032;
+    border: 0.125rem solid #3F6032;
     width: 100%;
   }
 }
