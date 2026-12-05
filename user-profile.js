@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
 			petCard.className = 'pet-card';
 			petCard.setAttribute('role', 'article');
 			petCard.innerHTML = `
-				<img src="${pet.imageDirectory}" alt="${pet.name}" class="pet-img">
+				<img src="${pet.imageDirectory}" alt="${pet.name}" class="pet-img" loading="lazy">
 				<div class="pet-row">
 					<span>${pet.name}</span>
 					<span>${gender}</span>

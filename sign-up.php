@@ -602,7 +602,7 @@
 
         <section class="mainframe">
             <div class="dog-image">
-                <img src="images/login-images/Dogs image (1).webp" alt="dogimage">
+                <img src="images/login-images/Dogs image (1).webp" alt="dogimage" width="849" height="599" loading="lazy">
             </div>
             <form action="signup.php" method="POST">
                 <div class="maintext">

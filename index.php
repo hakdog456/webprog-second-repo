@@ -12,10 +12,9 @@
     <script defer src="adminNavRedirect.js"></script>
 
     <!-- FONTS -->
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Noto+Sans+TC:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Noto+Sans+TC:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Slackey&display=swap');
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Slackey&display=swap" rel="stylesheet">
     
 </head>
 <body>
@@ -23,8 +22,8 @@
     <!-- Page Image Background -->
     <div class="homeBg1" ></div>
     <!-- <div class="homeBg2" ></div> -->
-    <!-- <img  src="images/homeImages/home-bg-1.webp" alt=""> -->
-    <!-- <img  src="images/homeImages/Home-Bg-2.webp" alt=""> -->
+    <!-- <img src="images/homeImages/home-bg-1.webp" alt="" width="768" height="2202" fetchpriority="high"> -->
+    <!-- <img src="images/homeImages/Home-Bg-2.webp" alt="" width="1153" height="1176" fetchpriority="high"> -->
 
     <?php include 'partials/nav.php'; ?>
 
@@ -35,7 +34,7 @@
     <div class="homeIntro" >
         <!-- Main Content -->
         <div class="mainContent">
-            <img class="homeIntroLogo" src="images/3d Logo.png" alt="">
+            <img class="homeIntroLogo" src="images/3d Logo.png" alt="" width="518" height="419">
             <h1>
                 EVERY TAIL
                 <br>
@@ -46,7 +45,7 @@
         </div>
         <!-- Blurry Branch Img -->
         <div class="blurryBranchCon">
-            <img class="blurryBranchImg" src="images/homeImages/blury-branch.webp" alt="">
+            <img class="blurryBranchImg" src="images/homeImages/blury-branch.webp" alt="" width="1536" height="1141" loading="lazy">
         </div>
     </div>
 
@@ -64,13 +63,13 @@
             </div>
             <div class="carouselCon">
                 <!-- <div class="petPic place1 ">
-                    <img src="images/Bark-Twaine-BEAGLE 1.png" alt="">
+                    <img src="images/Bark-Twaine-BEAGLE 1.png" alt="" width="575" height="572" loading="lazy">
                 </div>
                 <div class="petPic place2 ">
-                    <img src="images/Nina-Tucker-GERMAN_SHEPHERD 1.png" alt="">
+                    <img src="images/Nina-Tucker-GERMAN_SHEPHERD 1.png" alt="" width="589" height="748" loading="lazy">
                 </div>
                 <div class="petPic place3 ">
-                    <img src="images/Turing-POODLE 1.png" alt="">
+                    <img src="images/Turing-POODLE 1.png" alt="" width="552" height="719" loading="lazy">
                 </div> -->
                 <!-- <div class="petPic place3 next3"></div> -->
             </div>
@@ -87,10 +86,10 @@
         <div class="ourStory">
             <div class="ourStoryimageHolder">
                 <!-- side branch -->
-                <img class="sideBranchImg" src="images/homeImages/side-branch.webp" alt="">
+                <img class="sideBranchImg" src="images/homeImages/side-branch.webp" alt="" width="636" height="476" loading="lazy">
     
                 <!-- Our Story Image Dogs -->
-                <img class="ourStoryDogsImg" src="images/homeImages/ourStory-Image.webp" alt="">
+                <img class="ourStoryDogsImg" src="images/homeImages/ourStory-Image.webp" alt="" width="834" height="633" loading="lazy">
             </div>
             <div class="ourStorycontentHolder">
                 <h2>OUR STORY</h2>
@@ -118,10 +117,10 @@
 
             <div class="ourMissionImageHolder">
                 <!-- Cat Image for Our Mission -->
-                <img class="catImg" src="images/homeImages/cat-image.webp" alt="">
+                <img class="catImg" src="images/homeImages/cat-image.webp" alt="" width="853" height="625" loading="lazy">
 
                 <!-- Right Branch after cat -->
-                <img class="rightBranchImg" src="images/homeImages/BranchRight.webp" alt="">
+                <img class="rightBranchImg" src="images/homeImages/BranchRight.webp" alt="" width="684" height="560" loading="lazy">
 
             </div>
             
@@ -131,7 +130,7 @@
 
             <div class="adoptionProcessImageHolder">
                 <!-- Adoption Process Image -->
-                <img class="adoptionProcessImg" src="images/homeImages/Adoption-Process-Panel.webp" alt="">
+                <img class="adoptionProcessImg" src="images/homeImages/Adoption-Process-Panel.webp" alt="" width="735" height="1239" loading="lazy">
             </div>
 
             <div class="adoptionProcessContent">
@@ -157,7 +156,7 @@
     <div class="contactUs">
         <div class="contactUsImageHolder" >
             <!-- Cat Contact US Picture -->
-            <img class="contactUsCat" src="images/homeImages/cat.webp" alt="">
+            <img class="contactUsCat" src="images/homeImages/cat.webp" alt="" width="637" height="774" loading="lazy">
         </div>       
 
         <div class="contactUsContent" >
@@ -191,7 +190,7 @@
 
     <!-- GRASS FOOTER -->
     <div class="grassFooter"></div>
-    <img class="grassFooter" src="images/homeImages/grass-footer.webp" alt="">
+    <img class="grassFooter" src="images/homeImages/grass-footer.webp" alt="" width="1537" height="805" loading="lazy">
      
      <?php include 'partials/footer.php'; ?>
 

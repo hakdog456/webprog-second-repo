@@ -533,7 +533,7 @@ $conn->close();
 
        <section class="mainframe">
         <div class="cat-image">
-            <img src="images/login-images/Dogs image.webp" alt="catimage">
+            <img src="images/login-images/Dogs image.webp" alt="catimage" width="849" height="599" loading="lazy">
         </div>
         <form action="login.php" method="POST">
             <div class="maintext">
@@ -578,7 +578,7 @@ $conn->close();
             </div>
         </form>
         <div class="mobile-image">
-            <img src="images/login-images/Dogs image (1).webp" alt="dogimage">
+            <img src="images/login-images/Dogs image (1).webp" alt="dogimage" width="849" height="599" loading="lazy">
         </div>
     </section>
 

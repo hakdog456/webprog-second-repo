@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
 			petCard.innerHTML = `
 				<div class="petCardBg"></div>
 				<div class="petPicCon">
-					<img src="${escapeHtml(pet.imageDirectory)}" alt="${escapeHtml(pet.name)}">
+					<img src="${escapeHtml(pet.imageDirectory)}" alt="${escapeHtml(pet.name)}" loading="lazy">
 				</div>
 				<div class="petDetails">
 					<p class="petName">${escapeHtml(pet.name)}</p>

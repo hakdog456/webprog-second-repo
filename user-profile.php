@@ -4,8 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Dog Grid (overlay aligned)</title>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Slackey&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&family=Slackey&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="globalFooterNav.css">
   <script defer src="user-profile.js" ></script>
   <script defer src="global.js" ></script>
@@ -18,7 +19,7 @@
   
   body {
     font-family: "Chakra Petch", monospace;
-    background: url('fabric_background.png') center/cover no-repeat;
+    background: url('fabric_background.webp') center/cover no-repeat;
     background-size: cover;
                display: flex;
             flex-direction: column;
@@ -933,7 +934,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         <!-- PET CARD 1 -->
         <article class="pet-card" role="article">
-          <img src="images/bark_twain.png" alt="Bark Twain" class="pet-img">
+          <img src="images/bark_twain.png" alt="Bark Twain" class="pet-img" width="218" height="183" loading="lazy">
           <div class="pet-row"><span>Bark Twain</span><span>Male</span></div>
           <div class="pet-breed-age">Beagle, 2 yrs. old</div>
           <div class="pet-actions">
@@ -946,7 +947,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         <!-- PET CARD 2 -->
         <article class="pet-card">
-          <img src="images/Turing.png" alt="Turing" class="pet-img" stlye="">
+          <img src="images/Turing.png" alt="Turing" class="pet-img" width="339" height="285" loading="lazy">
           <div class="pet-row"><span>Turing</span><span>Female</span></div>
           <div class="pet-breed-age">Poodle, 6 mos. old</div>
           <div class="pet-actions">
@@ -959,7 +960,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         <!-- PET CARD 3 -->
         <article class="pet-card">
-          <img src="images/Nina.png" alt="Nina Tucker" class="pet-img">
+          <img src="images/Nina.png" alt="Nina Tucker" class="pet-img" width="339" height="285" loading="lazy">
           <div class="pet-row"><span>Nina Tucker</span><span>Female</span></div>
           <div class="pet-breed-age">German Shepherd, 3 yrs. old</div>
           <div class="pet-actions">
@@ -972,7 +973,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
 
         <article class="pet-card">
-          <img src="images/Biscuit.png" alt="Biscuit" class="pet-img">
+          <img src="images/Biscuit.png" alt="Biscuit" class="pet-img" width="339" height="285" loading="lazy">
           <div class="pet-row"><span>Nina Tucker</span><span>Male</span></div>
           <div class="pet-breed-age">Maine Coon, 2 yrs. old</div>
           <div class="pet-actions">
@@ -984,7 +985,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </article>
 
         <article class="pet-card">
-          <img src="images/Kitler.png" alt="Kitler" class="pet-img">
+          <img src="images/Kitler.png" alt="Kitler" class="pet-img" width="339" height="285" loading="lazy">
           <div class="pet-row"><span>Kitler</span><span>Female</span></div>
           <div class="pet-breed-age">Persian, 6 mos. old</div>
           <div class="pet-actions">
@@ -1012,7 +1013,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="editor-visual" aria-hidden="true"></div>
         <div class="editor-content">
           <div class="editor-image">
-            <img src="images/bark_twain.png" alt="Preview" />
+            <img src="images/bark_twain.png" alt="Preview" width="218" height="183" />
           </div>
           <div class="editor-form">
             <div class="editor-fields">

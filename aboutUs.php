@@ -33,7 +33,7 @@
             </p>
         </div>
 
-        <img  class="ourStoryImg" src="images\aboutUsImages\ourStoryCatImage.webp" alt="">
+        <img class="ourStoryImg" src="images/aboutUsImages/ourStoryCatImage.webp" alt="" width="954" height="886" loading="lazy">
     </div>
 
     <div class="ourMissionSection">
@@ -57,7 +57,7 @@
             <div class="card">
                 <div class="cardBg"></div>
                 <div class="profile">
-                    <img src="images/aboutUsImages/1x1pictures/Bamba.webp" alt="">
+                    <img src="images/aboutUsImages/1x1pictures/Bamba.webp" alt="" width="700" height="700" loading="lazy">
                 </div>
                 <div class="details">
                     <p class="name">BAMBA, Charmaine</p>
@@ -67,7 +67,7 @@
             <div class="card">
                 <div class="cardBg"></div>
                 <div class="profile">
-                    <img src="images/aboutUsImages/1x1pictures/Jarren pic.webp" alt="">
+                    <img src="images/aboutUsImages/1x1pictures/Jarren pic.webp" alt="" width="3000" height="2962" loading="lazy">
                 </div>
                 <div class="details">
                     <p class="name">BERGUNDO, Jarren</p>
@@ -77,7 +77,7 @@
             <div class="card">
                 <div class="cardBg"></div>
                 <div class="profile">
-                    <img src="images/aboutUsImages/1x1pictures/CLAVERIA-1x1.webp" alt="">
+                    <img src="images/aboutUsImages/1x1pictures/CLAVERIA-1x1.webp" alt="" width="600" height="600" loading="lazy">
                 </div>
                 <div class="details">
                     <p class="name">CLAVERIA, Chantelle</p>
@@ -87,7 +87,7 @@
             <div class="card">
                 <div class="cardBg"></div>
                 <div class="profile">
-                    <img src="images/aboutUsImages/1x1pictures/Dustin Gualberto 1x1 picture.webp" alt="">
+                    <img src="images/aboutUsImages/1x1pictures/Dustin Gualberto 1x1 picture.webp" alt="" width="882" height="882" loading="lazy">
                 </div>
                 <div class="details">
                     <p class="name">GUALBERTO, Dustin</p>
@@ -97,7 +97,7 @@
             <div class="card">
                 <div class="cardBg"></div>
                 <div class="profile">
-                    <img src="images/aboutUsImages/1x1pictures/Manlutac-ME-1x1.webp" alt="">
+                    <img src="images/aboutUsImages/1x1pictures/Manlutac-ME-1x1.webp" alt="" width="300" height="300" loading="lazy">
                 </div>
                 <div class="details">
                     <p class="name">MANLUTAC, Mennard</p>
@@ -107,7 +107,7 @@
             <div class="card">
                 <div class="cardBg"></div>
                 <div class="profile">
-                    <img src="images/aboutUsImages/1x1pictures/Carl.webp" alt="">
+                    <img src="images/aboutUsImages/1x1pictures/Carl.webp" alt="" width="320" height="320" loading="lazy">
                 </div>
                 <div class="details">
                     <p class="name">MULDONG, Carl </p>
@@ -117,7 +117,7 @@
             <div class="card">
                 <div class="cardBg"></div>
                 <div class="profile">
-                    <img src="images/aboutUsImages/1x1pictures/TESORERO - 1x1 pic.webp" alt="">
+                    <img src="images/aboutUsImages/1x1pictures/TESORERO - 1x1 pic.webp" alt="" width="300" height="300" loading="lazy">
                 </div>
                 <div class="details">
                     <p class="name">TESORERO, Ron</p>
@@ -127,7 +127,7 @@
             <div class="card">
                 <div class="cardBg"></div>
                 <div class="profile">
-                    <img src="images/aboutUsImages/1x1pictures/Villapana, Christian Hope.webp" alt="">
+                    <img src="images/aboutUsImages/1x1pictures/Villapana, Christian Hope.webp" alt="" width="600" height="600" loading="lazy">
                 </div>
                 <div class="details">
                     <p class="name">VILLAPANA, Hope</p>

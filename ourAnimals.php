@@ -47,7 +47,7 @@ if (isset($_GET['json'])) {
         </div>
 
         <div class="navLogo">
-            <img src="images/homeImages/Jurassic Bark.webp" alt="">
+            <img src="images/homeImages/Jurassic Bark.webp" alt="" width="168" height="36">
         </div>
         <div class="mainNav">
             <p><a href="index.php">Home</a></p>

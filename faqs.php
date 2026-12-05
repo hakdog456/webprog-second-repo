@@ -7,8 +7,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Slackey&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&family=Slackey&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="faqs.css">
   <link rel="stylesheet" href="globalFooterNav.css">
   <script defer src="global.js" ></script>
@@ -23,7 +22,7 @@
   <main>
     <div class="faq-container">
       <div class="faq-image">
-        <img src="images/cat image faq's.png" alt="Cat Background">
+        <img src="images/cat image faq's.png" alt="Cat Background" width="813" height="587" loading="lazy">
       </div>
 
 <div class="faq-box">
