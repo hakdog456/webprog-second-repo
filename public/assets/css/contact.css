@@ -140,13 +140,9 @@ body {
 }
 
 /* -------------------- CONTACT SECTION -------------------- */
-.contact-section {
-  flex: none;
-  align-items: center;
-  padding: 5rem 2.5rem;
-  font-family: "Slackey";
-  color: #3f6032;
-}
+/* width:100% so the section (and .contact-container inside) spans the page
+   instead of fit-content-shrinking to ~54rem on wide screens. */
+.contact-section { flex: none; width: 100%; align-items: center; padding: 5rem 2.5rem; font-family: "Slackey"; color: #3f6032; }
 
 .contact-container {
   display: flex;
@@ -164,10 +160,15 @@ body {
   justify-content: center;
 }
 
-.contact-image img { width: 100%; height: auto; max-height: 46.875rem; max-width: 62.5rem; object-fit: cover; border-radius: 1.25rem; mix-blend-mode: overlay; }
+.contact-image { flex: 1 1 50%; max-width: 62.5rem; min-width: 0; }
+.contact-image img { width: 100%; height: auto; max-height: 46.875rem; object-fit: cover; border-radius: 1.25rem; mix-blend-mode: overlay; }
 
 .contact-form {
-  flex: none;
+  /* Desktop: fill the row next to the image (was flex:none → content-width
+     ≈17rem, a tiny panel on wide screens). Mobile MQs below override width. */
+  flex: 1 1 auto;
+  max-width: 56.25rem;
+  min-width: min-content;
   background-color: #F4F1CF;
   padding: 3.125rem;
   border-radius: 1.5625rem;

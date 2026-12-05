@@ -100,7 +100,11 @@ body{
     width: 82%;
     display: grid;    
     grid-template-columns: .7fr 1fr;
-    height: 39.875rem;
+    /* height:auto so the card grows with its content (text/details/Considering
+       button) instead of clipping them; rem min-height keeps the designed
+       look on short content. Fixed 39.875rem clipped ~490px on big screens. */
+    min-height: 39.875rem;
+    height: auto;
     overflow: hidden;
     border-radius: 3.125rem;
     position: relative;
