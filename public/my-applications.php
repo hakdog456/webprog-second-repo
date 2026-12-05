@@ -68,7 +68,7 @@ function escape(string $v): string
     <title>Jurassic Bark | My Applications</title>
     <link rel="stylesheet" href="assets/css/global-application-styles.css">
     <link rel="stylesheet" href="assets/css/globalFooterNav.css">
-    <script defer src="assets/js/global.js></script>
+    <script defer src="assets/js/global.js"></script>
     <style>
         body {
             font-family: 'Chakra Petch', sans-serif;

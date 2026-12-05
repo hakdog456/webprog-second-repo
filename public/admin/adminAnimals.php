@@ -151,8 +151,8 @@
             }
         }
     </style>
-    <script defer src="../assets/js/global.js></script>
-    <script defer src="../assets/js/check-if-admin.js></script>
+    <script defer src="../assets/js/global.js"></script>
+    <script defer src="../assets/js/check-if-admin.js"></script>
 </head>
 <body>
 

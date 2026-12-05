@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="assets/css/global-application-styles.css">
-    <script async src="assets/js/check-if-admin.js></script>
-    <script defer src="assets/js/admin-stage-router.js></script>
-        <script defer src="assets/js/load-pet-header.js></script>
+    <script async src="assets/js/check-if-admin.js"></script>
+    <script defer src="assets/js/admin-stage-router.js"></script>
+        <script defer src="assets/js/load-pet-header.js"></script>
 
     <title>Meet and Greet - Bark Twain</title>
     <style>
@@ -197,8 +197,8 @@
 
     </style>
     <link rel="stylesheet" href="assets/css/globalFooterNav.css">
-    <script defer src="assets/js/global.js ></script>
-    <script defer src="assets/js/meet-and-greet-schedule.js></script>
+    <script defer src="assets/js/global.js"></script>
+    <script defer src="assets/js/meet-and-greet-schedule.js"></script>
 </head>
 <body>
 

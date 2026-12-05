@@ -61,8 +61,8 @@ $ageText = $pet ? ($pet['age'] > 1 ? $pet['age'] . ' years old' : $pet['age'] . 
     <link rel="stylesheet" href="assets/css/petDetails.css">
     <link rel="stylesheet" href="assets/css/global-application-styles.css">
     <link rel="stylesheet" href="assets/css/globalFooterNav.css">
-    <script defer src="assets/js/petDetails.js ></script>
-    <script defer src="assets/js/global.js ></script>
+    <script defer src="assets/js/petDetails.js"></script>
+    <script defer src="assets/js/global.js"></script>
 </head>
 <body>
 

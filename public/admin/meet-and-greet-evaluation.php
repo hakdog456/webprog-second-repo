@@ -6,11 +6,11 @@
     <link rel="stylesheet" href="../assets/css/global-application-styles.css\">
     <title>Meet and Greet Evaluation</title>
     <link rel="stylesheet" href="../assets/css/globalFooterNav.css\">
-    <script defer src="../assets/js/global.js ></script>
-    <script defer src="../assets/js/meet-and-greet-evaluation.js></script>
-    <script async src="../assets/js/check-if-admin.js></script>
-    <script defer src="../assets/js/admin-stage-router.js></script>
-        <script defer src="../assets/js/load-pet-header.js></script>
+    <script defer src="../assets/js/global.js"></script>
+    <script defer src="../assets/js/meet-and-greet-evaluation.js"></script>
+    <script async src="../assets/js/check-if-admin.js"></script>
+    <script defer src="../assets/js/admin-stage-router.js"></script>
+        <script defer src="../assets/js/load-pet-header.js"></script>
 
     <style>
 

@@ -7,9 +7,9 @@
     <link rel="stylesheet" href="assets/css/aboutUs.css">
     <link rel="stylesheet" href="assets/css/global-application-styles.css">
     <link rel="stylesheet" href="assets/css/globalFooterNav.css">
-    <script defer src="assets/js/aboutUs.js ></script>
-    <script defer src="assets/js/global.js ></script>
-    <script defer src="assets/js/adminNavRedirect.js></script>
+    <script defer src="assets/js/aboutUs.js"></script>
+    <script defer src="assets/js/global.js"></script>
+    <script defer src="assets/js/adminNavRedirect.js"></script>
 
 </head>
 <body>

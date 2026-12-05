@@ -7,10 +7,10 @@
     <title>Jurassic Bark - Adoption Application</title>
     <link rel="stylesheet" href="assets/css/global-application-styles.css">
     <link rel="stylesheet" href="assets/css/globalFooterNav.css">
-    <script defer src="assets/js/global.js ></script>
-    <script defer src="assets/js/load-pet-header.js></script>
-    <script defer src="assets/js/submit-application.js></script>
-    <script defer src="assets/js/user-stage-router.js></script>
+    <script defer src="assets/js/global.js"></script>
+    <script defer src="assets/js/load-pet-header.js"></script>
+    <script defer src="assets/js/submit-application.js"></script>
+    <script defer src="assets/js/user-stage-router.js"></script>
     <!-- <style>
         
         body{

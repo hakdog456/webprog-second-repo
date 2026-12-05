@@ -8,9 +8,9 @@
     <title>Homepage - Pet Adoption</title>
     <link rel="stylesheet" href="assets/css/index.css">
     <link rel="stylesheet" href="assets/css/globalFooterNav.css">
-    <script defer src="assets/js/index.js ></script>
-    <script defer src="assets/js/global.js></script>
-    <script defer src="assets/js/adminNavRedirect.js></script>
+    <script defer src="assets/js/index.js"></script>
+    <script defer src="assets/js/global.js"></script>
+    <script defer src="assets/js/adminNavRedirect.js"></script>
 
     <!-- FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
