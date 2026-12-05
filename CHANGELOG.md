@@ -4,6 +4,17 @@ All post-midterm changes, grouped by the audit item they fix. Audit
 reference: `AUDIT.md` (C = Critical, H = High, M = Medium, L = Low, #N =
 modernization idea). See `DEPLOYMENT.md` for hosting setup.
 
+## Restructured — Dec 2026
+
+- Repo reorganized into a standard PHP layout (`public/` web root with
+  `admin/` and `assets/`, `includes/`, `config/`, `database/`); files
+  moved with `git mv`, all include/require paths now use `__DIR__`.
+- Pet-image paths in `imageDirectory` are now root-relative
+  (`/assets/images/...`); `database/migrate-image-paths.sql` upgrades
+  databases created before the restructure.
+- New root `.htaccess` (whole-repo deployments rewrite into `public/`)
+  plus `Require all denied` files in `includes/` and `config/`.
+
 ## Fixed — Critical
 
 ### C1 / C3 — Server-side auth & identity (`4f72b87`)

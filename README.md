@@ -38,16 +38,19 @@ XAMPP.
 2. Create the database and import the schema:
    ```
    mysql -u root -e "CREATE DATABASE IF NOT EXISTS adoptiondb"
-   mysql -u root adoptiondb < adoptiondb.sql
+   mysql -u root adoptiondb < database/adoptiondb.sql
    ```
    (In phpMyAdmin: select/create `adoptiondb`, then Import
-   `adoptiondb.sql`. The dump has no `CREATE DATABASE`/`USE` on purpose.)
-3. Copy `config.example.php` → `config.php` and fill in your local
-   credentials (XAMPP defaults: host `127.0.0.1`, db `adoptiondb`, user
-   `root`, empty password). `config.php` is git-ignored — never commit it.
-4. Serve the repo root:
+   `database/adoptiondb.sql`. The dump has no `CREATE DATABASE`/`USE` on
+   purpose. Upgrading a DB created before the Dec 2026 restructure? Run
+   `database/migrate-image-paths.sql` once.)
+3. Copy `config/config.example.php` → `config/config.php` and fill in your
+   local credentials (XAMPP defaults: host `127.0.0.1`, db `adoptiondb`,
+   user `root`, empty password). `config/config.php` is git-ignored —
+   never commit it.
+4. Serve the web root:
    ```
-   php -S 127.0.0.1:8080
+   php -S 127.0.0.1:8080 -t public
    ```
    and open http://127.0.0.1:8080/index.php.
 
@@ -67,8 +70,14 @@ Full walkthrough: `DEPLOYMENT.md`. Short version:
 1. Create the MySQL database in the hosting panel; note the assigned
    host/db name/user/password (the host is **not** `localhost`).
 2. Import `adoptiondb.sql` via phpMyAdmin into that database.
-3. Copy `config.example.php` → `config.php`, fill in the panel's values,
-   and upload everything (FTP) — including `config.php`.
+3. Copy `config/config.example.php` → `config/config.php`, fill in the
+   panel's values, and upload (FTP). Recommended split: the contents of
+   `public/` go into `htdocs/`, and `includes/`, `config/`, `database/`
+   go one level **above** the web root (they're then unreachable by URL).
+   Alternatively upload the whole repo into `htdocs/` — the root
+   `.htaccess` rewrites every request into `public/` and the
+   `includes/.htaccess` + `config/.htaccess` deny files block direct
+   access to helpers and credentials.
 4. Post-deploy: change the demo passwords (users `admin`, `admin2`,
    `demo`), confirm `PAYMENT_MODE=sandbox`, and verify pages load over
    HTTPS. Manage the DB only through the panel's phpMyAdmin (Adminer was
@@ -77,13 +86,22 @@ Full walkthrough: `DEPLOYMENT.md`. Short version:
 
 ## Repo layout
 
-- `*.php` pages + `partials/` (shared nav/footer) — server-rendered pages
-- `get-*.php` / `update-*.php` / `add-*.php` / `delete-*.php` — JSON API
+```
+public/            web root — pages, JSON endpoints, pet-adoption-eval.html
+  admin/           admin-only pages (adminAnimals, data-overview, ...)
+  assets/css|js|images   stylesheets, scripts, pet/branding images
+includes/          db.php, auth.php, rate_limit.php, email-confirmation.php,
+                   partials/ (nav + footer)  — never served directly
+config/            config.example.php (+ git-ignored config.php)
+database/          adoptiondb.sql, migrate-image-paths.sql, defaultpets.txt
+.htaccess          whole-repo deployment: rewrites everything into public/
+README.md / AUDIT.md / CHANGELOG.md / DEPLOYMENT.md / _bugfixing.md
+```
+
+- `public/*.php` pages — server-rendered; `public/get-*.php`,
+  `update-*.php`, `add-pet.php`, `delete-pet.php` etc. — JSON API
   endpoints (session-guarded)
-- `auth.php`, `db.php`, `config.example.php`, `rate_limit.php`,
-  `csrf-token.php`, `email-confirmation.php` — shared infrastructure
-- `*.js` / `*.css` — per-page front-end
-- `adoptiondb.sql` — schema + seed data (MariaDB/phpMyAdmin-friendly)
+- `includes/` — shared PHP infrastructure, included via `__DIR__` paths
 - `AUDIT.md` — security/quality audit that drove the fixes
 - `CHANGELOG.md` — what changed, mapped to audit items
 - `DEPLOYMENT.md` — hosting deployment walkthrough
