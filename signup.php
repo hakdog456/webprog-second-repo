@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/rate_limit.php';
 
 $conn = db_mysqli();
 
@@ -39,6 +40,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         echo "<script>jbFlash('Passwords do not match.', 'error'); window.history.back();</script>";
         exit;
     }
+
+    // Rate limit: max 5 signup attempts per IP per hour
+    if (!rate_limit_allowed($conn, 'signup', 5, 3600)) {
+        echo "<script>jbFlash('Too many signup attempts. Please try again later.', 'error'); window.history.back();</script>";
+        exit;
+    }
+    rate_limit_record($conn, 'signup');
 
     // Hash password (secure)
     $hashedPassword = password_hash($password, PASSWORD_DEFAULT);

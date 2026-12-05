@@ -4,6 +4,7 @@ mysqli_report(MYSQLI_REPORT_OFF);
 header('Content-Type: application/json');
 
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/rate_limit.php';
 require_once __DIR__ . '/auth.php';
 require_user();
 
@@ -69,6 +70,17 @@ if ($meetGreetDateTime) {
 }
 
 $conn = db_mysqli();
+
+// Rate limit: max 10 applications per IP per hour
+if (!rate_limit_allowed($conn, 'application', 10, 3600)) {
+    http_response_code(429);
+    echo json_encode([
+        'success' => false,
+        'message' => 'Too many applications submitted. Please try again later.'
+    ]);
+    $conn->close();
+    exit;
+}
 
 // The pet must be a real pet - applications are never created against
 // invented placeholder rows.
@@ -138,6 +150,8 @@ if (!$stmt->execute()) {
 }
 
 $transactionId = $stmt->insert_id;
+
+rate_limit_record($conn, 'application');
 
 $stmt->close();
 
