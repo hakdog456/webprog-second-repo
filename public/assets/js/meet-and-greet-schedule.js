@@ -95,9 +95,12 @@
 			showToast('Meet and Greet scheduled successfully', "success");
 			console.log('Updated transaction:', data.transaction);
 
-			// Navigate to next page
+			// Navigate to next page. ROOT-ABSOLUTE: this page lives in
+			// /admin/ but meet-and-greet-evaluation.php is at the site
+			// root — a relative target resolved to /admin/meet-and-greet-
+			// evaluation.php and 404'd ("Not Found" after scheduling).
 			setTimeout(() => {
-				window.location.href = 'meet-and-greet-evaluation.php?transactionId=' + currentTransaction.transactionId;
+				window.location.href = '/meet-and-greet-evaluation.php?transactionId=' + currentTransaction.transactionId;
 			}, 500);
 		} catch (err) {
 			console.error('Failed to update:', err);

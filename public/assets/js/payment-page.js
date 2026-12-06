@@ -1,5 +1,6 @@
 (() => {
 	let currentTransaction = null;
+	let currentAmount = 0;
 	const transactionId = new URLSearchParams(window.location.search).get('transactionId');
 
 	const payButton = document.querySelector('.pay-button');
@@ -36,8 +37,9 @@
 
 			// Set total based on pet price (fallback to userPayment)
 		const amount = currentTransaction.petPrice ?? currentTransaction.userPayment;
+		currentAmount = Number.isFinite(parseFloat(amount)) ? parseFloat(amount) : 0;
 		if (totalElement) {
-			totalElement.textContent = formatAmount(amount);
+			totalElement.textContent = formatAmount(currentAmount);
 		}
 
 		// Already paid? Disable the pay button so the fee can't be charged twice.
@@ -51,15 +53,48 @@
 		}
 	};
 
+	// Payment method selection: the tiles were unclickable because no
+	// listener was ever attached. Clicking selects the method (highlight);
+	// card-only fields only make sense for the credit-card option.
+	const methodTiles = document.querySelectorAll('.payment-method');
+	const cardRows = document.querySelectorAll('.payment-container .form-row');
+	let selectedMethod = 'Credit Card';
+	methodTiles.forEach(tile => {
+		tile.addEventListener('click', () => {
+			methodTiles.forEach(t => t.classList.remove('active'));
+			tile.classList.add('active');
+			selectedMethod = tile.querySelector('.payment-label')?.textContent.trim() || 'Credit Card';
+			cardRows.forEach(row => { row.style.display = selectedMethod === 'Credit Card' ? '' : 'none'; });
+			let note = document.querySelector('.method-note');
+			if (selectedMethod !== 'Credit Card') {
+				if (!note) {
+					note = document.createElement('div');
+					note.className = 'method-note';
+					note.style.cssText = 'text-align:center; color:#6b5300; font-size:14px; margin:10px 0;';
+					(note && payButton.closest('.payment-container'))?.insertBefore(note, payButton.closest('.payment-footer'));
+				}
+				note.textContent = `${selectedMethod} selected — this demo checkout only simulates the payment. Click Pay to continue.`;
+			} else if (note) {
+				note.remove();
+			}
+		});
+	});
+	// Highlight the credit-card tile by default
+	methodTiles[0]?.classList.add('active');
+
 	const processPayment = async () => {
 		if (!currentTransaction) {
 			showToast('No transaction loaded', "info");
 			return;
 		}
 
-		const total = totalElement.textContent.trim();
+		// Send the raw number — the formatted text ("₱900.00") is rejected
+		// by update-payment.php's is_numeric() check.
+		const total = Number.isFinite(currentAmount) && currentAmount > 0
+			? currentAmount
+			: parseFloat(String(totalElement.textContent).replace(/[^\d.]/g, ''));
 
-		if (!total) {
+		if (!total || total <= 0) {
 			showToast('Total amount is missing', "error");
 			return;
 		}
