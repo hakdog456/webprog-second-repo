@@ -20,6 +20,25 @@
             padding-bottom: 0;
         }
 
+        /* Small destructive action button inside table rows */
+        .row-delete-btn {
+            font-family: inherit;
+            font-size: 13px;
+            padding: 4px 12px;
+            border-radius: 100px;
+            border: 1px solid #8a3a2a;
+            background: rgba(164, 99, 69, 0.15);
+            color: #6e2a1c;
+            cursor: pointer;
+            transition: background 140ms ease, color 140ms ease;
+            white-space: nowrap;
+        }
+
+        .row-delete-btn:hover {
+            background: #8a3a2a;
+            color: #fff;
+        }
+
         .container {
             max-width: 1500px;
             margin: 0 auto;
@@ -377,6 +396,12 @@
                     <option value="users">Users</option>
                     <option value="pets">Pets</option>
                 </select>
+                <label for="statusFilter" id="statusFilterLabel" style="display:none;">Status:</label>
+                <select id="statusFilter" style="display:none;">
+                    <option value="active">Active</option>
+                    <option value="all">All</option>
+                    <option value="closed">Rejected / Cancelled</option>
+                </select>
                 <input type="search" id="datasetSearch" placeholder="Search..." aria-label="Search rows">
             </div>
         </div>
@@ -429,9 +454,17 @@
             if (next) next.addEventListener('click', () => { paging.page++; rerender(); });
         };
 
+        const CLOSED_STATUSES = ['Application Rejected', 'Cancelled'];
+
         const renderTransactions = (transactions) => {
             const contentDiv = document.getElementById('transactionsContent');
-            const { slice, filtered, pageCount } = filterAndPage(transactions,
+            // Rejected/Cancelled records leave the default view; the Status
+            // filter brings them back ("All" or "Rejected / Cancelled").
+            const mode = document.getElementById('statusFilter').value || 'active';
+            const rows = mode === 'all' ? transactions
+                : mode === 'closed' ? transactions.filter(t => CLOSED_STATUSES.includes(String(t.status).trim()))
+                : transactions.filter(t => !CLOSED_STATUSES.includes(String(t.status).trim()));
+            const { slice, filtered, pageCount } = filterAndPage(rows,
                 ['transactionId', 'petId', 'petName', 'userId', 'userName', 'username', 'status', 'location']);
             if (!filtered.length) {
                 contentDiv.innerHTML = '<div class="loading-message">No transactions found.</div>';
@@ -454,6 +487,7 @@
                             <th>Status</th>
                             <th>Location</th>
                             <th>Payment</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -478,6 +512,7 @@
                         <td><span class="status-badge ${statusClass}">${tx.status}</span></td>
                         <td>${tx.location || 'N/A'}</td>
                         <td>${payment}</td>
+                        <td><button type="button" class="row-delete-btn" onclick="event.stopPropagation(); deleteTransaction(${tx.transactionId})">Delete</button></td>
                     </tr>
                 `;
             });
@@ -510,6 +545,7 @@
                             <th>Username</th>
                             <th>Email</th>
                             <th>Privilege</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -523,6 +559,7 @@
                         <td>${user.username || 'N/A'}</td>
                         <td>${user.email || 'N/A'}</td>
                         <td>${user.privilege || 'N/A'}</td>
+                        <td><button type="button" class="row-delete-btn" onclick="deleteUser(${user.userId})">Delete</button></td>
                     </tr>
                 `;
             });
@@ -557,6 +594,7 @@
                             <th>Age</th>
                             <th>Price</th>
                             <th>Adopted By</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -574,6 +612,7 @@
                         <td>${pet.age ?? 'N/A'}</td>
                         <td>${price}</td>
                         <td>${adopter}</td>
+                        <td><button type="button" class="row-delete-btn" onclick="event.stopPropagation(); deletePet(${pet.petId})">Delete</button></td>
                     </tr>
                 `;
             });
@@ -635,6 +674,79 @@
             }
         };
 
+        // ---------- admin delete actions ----------
+        // The server refuses deletes without this token (issued admin-only).
+        fetch('../csrf-token.php')
+            .then(r => r.json())
+            .then(data => { window.__csrfToken = data.token || ''; })
+            .catch(() => {});
+
+        const postDelete = async (url, body) => {
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ...body, csrfToken: window.__csrfToken })
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || `Request failed (${response.status})`);
+            }
+            return data;
+        };
+
+        window.deleteTransaction = async (transactionId) => {
+            if (!confirm(`Delete transaction #${transactionId}? This permanently removes the application record.`)) return;
+            try {
+                await postDelete('../delete-transaction.php', { transactionId });
+                window.__transactionsCache = (window.__transactionsCache || []).filter(t => t.transactionId !== transactionId);
+                paging.page = 1;
+                renderTransactions(window.__transactionsCache || []);
+                showToast('Transaction deleted.', 'success');
+            } catch (err) {
+                showToast(`Could not delete transaction: ${err.message}`, 'error');
+            }
+        };
+
+        window.deleteUser = async (userId) => {
+            if (!confirm(`Delete user #${userId}? Their applications and transactions are removed too.`)) return;
+            try {
+                // delete-user.php takes form-encoded fields
+                const response = await fetch('../delete-user.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({ userId, csrf_token: window.__csrfToken })
+                });
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || `Request failed (${response.status})`);
+                }
+                window.__usersCache = (window.__usersCache || []).filter(u => u.userId !== userId);
+                paging.page = 1;
+                renderUsers(window.__usersCache || []);
+                showToast('User deleted.', 'success');
+            } catch (err) {
+                showToast(`Could not delete user: ${err.message}`, 'error');
+            }
+        };
+
+        window.deletePet = async (petId) => {
+            if (!confirm(`Delete pet #${petId}? This permanently removes the pet and its images.`)) return;
+            try {
+                await postDelete('../delete-pet.php', { petId });
+                window.__petsCache = (window.__petsCache || []).filter(p => Number(p.petId) !== Number(petId));
+                paging.page = 1;
+                renderPets(window.__petsCache || []);
+                showToast('Pet deleted.', 'success');
+            } catch (err) {
+                showToast(`Could not delete pet: ${err.message}`, 'error');
+            }
+        };
+
+        const setStatusFilterVisible = (visible) => {
+            document.getElementById('statusFilter').style.display = visible ? '' : 'none';
+            document.getElementById('statusFilterLabel').style.display = visible ? '' : 'none';
+        };
+
         const datasetSelect = document.getElementById('datasetSelect');
         datasetSelect.addEventListener('change', (e) => {
             const value = e.target.value;
@@ -642,6 +754,7 @@
             paging.query = '';
             paging.page = 1;
             document.getElementById('datasetSearch').value = '';
+            setStatusFilterVisible(value === 'transactions');
             document.getElementById('transactionsContent').innerHTML = '<div class="loading-message">Loading...</div>';
             if (value === 'users') {
                 loadUsers();
@@ -650,6 +763,13 @@
             } else {
                 loadTransactions();
             }
+        });
+
+        // Status filter (transactions only): rejected/cancelled records are
+        // hidden by default; switching the filter re-renders from the cache.
+        document.getElementById('statusFilter').addEventListener('change', () => {
+            paging.page = 1;
+            renderTransactions(window.__transactionsCache || []);
         });
 
         // Search re-filters the current dataset from its cache; typing resets to page 1.

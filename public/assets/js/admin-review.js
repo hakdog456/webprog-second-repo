@@ -248,8 +248,14 @@ approveBtn.addEventListener('click', async () => {
 	}
 });
 
-	rejectBtn.addEventListener('click', () => {
-		updateTransactionStatus('Application Rejected');
+	rejectBtn.addEventListener('click', async () => {
+		const ok = await updateTransactionStatus('Application Rejected');
+		if (ok) {
+			// Rejected applications leave the review flow — go back to the table
+			setTimeout(() => {
+				window.location.href = 'data-overview.php';
+			}, 500);
+		}
 	});
 
 	// Load the transaction from localStorage on page load
