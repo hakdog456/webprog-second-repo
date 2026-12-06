@@ -93,26 +93,11 @@ if ($result->num_rows === 0) {
 
 $row = $result->fetch_assoc();
 
-// Payment gate (same rule as update-transaction-status.php): moving an
-// application FORWARD to Ready for Adoption requires the applicant to have
-// actually paid on their end. Rejection is always allowed.
-if ($newStatus === 'Ready for Adoption') {
-    $paid = (float) ($row['userPayment'] ?? 0) > 0;
-    if (!$paid && !empty($row['evaluation'])) {
-        $evalData = json_decode($row['evaluation'], true);
-        $paid = is_array($evalData) && isset($evalData['payment']['status']) && $evalData['payment']['status'] === 'Paid';
-    }
-    if (!$paid) {
-        http_response_code(403);
-        echo json_encode([
-            'success' => false,
-            'message' => 'The applicant has not paid yet. Payment must be received before this application can move forward.'
-        ]);
-        $fetch->close();
-        $conn->close();
-        exit;
-    }
-}
+// NOTE: no payment gate here on purpose. 'Ready for Adoption' is the stage
+// where the applicant finally gets to pay (payment-page.php) — it can only
+// be reached through the admin's approval, so demanding payment first
+// deadlocks the flow. The real gate lives on the final 'Paid - Approved'
+// transition (update-transaction-status.php).
 
 $evaluation = json_decode($row['evaluation'] ?? '', true);
 if (!is_array($evaluation)) $evaluation = []; // legacy rows may hold a double-encoded string

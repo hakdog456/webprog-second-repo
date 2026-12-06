@@ -229,17 +229,10 @@
 	}
 };
 
-// The applicant must have paid before the application can move forward
-const applicantHasPaid = () => {
-	return currentTransaction && parseFloat(currentTransaction.userPayment) > 0;
-};
-
+// Approving is part of the unpaid review flow — payment only happens once
+// the application reaches 'Ready for Adoption' (payment-page.php), which
+// comes after approval, meet & greet, and the evaluation.
 approveBtn.addEventListener('click', async () => {
-	if (!applicantHasPaid()) {
-		showToast('Applicant has not paid yet — payment is required before approval.', "error");
-		return;
-	}
-
 	const ok = await updateTransactionStatus('Application Approved');
 	if (ok) {
 		setTimeout(() => {

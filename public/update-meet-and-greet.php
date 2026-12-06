@@ -117,24 +117,11 @@ if (!is_admin() && (int) ($row['userId'] ?? 0) !== current_user_id()) {
     json_forbidden('This transaction belongs to another account.');
 }
 
-// Payment gate (same rule as update-transaction-status.php): scheduling the
-// meet & greet moves the application forward to "Meet and Greet Scheduled",
-// which requires the applicant to have actually paid on their end.
-$paid = (float) ($row['userPayment'] ?? 0) > 0;
-if (!$paid && !empty($row['evaluation'])) {
-    $evalData = json_decode($row['evaluation'], true);
-    $paid = is_array($evalData) && isset($evalData['payment']['status']) && $evalData['payment']['status'] === 'Paid';
-}
-if (!$paid) {
-    http_response_code(403);
-    echo json_encode([
-        'success' => false,
-        'message' => 'The applicant has not paid yet. Payment must be received before this application can move forward.'
-    ]);
-    $fetch->close();
-    $conn->close();
-    exit;
-}
+// NOTE: no payment gate here on purpose. Scheduling the meet & greet is part
+// of the unpaid review flow — the applicant can only pay once the application
+// reaches 'Ready for Adoption' (payment-page.php), which comes later. The
+// real gate lives on the final 'Paid - Approved' transition
+// (update-transaction-status.php).
 
 // Double-booking guard: the same pet (or the same user) cannot have two
 // meet & greets within 30 minutes of each other. Cancelled/Denied

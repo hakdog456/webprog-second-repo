@@ -101,12 +101,13 @@ if ($result->num_rows === 0) {
 $baseRow = $result->fetch_assoc();
 $fetch->close();
 
-// Payment gate: an application can only move FORWARD once the applicant has
-// actually paid on their end. Rejection / cancellation are always allowed.
+// Payment gate: only statuses that semantically require money are gated.
+// The review stages (Application Approved, Meet and Greet Scheduled, Ready
+// for Adoption) must NOT require payment — the applicant can only pay once
+// the application reaches 'Ready for Adoption' (payment-page.php), which
+// itself needs the admin's approval first, so gating them deadlocks the
+// whole flow. Rejection / cancellation are always allowed.
 $paymentRequired = [
-    'Application Approved',
-    'Meet and Greet Scheduled',
-    'Ready for Adoption',
     'Adopted',
     'Adopted-Final',
     'Paid',
