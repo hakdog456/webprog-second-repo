@@ -12,6 +12,72 @@ document.addEventListener('DOMContentLoaded', () => {
 		return;
 	}
 
+	// All pets from the API + the currently selected nav tab. The nav tabs
+	// (All / Liked / Pending / ...) were dead href="#" links with no
+	// filtering logic, so e.g. "Liked" always showed nothing.
+	let allPets = [];
+	let activeTab = 'All';
+
+	const TAB_PREDICATES = {
+		'All': () => true,
+		// likedPetId is present whenever the likedpet row exists, even when a
+		// transaction steals petSource — those still belong under Liked.
+		'Liked': p => p.petSource === 'liked' || p.likedPetId != null,
+		'Pending': p => ['Application Placed', 'Application Approved'].includes((p.transactionStatus || '').trim()),
+		'Meet and Greet': p => (p.transactionStatus || '').trim() === 'Meet and Greet Scheduled',
+		'Ready for Adoption': p => (p.transactionStatus || '').trim() === 'Ready for Adoption',
+		'Adopted': p => p.petSource === 'adopted' ||
+			['Paid', 'Paid - Approved', 'Adopted-Final'].includes((p.transactionStatus || '').trim()),
+	};
+
+	function renderFiltered() {
+		const predicate = TAB_PREDICATES[activeTab] || TAB_PREDICATES['All'];
+		const filtered = allPets.filter(predicate);
+		if (filtered.length > 0) {
+			renderPetCards(filtered);
+		} else {
+			renderPetCards([]);
+			document.querySelector('.pet-items').innerHTML =
+				`<p style="text-align:center; padding:20px;">No pets in "${activeTab}" yet.</p>`;
+		}
+		// re-apply any active search query against the new card set
+		const searchInput = document.querySelector('.search-input');
+		if (searchInput && searchInput.value.trim()) {
+			searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+		}
+	}
+
+	// Refetch on every tab switch: likes/statuses change after the page
+	// loaded (e.g. the user just hearted a pet), so a cached allPets list
+	// makes the Liked tab show nothing even though the like succeeded.
+	function applyActiveTab() {
+		fetch('get-user-pets.php?' + params)
+			.then(res => res.json())
+			.then(data => {
+				if (data.success) allPets = data.pets;
+				renderFiltered();
+			})
+			.catch(err => {
+				console.error('❌ Error refetching user pets:', err);
+				renderFiltered();
+			});
+	}
+
+	// Wire up the nav tabs
+	document.querySelectorAll('.pet-header-shell .nav-links a').forEach(link => {
+		link.addEventListener('click', (e) => {
+			e.preventDefault();
+			const tab = link.textContent.trim();
+			if (tab === activeTab) return;
+			activeTab = tab;
+			document.querySelectorAll('.pet-header-shell .nav-links a')
+				.forEach(a => a.classList.toggle('active', a === link));
+			applyActiveTab();
+		});
+	});
+	// mark the default tab
+	document.querySelector('.pet-header-shell .nav-links a')?.classList.add('active');
+
 	// Fetch user's pets
 	const params = new URLSearchParams();
 	if (userId) params.append('userId', userId);
@@ -22,9 +88,11 @@ document.addEventListener('DOMContentLoaded', () => {
 		.then(data => {
 			console.log('User pets data:', data);
 			if (data.success && data.pets.length > 0) {
-				renderPetCards(data.pets);
+				allPets = data.pets;
+				applyActiveTab();
 			} else {
-				document.querySelector('.pet-items').innerHTML = '<p style="text-align:center; padding:20px;">No pets found.</p>';
+				allPets = [];
+				applyActiveTab();
 			}
 		})
 		.catch(err => {

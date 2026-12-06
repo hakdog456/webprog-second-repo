@@ -34,9 +34,11 @@
             
             width: min(1262px, 100%);
             max-width: 1262px;
-            height: min(637px, 100%);
-            max-height: 637px;
-            margin: 0 auto;
+            /* height is content-driven: a fixed 637px box + overflow:hidden
+               clipped the footer (Pay button) once the sandbox notice was
+               added. min-height keeps the original look, overflow can grow. */
+            min-height: 637px;
+            margin: 0 auto 40px;
         }
 
         .payment-container::before {
