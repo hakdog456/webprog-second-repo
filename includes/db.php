@@ -32,20 +32,34 @@ $pdo = new PDO(
 function db_mysqli(): mysqli
 {
     static $conn = null;
-    if ($conn === null) {
-        $conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
-        if ($conn->connect_error) {
-            http_response_code(500);
-            header('Content-Type: application/json');
-            echo json_encode(['success' => false, 'message' => 'Database connection failed']);
-            exit;
+    // Some pages close the shared connection ($conn->close()) after their
+    // queries, then keep rendering (nav.php re-checks the session user).
+    // Calling anything on a closed mysqli throws "mysqli object is already
+    // closed", so verify the cached handle is still usable and reopen when
+    // it is not. ping() is deprecated since PHP 8.4 (host runs 8.4) and its
+    // notice would leak into JSON responses, so probe with a tiny query
+    // instead; a lost connection returns false and triggers a reconnect.
+    if ($conn !== null) {
+        try {
+            if ($conn->query('SELECT 1') !== false) {
+                return $conn;
+            }
+        } catch (Throwable $e) {
+            // closed handle - fall through and reopen
         }
-        $conn->set_charset('utf8mb4');
-        // PHP 8.1+ defaults mysqli to exception mode, which turns any
-        // duplicate-key (1062) or FK (1452) error into an uncaught 500.
-        // This codebase checks $conn->errno after execute(), so restore
-        // the classic return-false-and-set-errno behaviour.
-        mysqli_report(MYSQLI_REPORT_OFF);
     }
+    $conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
+    if ($conn->connect_error) {
+        http_response_code(500);
+        header('Content-Type: application/json');
+        echo json_encode(['success' => false, 'message' => 'Database connection failed']);
+        exit;
+    }
+    $conn->set_charset('utf8mb4');
+    // PHP 8.1+ defaults mysqli to exception mode, which turns any
+    // duplicate-key (1062) or FK (1452) error into an uncaught 500.
+    // This codebase checks $conn->errno after execute(), so restore
+    // the classic return-false-and-set-errno behaviour.
+    mysqli_report(MYSQLI_REPORT_OFF);
     return $conn;
 }
