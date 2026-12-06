@@ -114,7 +114,8 @@ if ((float) ($row['userPayment'] ?? 0) > 0) {
     exit;
 }
 
-$evaluation = json_decode($row['evaluation'], true) ?? [];
+$evaluation = json_decode($row['evaluation'] ?? '', true);
+if (!is_array($evaluation)) $evaluation = []; // legacy rows may hold a double-encoded string
 
 // The authoritative amount: the pet's price in the DB.
 // The client-sent total is recorded for reference only.

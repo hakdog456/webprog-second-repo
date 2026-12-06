@@ -39,6 +39,16 @@ $meetGreetDateTime = $payload['meetGreetDateTime'] ?? null;
 $status = trim($payload['status'] ?? 'Application Placed');
 $location = '[Pending - to be set in meet & greet form]'; // placeholder until meet-and-greet form fills it
 $evaluation = $payload['evaluation'] ?? [];
+// Some clients send the evaluation as a pre-encoded JSON string. Normalize it
+// here so the DB always stores a proper JSON object - never a double-encoded
+// string (which would make every later json_decode() return a string and the
+// array-access downstream fatal).
+if (is_string($evaluation) && $evaluation !== '') {
+    $decoded = json_decode($evaluation, true);
+    $evaluation = is_array($decoded) ? $decoded : [];
+} elseif (!is_array($evaluation)) {
+    $evaluation = [];
+}
 
 if (strlen($status) > 50) {
     $status = substr($status, 0, 50);

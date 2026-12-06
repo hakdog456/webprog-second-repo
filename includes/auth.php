@@ -16,9 +16,54 @@ if (session_status() === PHP_SESSION_NONE) {
 
 // --- who is logged in -------------------------------------------------
 
+// Verify the session's user still exists in the database. Needed because
+// deleting an account (delete-user.php) cannot reach every device still
+// holding that user's session cookie - without this, a deleted user's
+// phantom session would keep passing require_user() forever.
+// Returns true when verified, false when the account is gone (and the
+// session was destroyed), true when no DB is loaded in this request
+// (guard endpoints always load db.php; plain pages skip the check).
+function jb_session_user_exists(): bool
+{
+    if (!function_exists('db_mysqli')) {
+        return true; // plain page without db.php - nothing to verify against
+    }
+    try {
+        $conn = db_mysqli();
+    } catch (Throwable $e) {
+        return true; // connection failure is db.php's problem, not auth's
+    }
+    $stmt = $conn->prepare('SELECT 1 FROM users WHERE userId = ? LIMIT 1');
+    if (!$stmt) {
+        return true; // table unavailable - fail open, endpoints handle their own errors
+    }
+    $stmt->bind_param('i', $_SESSION['user_id']);
+    $stmt->execute();
+    $stmt->store_result();
+    $exists = $stmt->num_rows > 0;
+    $stmt->close();
+    if (!$exists) {
+        // Account deleted under this session: kill the session completely.
+        session_unset();
+        session_destroy();
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start(); // keep session_write_close() happy downstream
+        }
+        $_SESSION = [];
+    }
+    return $exists;
+}
+
 function current_user_id(): int
 {
-    return isset($_SESSION['user_id']) ? (int) $_SESSION['user_id'] : 0;
+    if (!isset($_SESSION['user_id']) || (int) $_SESSION['user_id'] <= 0) {
+        return 0;
+    }
+    static $verified = null; // one DB check per request, not one per guard
+    if ($verified === null) {
+        $verified = jb_session_user_exists();
+    }
+    return $verified ? (int) $_SESSION['user_id'] : 0;
 }
 
 function is_admin(): bool

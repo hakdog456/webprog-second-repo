@@ -123,7 +123,7 @@ if (!is_admin() && (int) ($row['userId'] ?? 0) !== current_user_id()) {
 $paid = (float) ($row['userPayment'] ?? 0) > 0;
 if (!$paid && !empty($row['evaluation'])) {
     $evalData = json_decode($row['evaluation'], true);
-    $paid = isset($evalData['payment']['status']) && $evalData['payment']['status'] === 'Paid';
+    $paid = is_array($evalData) && isset($evalData['payment']['status']) && $evalData['payment']['status'] === 'Paid';
 }
 if (!$paid) {
     http_response_code(403);
@@ -169,7 +169,8 @@ if ($conflict) {
     $conflict->close();
 }
 
-$evaluation = json_decode($row['evaluation'], true) ?? [];
+$evaluation = json_decode($row['evaluation'] ?? '', true);
+if (!is_array($evaluation)) $evaluation = []; // legacy rows may hold a double-encoded string
 
 // Add/update the meet and greet info
 $evaluation['meetAndGreet'] = [

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../includes/bootstrap.php';
 // Get pet ID from URL. The site links here with ?petId=N (ourAnimals cards,
 // admin data-overview); accept the legacy ?id=N too.
 $petId = intval($_GET['petId'] ?? $_GET['id'] ?? 0);

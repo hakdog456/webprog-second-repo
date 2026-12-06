@@ -1,16 +1,17 @@
 <?php
+// The public listing is available pets only. Adopted pets are excluded
+// SERVER-SIDE so the availability truth lives in one place; consumers
+// that need the full roster (admin tooling, pet headers) pass
+// ?includeAdopted=1.
+require_once __DIR__ . '/../includes/db.php';
+$includeAdopted = isset($_GET['includeAdopted']);
+$sql = 'SELECT petID AS petId, name, type, breed, age, price, details, imageDirectory, adoptedById FROM pets'
+     . ($includeAdopted ? '' : ' WHERE adoptedById IS NULL OR adoptedById = 0')
+     . ' ORDER BY petID DESC';
+$mysqli = db_mysqli();
+$result = $mysqli->query($sql);
+
 if (isset($_GET['json'])) {
-    require_once __DIR__ . '/../includes/db.php';
-    $mysqli = db_mysqli();
-    // The public listing is available pets only. Adopted pets are excluded
-    // SERVER-SIDE so the availability truth lives in one place; consumers
-    // that need the full roster (admin tooling, pet headers) pass
-    // ?includeAdopted=1.
-    $includeAdopted = isset($_GET['includeAdopted']);
-    $sql = 'SELECT petID AS petId, name, type, breed, age, price, details, imageDirectory, adoptedById FROM pets'
-         . ($includeAdopted ? '' : ' WHERE adoptedById IS NULL OR adoptedById = 0')
-         . ' ORDER BY petID DESC';
-    $result = $mysqli->query($sql);
     if (!$result) {
         // Server error - never echo mysqli error text to the browser
         http_response_code(500);
@@ -26,6 +27,16 @@ if (isset($_GET['json'])) {
     header('Content-Type: application/json');
     echo json_encode($pets);
     exit;
+}
+
+// HTML branch: the same roster is embedded into #petsData below so the grid
+// paints from server-rendered data instead of waiting on a ?json fetch.
+$pets = [];
+if ($result) {
+    while ($row = $result->fetch_assoc()) {
+        $pets[] = $row;
+    }
+    $result->free();
 }
 ?>
 <!DOCTYPE html>

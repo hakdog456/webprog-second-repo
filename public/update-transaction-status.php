@@ -117,7 +117,7 @@ if (in_array($status, $paymentRequired, true)) {
     $paid = (float) ($baseRow['userPayment'] ?? 0) > 0;
     if (!$paid && !empty($baseRow['evaluation'])) {
         $evalData = json_decode($baseRow['evaluation'], true);
-        $paid = isset($evalData['payment']['status']) && $evalData['payment']['status'] === 'Paid';
+        $paid = is_array($evalData) && isset($evalData['payment']['status']) && $evalData['payment']['status'] === 'Paid';
     }
     if (!$paid) {
         http_response_code(403);
