@@ -1,0 +1,355 @@
+@import url(global-application-styles.css);
+
+/* CSS RESET */
+
+/* 1. Use a more-intuitive box-sizing model */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+* {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  /* 4. Add accessible line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 7. Inherit fonts for form controls */
+input, button, textarea, select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root, #__next {
+  isolation: isolate;
+}
+
+
+/* VARIABLES */
+:root{
+  --fontColor: #223125;
+  --fontColor2: #725134;
+  --fontColor3: #444E27;
+  --bgColor: #DEDCCA;
+}
+
+
+/* MAIN STARTING STYLING */
+/* PAGE STYLING */
+body{
+    position: relative;
+    background: var(--bgColor);
+    color: var(--fontColor);
+    font-family: "Chakra Petch";
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* border: 0.125rem solid violet; */
+    overflow-x: hidden;
+    
+    
+    /* Temporary bottom padding */
+    /* padding-bottom: 30%; */
+
+}
+
+
+/* OUR STORY */
+.ourStory{
+    /* border: 0.0625rem solid blue; */
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    position: relative;
+    justify-content: center;
+}
+
+.ourStoryContent{
+    display: flex;
+    /* border: 0.0625rem solid red; */
+    width: 52%;
+    flex-direction: column;
+    margin-left: 8%;
+    gap: 1.875rem;
+}
+
+.ourStoryContent h2, .ourMission h2, .meetOurTeam h2{
+    font-family: "Slackey";
+    color: var(--fontColor2);
+}
+
+.ourStoryContent p, .ourMissionBottom{
+    font-size: 1.5rem;
+    line-height: 1.3;
+}
+
+.ourStoryImg{
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 42%;
+    height: auto;
+    mix-blend-mode: overlay;
+    align-self: flex-end;
+    z-index: -1;
+}
+
+
+/* OUR MISSION */
+.ourMissionSection{
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    /* border: 0.0625rem solid olivedrab; */
+    gap: 1.875rem;
+}
+
+.ourMission{
+    display: flex;
+    width: 72%;
+    text-align: center;
+    /* border: 0.0625rem solid brown; */
+    flex-direction: column;
+    align-items: center;
+}
+
+.ourMission p{
+    font-size: 2.5rem;
+    font-family: "Slackey";
+    color: var(--fontColor3);
+}
+
+.ourMissionBottom{
+    /* border: 0.0625rem solid darkorange; */
+    width: 85%;
+}
+
+
+
+/* MEET OUR TEAM */
+.meetOurTeam{
+    width: 100%;
+    display: flex;
+    /* align-items: center; */
+    flex-direction: column;
+    /* border: 0.0625rem solid blue; */
+    margin-top: 3%;
+    margin-bottom: 15.625rem;
+    height: auto;
+}
+
+.heading{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    /* border: 0.0625rem solid red; */
+    width: 100%;
+    padding-left: 7%;
+}
+
+.teamCards{
+    display: grid;
+    /* grid-template-columns: auto auto auto auto; */
+    grid-template-columns: repeat(auto-fit, minmax(17.1875rem, 1fr));
+    grid-template-rows: 1fr 1fr;
+    gap: 3%;
+    margin-top: 3%;
+    /* height: 100%; */
+    align-items: center;
+    padding-left: 8%;
+    padding-right: 8%;
+    justify-items: center;
+    /* border: 0.0625rem solid red; */
+    width: 100%;
+}
+
+
+
+.card{
+    height: 22rem;
+    width: 18.125rem;
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    border: 0.0625rem solid #223125;
+    overflow: hidden;
+    border-radius: 3.125rem;
+    align-items: center;
+}
+
+.cardBg{
+    width: 100%;
+    height: 100%;
+    mix-blend-mode: overlay;
+    z-index: -1;
+    background: #444E27;
+    position: absolute;
+}
+
+.profile{
+    width: 12.625rem;
+    height: 12.625rem;
+    background: #444E27;
+    border-radius: 6.25rem;
+    margin-top: 1.6875rem;
+    overflow: hidden;
+}
+
+.profile img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.details{
+    margin-top: 1.5625rem;
+    /* border: 0.0625rem solid red; */
+    width: 85%;
+    font-size: 1.5rem;
+    color: var(--fontColor);
+    margin-left: 1.5625rem;
+    margin-right: 1.5625rem;
+    line-height: 1.3;
+    font-family: "Chakra Petch";
+}
+
+.name{
+    font-weight: 1000;
+}
+
+.footerBg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+
+    /* push the background down slightly without affecting text */
+    transform: translateY(1.25rem); /* adjust 0.3125rem as needed */
+}
+
+
+/* SMALL LAPTOP BREAK POINT */
+@media only screen and (max-width: 1024px) {
+    .ourStory{
+        align-items: center;
+    }
+
+    .ourStoryContent{
+        margin-left: 0;
+        width: 85%  ;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .ourStoryContent h2, .ourMission h2, .meetOurTeam h2{
+        font-size: 3rem;
+    }
+
+    .ourStoryContent p, .ourMission p, .ourMissionBottom{
+        font-size: 1.25rem;
+    }
+    
+    .teamCards{
+        margin-bottom: 10%;
+    }
+    
+    .footerBg {
+        transform: translateY(2.1875rem); /* adjust 0.3125rem as needed */
+    }
+}
+
+
+/* Mobile Break */
+@media only screen and (max-width: 680px) {
+
+    /* our story */
+    .ourStoryContent h2, .ourMission h2, .meetOurTeam h2{
+        font-size: 1.75rem;
+    }
+
+    .teamCards{
+        grid-template-columns: repeat(auto-fit, minmax(10.3125rem, 1fr));
+        padding-left: 1%;
+        padding-right: 1%;
+    }
+
+    .card{
+        height: 13.625rem;
+        width: 10.5rem;
+        border-radius: 1.25rem;
+    }
+
+    .card *{
+        /* border: 0.0625rem solid blue; */
+    }
+
+    .profile{
+        width: 8.375rem;
+        height: 8.375rem;
+        margin-top: 1.4375rem;
+    }
+
+    .details{
+        margin-top: 0;
+        font-size: 1rem;
+    }
+
+    .footerBg {
+        transform: translateY(0.3125rem); /* adjust 0.3125rem as needed */
+    }
+}
+
+
+
+@media only screen and (max-width: 350px) {
+
+
+    /* OUR STORY / MISSION */
+    .ourStoryContent p, .ourMission p, .ourMissionBottom{
+        font-size: 0.9375rem;
+    }
+    
+    /* MEET OUR TEAM */
+    .meetOurTeam{
+        margin-bottom: 140%;
+    }
+    
+}

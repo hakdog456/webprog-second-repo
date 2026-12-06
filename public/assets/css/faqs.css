@@ -1,0 +1,442 @@
+/* CSS RESET */
+
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+* {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  /* 4. Add accessible line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root,
+#__next {
+  isolation: isolate;
+}
+
+/* VARIABLES */
+:root {
+  --fontColor: #223125;
+  --fontColor2: #725134;
+  --fontColor3: #444e27;
+  --bgColor: #dedcca;
+}
+
+/* MAIN STARTING STYLING */
+/* PAGE STYLING */
+body {
+  position: relative;
+  background: var(--bgColor);
+  color: var(--fontColor);
+  font-family: "Chakra Petch";
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* border: 0.125rem solid violet; */
+  /* clip (not hidden): overflow-x:hidden turns the body into a scroll
+     container, which silently disables position:sticky on the cat image */
+  overflow-x: clip;
+  
+  /* Temporary bottom padding 
+    padding-bottom: 18.75rem;*/
+}
+
+/* -------------------- FONTS -------------------- */
+.slackey-regular {
+  font-family: "Slackey", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.chakra-petch-regular {
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* RESET  */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  /* height: 100%; */
+  margin: 0;
+  padding: 0;
+}
+
+/* BASE */
+/* background-attachment: fixed sizes the texture to the VIEWPORT, not the body —
+   with plain `cover` the image zooms with body height and this (taller) page
+   rendered the same fabric file ~1.6x more zoomed/blurry than Contact Us.
+   Fixed matches the Contact page's texture and keeps it stable while scrolling. */
+body {
+  background: url("../images/fabric_background.webp") no-repeat fixed center center/cover;
+  display: flex;
+  flex-direction: column;
+  font-family: "Chakra Petch", sans-serif;
+}
+
+/* ------------- MAIN / FAQ SECTION ------------- */
+main {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3.75rem 1.25rem;
+  min-height: 0;
+}
+
+.faq-container {
+  display: flex;
+  width: 95%;
+  max-width: 87.5rem;
+  align-items: stretch;
+  justify-content: space-between;
+  /* small gap like contact.css — a huge 7.5rem gap starved the cat image
+     column and left the cat tiny next to the tall FAQ box */
+  gap: 2.5rem;
+  margin: 0 auto;
+  padding: 2.5rem 0;
+  /* padding-top: 12.5rem; */
+  /* border: 0.0625rem solid pink; */
+  /* margin-bottom: 6.25rem; */
+}
+
+.faq-image {
+  /* the image column takes ~58% of the container so the cat reads large on
+     big monitors. Both columns need an explicit basis — with the box on
+     flex-basis:0 the split drifted with viewport width (box squeezed on
+     some screens, starved image on others) */
+  flex: 1 1 58%;
+  display: flex;
+  justify-content: center;
+  /* top-align like contact (dog sits level with the top of the form) —
+     centering put the cat halfway down this very tall column, mostly
+     below the fold */
+  align-items: flex-start;
+}
+
+.faq-image img {
+  /* same implementation as the Contact Us dog image (contact.css):
+     natural aspect ratio (height:auto) with a max-height cap instead of
+     height:100% + cover, which force-cropped the cat into a murky
+     vertical strip inside the stretched flex column */
+  width: 100%;
+  height: auto;
+  max-width: 62.5rem;
+  max-height: 56.25rem;
+  /* the source photo has a big strip of empty dirt on the cat's right
+     (cat occupies only the left ~70% of the frame). A 1.1:1 frame pinned
+     to the left edge crops that dead space so the cat fills the image and
+     reads much larger on big screens, without distorting it */
+  aspect-ratio: 1.1 / 1;
+  /* 15% anchors the window on the cat: when the frame is wide it clamps to
+     the left edge, when it is narrow it slides right so the cat stays fully
+     in frame instead of losing its right side */
+  object-position: 15% 50%;
+  object-fit: cover;
+  border-radius: 1.25rem;
+  mix-blend-mode: overlay;
+  /* the FAQ box is far taller than one viewport; keep the cat alongside
+     it while scrolling instead of letting it drift off-screen */
+  position: sticky;
+  top: 8.75rem;
+}
+
+.faq-box {
+  /* explicit basis = the 37.5rem max-width, so the box keeps its intended
+     width at every viewport and the image column takes the predictable rest */
+  flex: 1.5 1 37.5rem;
+  background-color: rgba(244, 241, 207, 0.9);
+  padding: 3.75rem;
+  border-radius: 3.4375rem;
+  border: 0.0625rem solid #2f4a26;
+  box-shadow: 0 0 0.9375rem rgba(0, 0, 0, 0.15);
+  mix-blend-mode: multiply;
+  font-family: "Chakra Petch", sans-serif;
+  max-width: 37.5rem;
+}
+
+.faq-box h2 {
+  text-align: center;
+  margin-bottom: 1.25rem;
+  font-weight: bold;
+  color: #444e27;
+  font-family: "Slackey";
+}
+
+details {
+  color: #444e27;
+  border: 0.0625rem solid #2f4a26;
+  border-radius: 1.5625rem;
+  padding: 0.625rem 0.625rem;
+  mix-blend-mode: multiply;
+  margin-bottom: 0.625rem;
+  cursor: pointer;
+  font-size: 1.25rem;
+}
+
+summary {
+  font-weight: bold;
+  color: #444e27;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+summary::after {
+  content: "﹀";
+  font-size: 0.75rem;
+  transition: transform 0.3s;
+}
+
+details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+/* ------------- TABLET VIEW ------------- */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .faq-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1.25rem;
+    min-height: 25rem; /* Ensure container tall enough for image */
+  }
+
+  .faq-box {
+    position: relative;
+    z-index: 2; /* On top of cat image */
+    flex: 1.5;
+    background-color: rgba(244, 241, 207, 0.9);
+    padding: 3.75rem;
+    border-radius: 3.4375rem;
+    border: 0.0625rem solid #2f4a26;
+    box-shadow: 0 0 0.9375rem rgba(0, 0, 0, 0.15);
+    mix-blend-mode: multiply;
+    font-family: "Chakra Petch", sans-serif;
+    max-width: 37.5rem;
+  }
+
+  .faq-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    opacity: 0.7;
+    mix-blend-mode: overlay;
+    pointer-events: none; /* Optional: prevent image from blocking interactions */
+  }
+
+  .faq-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 1.25rem;
+  }
+}
+
+/* --- MOBILE VIEW: CAT BELOW FAQ BOX --- */
+@media (max-width: 768px) {
+  .faq-container {
+    position: relative; /* parent for absolute image */
+    min-height: 25rem; /* ensures footer isn't pushed by small container */
+  }
+
+  /*
+  .faq-image {
+    position: absolute;       /* remove from flow 
+    bottom: 0;                /* stick to bottom of container 
+    left: 50%;                /* center horizontally 
+    transform: translateX(-50%);
+    width: 90%;               /* optional 
+    max-height: 50vh;
+    opacity: 0.5;
+    z-index: 1;
+    pointer-events: none;     /* don't block interactions 
+  }
+  
+
+  .faq-box {
+    position: relative;       /* stay on top
+    z-index: 2;
+    margin-bottom: 0;         /* remove extra gap 
+  }
+  */
+
+  .faq-image {
+    display: none;
+  }
+
+  .faq-box {
+    width: 100%;
+    border-radius: 2.1875rem;
+    margin-bottom: 1.25rem; /* optional spacing from footer */
+    padding: 1.25rem;
+    /* no max-height / overflow-y: the box must grow with its content so the
+       PAGE scrolls — an inner scroll container here swallowed wheel events
+       whenever the cursor was over it, making page scroll feel broken */
+  }
+
+
+  .faq-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 1.5625rem;
+  }
+}
+
+/* ------------- DESKTOP: BOX AND IMAGE SHARE ONE HEIGHT ------------- */
+/* The container gets one definite height and both columns stretch to it, so
+   the FAQ box and the cat image are exactly the same size and the page no
+   longer stretches far below the fold — the question list scrolls INSIDE the
+   box instead. The scroll lives on .faq-scroll (inset by the box's padding),
+   which keeps the scrollbar clear of the box's rounded corners. */
+@media (min-width: 1025px) {
+  .faq-container {
+    height: min(calc(100vh - 11.25rem), 45vw);
+  }
+
+  .faq-image img {
+    height: 100%;
+    position: static; /* sticky is moot: the image fills the column */
+  }
+
+  .faq-scroll {
+    max-height: 100%;
+    overflow-y: auto;
+    padding-right: 0.625rem;
+    /* simple brown scrollbar */
+    scrollbar-width: thin;
+    scrollbar-color: #725134 transparent;
+  }
+
+  /* keep the heading pinned while the questions scroll under it */
+  .faq-box h2 {
+    position: sticky;
+    top: 0;
+    z-index: 2; /* paint above the scrolling question boxes */
+    /* same cream as the box, solid so the scrolled questions don't
+       show through behind the text */
+    background: #f4f1cf;
+    padding: 0.625rem 0;
+    /* cream continues through the gap below the text so a question box
+       sliding past never peeks out right under the heading */
+    box-shadow: 0 0.625rem 0 #f4f1cf;
+    margin-bottom: 0.625rem;
+  }
+
+  .faq-scroll::-webkit-scrollbar {
+    width: 0.625rem;
+  }
+
+  .faq-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .faq-scroll::-webkit-scrollbar-thumb {
+    background: #725134;
+    border-radius: 999px;
+  }
+}
+
+/* FIXED FAQ FOOTER GAP */
+@media only screen and (max-width: 1188px) and (min-width: 930px) {
+  body {
+    min-height: 100vh;
+  }
+  .HomeFooter {
+    margin-top: 2.5rem;          
+  }
+
+  .footerBg {
+    height: auto;
+    min-height: 15rem;
+  }
+} 
+
+/* Footer fix for all screens below 58.125rem */
+@media only screen and (max-width: 930px) {
+  body {
+    min-height: 100vh;
+  }
+
+  .HomeFooter {
+    margin-top: 2.5rem;
+  }
+
+  .footerBg {
+    height: auto;
+    min-height: 15rem;
+  }
+}
