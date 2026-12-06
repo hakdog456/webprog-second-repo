@@ -264,7 +264,7 @@ body {
 
   .contact-form {
     order: 1;
-    width: 117%;
+    width: 100%;
   }
 }
 
@@ -283,19 +283,56 @@ body {
     display: none !important;
   }
 
+  /* slim the desktop-sized section padding — 80px vertical / 40px side
+     padding left only ~290px of usable width on a 390px phone */
+  .contact-section {
+    padding: 2.5rem 1.25rem 3rem;
+  }
+
   .contact-form {
     max-width: 37.5rem;
-    max-height: 50rem;
-    overflow-y: auto;
-    font-size: clamp(0.75rem, 1.2vw, 1rem); /* responsive text */
+    width: 100%;
+    padding: 1.75rem 1.375rem;
+    /* no max-height / overflow-y on phones: the form fits the page and a
+       nested scroll area just trapped part of it behind an inner scrollbar */
+    font-size: 1rem;
   }
 
   .contact-form h2 {
-    font-size: clamp(1.125rem, 4vw, 1.5rem);
+    font-size: clamp(1.375rem, 5.5vw, 1.75rem);
+    margin-bottom: 1rem;
   }
 
   .contact-form label {
-    font-size: clamp(0.75rem, 1.5vw, 0.875rem);
+    font-size: 0.9375rem;
+  }
+
+  /* 16px stops iOS Safari auto-zooming the field on focus */
+  .contact-form input,
+  .contact-form textarea {
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .contact-form textarea {
+    height: 8rem;
+  }
+
+  /* the call-note + button row overflowed the 343px form (418px wide) and
+     scrolled sideways inside it — stack them instead */
+  .contact-form .bottom-row {
+    flex-direction: column;
+    gap: 0.875rem;
+    text-align: center;
+  }
+
+  .contact-form .call {
+    font-size: 0.9375rem;
+  }
+
+  .contact-form button {
+    width: 100%;
+    padding: 0.875rem 1.5625rem;
   }
 
   .HomeFooter {
