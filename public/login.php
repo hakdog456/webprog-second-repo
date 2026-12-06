@@ -7,6 +7,16 @@ $conn = db_mysqli();
 
 $error = ""; // Initialize error message
 
+// Already logged in per the SERVER session — bounce to home. The session is
+// the source of truth, not localStorage: a stale localStorage entry used to
+// make login.php bounce guests (dead session) straight back to index.php, so
+// the login form could never be reached. Only for GET: a successful POST
+// still falls through so its JS can store localStorage + handle pendingPetId.
+if ($_SERVER["REQUEST_METHOD"] === "GET" && !empty($_SESSION["user_id"])) {
+    header("Location: index.php");
+    exit;
+}
+
 // Check if form submitted
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = $_POST['email'];
@@ -89,6 +99,14 @@ $conn->close();
         font-size: 1rem;
         padding-bottom: 0;
         padding-top: 6.25rem;
+      }
+
+      /* body has 1rem side padding; stretch the shared footer past it so the
+         footer stays full-bleed like every other page */
+      .HomeFooter{
+        width: calc(100% + 2rem);
+        margin-left: -1rem;
+        margin-right: -1rem;
       }
 
       /* Main Frame*/
@@ -598,18 +616,18 @@ $conn->close();
             }
         });
 
-        // ===== NEW: localStorage functionality =====
-        
-        // Check if user is already logged in on page load
-        window.addEventListener('DOMContentLoaded', function() {
-            const storedUser = localStorage.getItem('jurassicBark_user');
-            
-            if (storedUser) {
-                const userData = JSON.parse(storedUser);
-                // Redirect to home if already logged in
-                window.location.href = 'index.php';
-            }
-        });
+        // ===== localStorage functionality =====
+
+        // "Already logged in" is now decided server-side (see the session
+        // check at the top of this file) — the PHP session is the source of
+        // truth. A stale localStorage entry here used to bounce users with
+        // dead sessions straight back to index.php, making the login form
+        // unreachable.
+        <?php if (empty($_SESSION['user_id'])): ?>
+        // No server session — any stored user is stale (e.g. expired
+        // session). Clear it so the nav doesn't show a login that isn't real.
+        localStorage.removeItem('jurassicBark_user');
+        <?php endif; ?>
     </script>
 
     <?php if (isset($_SESSION['login_success']) && $_SESSION['login_success']): ?>

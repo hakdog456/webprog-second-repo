@@ -110,7 +110,11 @@ body {
   margin: 0;
   padding: 0;
   font-family: "Chakra Petch", sans-serif;
-  background: url("../images/fabric_background.webp") no-repeat center center / cover;
+  /* background-attachment: fixed sizes the texture to the VIEWPORT, not the
+     body — with plain `cover` the image zooms with body height, so the same
+     fabric file looked different on pages of different lengths (FAQs was
+     ~1.6x more zoomed/blurry). Fixed keeps every page's texture identical. */
+  background: url("../images/fabric_background.webp") no-repeat fixed center center / cover;
   color: var(--fontColor);
 }
 

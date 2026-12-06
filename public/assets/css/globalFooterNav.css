@@ -127,8 +127,18 @@ a{
   display: flex;
   align-items: center;
   gap: 10%;
-  justify-content: flex-end;
-  padding-right: 20%;
+  /* center the icon in its column like the logo is — when a user is logged
+     out (fewer nav links) the 1fr side columns widen, and flex-end + big
+     padding made all that slack pile up as one dead gap on the right */
+  justify-content: center;
+  /* this div spans the whole right grid column; left as-is it sat on top of
+     the overflowing edge of the last nav link ("FAQs") and swallowed its
+     clicks. Pass clicks through everywhere except the actual controls. */
+  pointer-events: none;
+}
+
+.navControls > *{
+  pointer-events: auto;
 }
 
 .nav p{

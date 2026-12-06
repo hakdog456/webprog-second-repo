@@ -26,6 +26,9 @@
       </div>
 
 <div class="faq-box">
+  <!-- inner scroll wrapper: keeps the scrollbar inset inside the box's
+       rounded corners instead of hugging the curved edge -->
+  <div class="faq-scroll">
   <h2>FREQUENTLY ASKED QUESTIONS</h2>
 
   <details>
@@ -113,6 +116,7 @@
     <p>You can visit us at Tarlac State University - San Isidro Campus,
 Brgy. San Isidro, Tarlac City, 2300 Tarlac. We’re open Monday to Saturday, from 9:00 AM to 5:00 PM.</p>
   </details>
+  </div><!-- /.faq-scroll -->
 </div>
 
     </div>

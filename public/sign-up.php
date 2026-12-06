@@ -34,6 +34,14 @@
             padding-top: 6.25rem;
           }
 
+          /* body has 1rem side padding; stretch the shared footer past it so the
+             footer stays full-bleed like every other page */
+          .HomeFooter{
+            width: calc(100% + 2rem);
+            margin-left: -1rem;
+            margin-right: -1rem;
+          }
+
           /* Main Frame*/
           .mainframe{
             display: flex;

@@ -96,7 +96,9 @@ body {
   flex-direction: column;
   align-items: center;
   /* border: 0.125rem solid violet; */
-  overflow-x: hidden;  
+  /* clip (not hidden): overflow-x:hidden turns the body into a scroll
+     container, which silently disables position:sticky on the cat image */
+  overflow-x: clip;
   
   /* Temporary bottom padding 
     padding-bottom: 18.75rem;*/
@@ -129,8 +131,12 @@ body {
 }
 
 /* BASE */
+/* background-attachment: fixed sizes the texture to the VIEWPORT, not the body —
+   with plain `cover` the image zooms with body height and this (taller) page
+   rendered the same fabric file ~1.6x more zoomed/blurry than Contact Us.
+   Fixed matches the Contact page's texture and keeps it stable while scrolling. */
 body {
-  background: url("../images/fabric_background.webp") no-repeat center center/cover;
+  background: url("../images/fabric_background.webp") no-repeat fixed center center/cover;
   display: flex;
   flex-direction: column;
   font-family: "Chakra Petch", sans-serif;
@@ -152,7 +158,9 @@ main {
   max-width: 87.5rem;
   align-items: stretch;
   justify-content: space-between;
-  gap: 7.5rem;
+  /* small gap like contact.css — a huge 7.5rem gap starved the cat image
+     column and left the cat tiny next to the tall FAQ box */
+  gap: 2.5rem;
   margin: 0 auto;
   padding: 2.5rem 0;
   /* padding-top: 12.5rem; */
@@ -161,27 +169,50 @@ main {
 }
 
 .faq-image {
-  flex: 1.2;
+  /* the image column takes ~58% of the container so the cat reads large on
+     big monitors. Both columns need an explicit basis — with the box on
+     flex-basis:0 the split drifted with viewport width (box squeezed on
+     some screens, starved image on others) */
+  flex: 1 1 58%;
   display: flex;
   justify-content: center;
-  align-items: center;
+  /* top-align like contact (dog sits level with the top of the form) —
+     centering put the cat halfway down this very tall column, mostly
+     below the fold */
+  align-items: flex-start;
 }
 
 .faq-image img {
+  /* same implementation as the Contact Us dog image (contact.css):
+     natural aspect ratio (height:auto) with a max-height cap instead of
+     height:100% + cover, which force-cropped the cat into a murky
+     vertical strip inside the stretched flex column */
   width: 100%;
-  height: 100%;
-  /* no max-height cap: the fixed 31.25rem cap left the cat small next to the
-     tall FAQ box on big screens; the image now fills its flex column and
-     object-fit: cover crops it gracefully */
+  height: auto;
   max-width: 62.5rem;
+  max-height: 56.25rem;
+  /* the source photo has a big strip of empty dirt on the cat's right
+     (cat occupies only the left ~70% of the frame). A 1.1:1 frame pinned
+     to the left edge crops that dead space so the cat fills the image and
+     reads much larger on big screens, without distorting it */
+  aspect-ratio: 1.1 / 1;
+  /* 15% anchors the window on the cat: when the frame is wide it clamps to
+     the left edge, when it is narrow it slides right so the cat stays fully
+     in frame instead of losing its right side */
+  object-position: 15% 50%;
   object-fit: cover;
-  opacity: 0.9;
-  border-radius: 1.875rem;
+  border-radius: 1.25rem;
   mix-blend-mode: overlay;
+  /* the FAQ box is far taller than one viewport; keep the cat alongside
+     it while scrolling instead of letting it drift off-screen */
+  position: sticky;
+  top: 8.75rem;
 }
 
 .faq-box {
-  flex: 1.5;
+  /* explicit basis = the 37.5rem max-width, so the box keeps its intended
+     width at every viewport and the image column takes the predictable rest */
+  flex: 1.5 1 37.5rem;
   background-color: rgba(244, 241, 207, 0.9);
   padding: 3.75rem;
   border-radius: 3.4375rem;
@@ -190,9 +221,6 @@ main {
   mix-blend-mode: multiply;
   font-family: "Chakra Petch", sans-serif;
   max-width: 37.5rem;
-  /* no max-height / overflow-y: the box must grow with its content so the
-     PAGE scrolls — an inner scroll container here swallowed wheel events
-     whenever the cursor was over it, making page scroll feel broken */
 }
 
 .faq-box h2 {
@@ -325,6 +353,60 @@ details[open] summary::after {
     height: 100%;
     object-fit: cover;
     border-radius: 1.5625rem;
+  }
+}
+
+/* ------------- DESKTOP: BOX AND IMAGE SHARE ONE HEIGHT ------------- */
+/* The container gets one definite height and both columns stretch to it, so
+   the FAQ box and the cat image are exactly the same size and the page no
+   longer stretches far below the fold — the question list scrolls INSIDE the
+   box instead. The scroll lives on .faq-scroll (inset by the box's padding),
+   which keeps the scrollbar clear of the box's rounded corners. */
+@media (min-width: 1025px) {
+  .faq-container {
+    height: min(calc(100vh - 11.25rem), 45vw);
+  }
+
+  .faq-image img {
+    height: 100%;
+    position: static; /* sticky is moot: the image fills the column */
+  }
+
+  .faq-scroll {
+    max-height: 100%;
+    overflow-y: auto;
+    padding-right: 0.625rem;
+    /* simple brown scrollbar */
+    scrollbar-width: thin;
+    scrollbar-color: #725134 transparent;
+  }
+
+  /* keep the heading pinned while the questions scroll under it */
+  .faq-box h2 {
+    position: sticky;
+    top: 0;
+    z-index: 2; /* paint above the scrolling question boxes */
+    /* same cream as the box, solid so the scrolled questions don't
+       show through behind the text */
+    background: #f4f1cf;
+    padding: 0.625rem 0;
+    /* cream continues through the gap below the text so a question box
+       sliding past never peeks out right under the heading */
+    box-shadow: 0 0.625rem 0 #f4f1cf;
+    margin-bottom: 0.625rem;
+  }
+
+  .faq-scroll::-webkit-scrollbar {
+    width: 0.625rem;
+  }
+
+  .faq-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .faq-scroll::-webkit-scrollbar-thumb {
+    background: #725134;
+    border-radius: 999px;
   }
 }
 
