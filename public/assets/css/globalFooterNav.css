@@ -569,6 +569,78 @@ a{
 }
 .toast__close:focus-visible { outline: 0.125rem solid #3d2c1e; border-radius: 0.125rem; }
 
+/* ---------- AUTH PROMPT MODAL (guest tries to like a pet) ---------- */
+.jb-auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(34, 49, 37, 0.45);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  padding: 1rem;
+}
+.jb-auth-overlay--show { opacity: 1; }
+.jb-auth-modal {
+  position: relative;
+  background: #DEDCCA;
+  color: #223125;
+  border-radius: 0.75rem;
+  padding: 2rem 2.25rem 1.75rem;
+  max-width: min(26rem, calc(100vw - 2rem));
+  text-align: center;
+  box-shadow: 0 1rem 2.5rem rgba(34, 49, 37, 0.35);
+  transform: translateY(0.75rem);
+  transition: transform 0.2s ease;
+}
+.jb-auth-overlay--show .jb-auth-modal { transform: translateY(0); }
+.jb-auth-msg {
+  margin: 0 0 1.25rem;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+.jb-auth-btns {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.jb-auth-btn {
+  display: inline-block;
+  padding: 0.6rem 1.4rem;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: filter 0.15s ease, background 0.15s ease;
+}
+.jb-auth-btn--login {
+  background: #444E27;
+  color: #DEDCCA;
+}
+.jb-auth-btn--login:hover { filter: brightness(1.15); }
+.jb-auth-btn--signup {
+  background: transparent;
+  color: #444E27;
+  border: 0.125rem solid #444E27;
+}
+.jb-auth-btn--signup:hover { background: rgba(68, 78, 39, 0.12); }
+.jb-auth-btn:focus-visible { outline: 0.125rem solid #725134; outline-offset: 0.125rem; }
+.jb-auth-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.6rem;
+  border: 0;
+  background: none;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  color: #223125;
+  padding: 0.1rem 0.3rem;
+}
+.jb-auth-close:focus-visible { outline: 0.125rem solid #725134; border-radius: 0.125rem; }
+
 /* ---------- SKIP LINK (accessibility) ---------- */
 .skipLink {
   position: absolute;

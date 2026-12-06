@@ -45,6 +45,68 @@ function showToast(message, type) {
   close.addEventListener("click", hide)
 }
 
+// ---------- AUTH PROMPT MODAL ----------
+// Guest tries to do something account-only (like a pet) -> modal offering
+// Log In or Create Account instead of a toast they can't act on.
+function jbAuthPrompt(message) {
+  // one modal at a time
+  const existing = document.querySelector(".jb-auth-overlay")
+  if (existing) existing.remove()
+
+  const overlay = document.createElement("div")
+  overlay.className = "jb-auth-overlay"
+
+  const modal = document.createElement("div")
+  modal.className = "jb-auth-modal"
+  modal.setAttribute("role", "dialog")
+  modal.setAttribute("aria-modal", "true")
+  modal.setAttribute("aria-label", "Log in required")
+
+  const msg = document.createElement("p")
+  msg.className = "jb-auth-msg"
+  msg.textContent = message || "You need an account to do that."
+
+  const btnRow = document.createElement("div")
+  btnRow.className = "jb-auth-btns"
+
+  const loginBtn = document.createElement("a")
+  loginBtn.className = "jb-auth-btn jb-auth-btn--login"
+  loginBtn.href = "login.php"
+  loginBtn.textContent = "Log In"
+
+  const signupBtn = document.createElement("a")
+  signupBtn.className = "jb-auth-btn jb-auth-btn--signup"
+  signupBtn.href = "sign-up.php"
+  signupBtn.textContent = "Create Account"
+
+  const close = document.createElement("button")
+  close.className = "jb-auth-close"
+  close.setAttribute("aria-label", "Close")
+  close.textContent = "\u00d7"
+
+  btnRow.appendChild(loginBtn)
+  btnRow.appendChild(signupBtn)
+  modal.appendChild(close)
+  modal.appendChild(msg)
+  modal.appendChild(btnRow)
+  overlay.appendChild(modal)
+  document.body.appendChild(overlay)
+  requestAnimationFrame(() => overlay.classList.add("jb-auth-overlay--show"))
+
+  let lastFocus = document.activeElement
+  const hide = () => {
+    overlay.classList.remove("jb-auth-overlay--show")
+    overlay.addEventListener("transitionend", () => overlay.remove(), { once: true })
+    if (lastFocus && lastFocus.focus) lastFocus.focus()
+  }
+  close.addEventListener("click", hide)
+  overlay.addEventListener("click", (e) => { if (e.target === overlay) hide() })
+  document.addEventListener("keydown", function onKey(e) {
+    if (e.key === "Escape") { hide(); document.removeEventListener("keydown", onKey) }
+  })
+  loginBtn.focus()
+}
+
 // jbFlash: stash a message before navigating (PHP echo blocks use this),
 // then the NEXT page shows it as a toast on load.
 function jbFlash(message, type) {

@@ -233,7 +233,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		
 		if (!userId && !username) {
 			console.error('❌ No userId or username found! Alert: Please log in');
-			showToast('Please log in to like pets.', "info");
+			jbAuthPrompt('Log in or create an account to like pets.');
 			return;
 		}
 
