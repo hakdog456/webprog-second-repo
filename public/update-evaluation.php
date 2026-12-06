@@ -49,10 +49,23 @@ if (!$newStatus) {
     exit;
 }
 
+// Allowed statuses for this endpoint (same vocabulary as
+// update-transaction-status.php): approving the evaluation moves the
+// application to Ready for Adoption; rejecting it does not.
+$allowedStatuses = ['Ready for Adoption', 'Application Rejected'];
+if (!in_array($newStatus, $allowedStatuses, true)) {
+    http_response_code(422);
+    echo json_encode([
+        'success' => false,
+        'message' => 'Invalid status'
+    ]);
+    exit;
+}
+
 $conn = db_mysqli();
 
-// Fetch current evaluation JSON
-$fetch = $conn->prepare('SELECT evaluation FROM transactions WHERE transactionId = ?');
+// Fetch current evaluation JSON (+ payment state for the gate below)
+$fetch = $conn->prepare('SELECT userPayment, evaluation FROM transactions WHERE transactionId = ?');
 if (!$fetch) {
     http_response_code(500);
     echo json_encode([
@@ -79,6 +92,28 @@ if ($result->num_rows === 0) {
 }
 
 $row = $result->fetch_assoc();
+
+// Payment gate (same rule as update-transaction-status.php): moving an
+// application FORWARD to Ready for Adoption requires the applicant to have
+// actually paid on their end. Rejection is always allowed.
+if ($newStatus === 'Ready for Adoption') {
+    $paid = (float) ($row['userPayment'] ?? 0) > 0;
+    if (!$paid && !empty($row['evaluation'])) {
+        $evalData = json_decode($row['evaluation'], true);
+        $paid = isset($evalData['payment']['status']) && $evalData['payment']['status'] === 'Paid';
+    }
+    if (!$paid) {
+        http_response_code(403);
+        echo json_encode([
+            'success' => false,
+            'message' => 'The applicant has not paid yet. Payment must be received before this application can move forward.'
+        ]);
+        $fetch->close();
+        $conn->close();
+        exit;
+    }
+}
+
 $evaluation = json_decode($row['evaluation'], true) ?? [];
 
 // Add evaluation scores to the JSON, preserving existing data

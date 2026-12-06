@@ -82,8 +82,9 @@ if (mb_strlen($location) > 300) {
 
 $conn = db_mysqli();
 
-// First, fetch the current evaluation JSON (and owner, for the permission check)
-$fetch = $conn->prepare('SELECT evaluation, userId FROM transactions WHERE transactionId = ?');
+// First, fetch the current evaluation JSON (+ payment state for the gate
+// below, and owner, for the permission check)
+$fetch = $conn->prepare('SELECT userPayment, evaluation, userId FROM transactions WHERE transactionId = ?');
 if (!$fetch) {
     http_response_code(500);
     echo json_encode([
@@ -114,6 +115,25 @@ $row = $result->fetch_assoc();
 // Only the transaction's owner (or an admin) may schedule its meet & greet
 if (!is_admin() && (int) ($row['userId'] ?? 0) !== current_user_id()) {
     json_forbidden('This transaction belongs to another account.');
+}
+
+// Payment gate (same rule as update-transaction-status.php): scheduling the
+// meet & greet moves the application forward to "Meet and Greet Scheduled",
+// which requires the applicant to have actually paid on their end.
+$paid = (float) ($row['userPayment'] ?? 0) > 0;
+if (!$paid && !empty($row['evaluation'])) {
+    $evalData = json_decode($row['evaluation'], true);
+    $paid = isset($evalData['payment']['status']) && $evalData['payment']['status'] === 'Paid';
+}
+if (!$paid) {
+    http_response_code(403);
+    echo json_encode([
+        'success' => false,
+        'message' => 'The applicant has not paid yet. Payment must be received before this application can move forward.'
+    ]);
+    $fetch->close();
+    $conn->close();
+    exit;
 }
 
 // Double-booking guard: the same pet (or the same user) cannot have two

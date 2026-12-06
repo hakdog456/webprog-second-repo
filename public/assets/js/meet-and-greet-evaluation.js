@@ -50,9 +50,20 @@
 		return parseFloat((sum / values.length).toFixed(1));
 	};
 
+	// The applicant must have paid before the application can move forward
+	// (same gate as admin-review.js)
+	const applicantHasPaid = () => {
+		return currentTransaction && parseFloat(currentTransaction.userPayment) > 0;
+	};
+
 	const submitEvaluation = async (newStatus) => {
 		if (!currentTransaction) {
 			showToast('No transaction loaded', "info");
+			return;
+		}
+
+		if (newStatus === 'Ready for Adoption' && !applicantHasPaid()) {
+			showToast('Applicant has not paid yet — payment is required before approval.', "error");
 			return;
 		}
 

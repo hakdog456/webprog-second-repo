@@ -69,9 +69,20 @@
 		}
 	};
 
+	// The applicant must have paid before the adoption can be approved
+	// (same gate as admin-review.js)
+	const applicantHasPaid = () => {
+		return currentTransaction && parseFloat(currentTransaction.userPayment) > 0;
+	};
+
 	const updateStatus = async (newStatus) => {
 		if (!currentTransaction) {
 			showToast('No transaction loaded', "info");
+			return;
+		}
+
+		if (newStatus === 'Paid - Approved' && !applicantHasPaid()) {
+			showToast('Applicant has not paid yet — payment is required before approval.', "error");
 			return;
 		}
 
