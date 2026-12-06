@@ -1098,7 +1098,10 @@ if (is_admin()) {
           // sync overlay cells
           overlayCells.forEach((cell, i) => { const show = pageIndices.has(i); cell.style.display = show ? '' : 'none'; });
 
-          noResults.style.display = anyVisible ? 'none' : '';
+          // tabEmpty: the profile tabs set this when the active tab genuinely
+          // has no pets — the tab's own "No pets in X yet." message then takes
+          // over and the search banner stays hidden (it used to stay stuck).
+          noResults.style.display = (anyVisible || noResults.dataset.tabEmpty === '1') ? 'none' : '';
           renderPaginator(totalPages);
         }
 
@@ -1119,42 +1122,10 @@ if (is_admin()) {
         // expose a clear function on the input for potential future use
         input.clearSearch = () => { input.value = ''; filter(''); };
 
-        // --- Header nav: click to filter by the status shown on the pet button ---
-        const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
-        navLinks.forEach(link => {
-          link.addEventListener('click', (e) => {
-            e.preventDefault();
-            const txt = link.textContent.trim();
-            // visual active state
-            navLinks.forEach(l => l.classList.remove('active'));
-            link.classList.add('active');
-
-            if (/^all$/i.test(txt)) {
-              input.clearSearch();
-            } else if (/^liked$/i.test(txt)) {
-              // Custom filter for liked pets
-              refreshLists();
-              let anyVisible = false;
-              cards.forEach(card => {
-                const heartIcon = card.querySelector('.heart-icon');
-                const liked = heartIcon && heartIcon.classList.contains('liked');
-                card.style.display = liked ? '' : 'none';
-                if (liked) anyVisible = true;
-              });
-              overlayCells.forEach((cell, i) => {
-                const card = cards[i];
-                const heartIcon = card && card.querySelector('.heart-icon');
-                const liked = heartIcon && heartIcon.classList.contains('liked');
-                cell.style.display = liked ? '' : 'none';
-              });
-              noResults.style.display = anyVisible ? 'none' : '';
-              paginator.style.display = 'none';
-            } else {
-              input.value = txt;
-              filter(txt);
-            }
-          });
-        });
+        // --- Header nav tabs ---
+        // Tab switching/filtering is owned by assets/js/user-profile.js.
+        // The old handler here wrote the tab name into the search input
+        // ("input.value = txt"), which made tab clicks look like search text.
 
         // NAV SCROLL CONTROLS: add left/right arrow behaviour for nav-links
         (function(){
@@ -1226,26 +1197,10 @@ if (is_admin()) {
           });
         }
 
-        // Toggle liked state using event delegation so it works even if SVG inlining is async
-        document.querySelector('.pet-items').addEventListener('click', (e) => {
-          const heart = e.target.closest('.heart');
-          if (!heart) return;
-          heart.classList.toggle('liked');
-          const pressed = heart.classList.contains('liked');
-          heart.setAttribute('aria-pressed', pressed ? 'true' : 'false');
-        });
-
-        // make hearts keyboard accessible (toggle on Space/Enter)
-        document.querySelectorAll('.heart').forEach(h => {
-          h.setAttribute('tabindex', '0');
-          h.addEventListener('keydown', (e) => {
-            if (e.key === ' ' || e.key === 'Enter') {
-              e.preventDefault();
-              h.classList.toggle('liked');
-              h.setAttribute('aria-pressed', h.classList.contains('liked') ? 'true' : 'false');
-            }
-          });
-        });
+        // Hearts (like/unlike) are owned by assets/js/user-profile.js, which
+        // calls manage-liked-pet.php and sets the class from the response.
+        // The old local class-toggle here double-fired with that handler and
+        // made every click look like a no-op.
 
         // run inlining (best-effort)
         inlineHeartSVGs();

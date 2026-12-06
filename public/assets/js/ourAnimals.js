@@ -24,7 +24,10 @@ document.addEventListener('DOMContentLoaded', () => {
 		searchBar.appendChild(searchInput);
 	}
 
-	fetch('ourAnimals.php?json=1')
+	// includeAdopted=1: adopted pets must be in allPets or the status
+	// filter ("Adopted") can never match and adopted pets just vanish
+	// from the grid instead of showing with their Adopted tag.
+	fetch('ourAnimals.php?json=1&includeAdopted=1')
 		.then(res => res.json())
 		.then(pets => {
 			allPets = pets;

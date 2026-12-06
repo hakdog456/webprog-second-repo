@@ -33,6 +33,14 @@ document.addEventListener('DOMContentLoaded', () => {
 	function renderFiltered() {
 		const predicate = TAB_PREDICATES[activeTab] || TAB_PREDICATES['All'];
 		const filtered = allPets.filter(predicate);
+		// Tell the page's search script whether this tab is genuinely empty:
+		// an empty tab shows its own "No pets in X yet." message and must not
+		// also trigger the "No pets match your search." banner.
+		const noResults = document.querySelector('.no-results');
+		if (noResults) {
+			if (filtered.length === 0) noResults.dataset.tabEmpty = '1';
+			else delete noResults.dataset.tabEmpty;
+		}
 		if (filtered.length > 0) {
 			renderPetCards(filtered);
 		} else {
@@ -40,9 +48,11 @@ document.addEventListener('DOMContentLoaded', () => {
 			document.querySelector('.pet-items').innerHTML =
 				`<p style="text-align:center; padding:20px;">No pets in "${activeTab}" yet.</p>`;
 		}
-		// re-apply any active search query against the new card set
+		// Always re-run the page's search filter so the "No pets match your
+		// search." banner and pagination re-sync with the freshly rendered
+		// cards — a stale banner state used to stay stuck under the Liked tab.
 		const searchInput = document.querySelector('.search-input');
-		if (searchInput && searchInput.value.trim()) {
+		if (searchInput) {
 			searchInput.dispatchEvent(new Event('input', { bubbles: true }));
 		}
 	}

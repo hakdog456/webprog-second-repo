@@ -127,8 +127,19 @@ if ($result) {
         <div class="filterBar">
             <select id="filterSpecies" aria-label="Filter by species">
                 <option value="">All species</option>
-                <option value="Dog">Dog</option>
-                <option value="Cat">Cat</option>
+                <?php
+                // Species options come from the live pets table so the filter
+                // can never go stale when new species are added.
+                $speciesTypes = array_values(array_unique(array_filter(array_map(
+                    fn($p) => trim((string)($p['type'] ?? '')),
+                    $pets
+                ))));
+                sort($speciesTypes, SORT_NATURAL | SORT_FLAG_CASE);
+                foreach ($speciesTypes as $speciesType) {
+                    echo '<option value="' . htmlspecialchars($speciesType, ENT_QUOTES, 'UTF-8') . '">'
+                        . htmlspecialchars($speciesType, ENT_QUOTES, 'UTF-8') . '</option>';
+                }
+                ?>
             </select>
             <select id="filterAge" aria-label="Filter by age">
                 <option value="">All ages</option>
@@ -136,9 +147,9 @@ if ($result) {
                 <option value="adult">1 - 7 years</option>
                 <option value="senior">8+ years</option>
             </select>
-            <select id="filterStatus" aria-label="Filter by adoption status">
+            <select id="filterStatus" aria-label="Filter by status">
                 <option value="">All statuses</option>
-                <option value="available" selected>Available</option>
+                <option value="available">Available</option>
                 <option value="adopted">Adopted</option>
             </select>
             <select id="sortBy" aria-label="Sort pets">
