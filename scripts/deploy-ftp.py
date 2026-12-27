@@ -96,19 +96,18 @@ def pick_root(ftp):
     return ftp.pwd(), listed_names(ftp, ".")
 
 
-def walk_remote(ftp, remote_dir, prefix=""):
-    """Return {relative_path: size} for everything under remote_dir."""
+def walk_remote(ftp, base, prefix=""):
+    """Return {path relative to base: size} for everything under base."""
     out = {}
-    full = remote_dir if not prefix else f"{prefix}/{remote_dir}"
+    full = base if not prefix else f"{base}/{prefix}"
     try:
         entries = list(ftp.mlsd(full))
     except ftplib.error_perm:
         # Older servers: nlst gives files only, so directories are inferred.
         try:
             for name in ftp.nlst(full):
-                rel = name[len(prefix) + 1:] if prefix else name
-                if "/" in rel:
-                    out[rel] = int(ftp.size(name) or -1)
+                rel = name[len(full) + 1:] if name.startswith(full + "/") else name
+                out[rel] = int(ftp.size(name) or -1)
         except ftplib.all_errors:
             pass
         return out
@@ -117,7 +116,7 @@ def walk_remote(ftp, remote_dir, prefix=""):
             continue
         rel = f"{prefix}/{name}" if prefix else name
         if facts.get("type") == "dir":
-            out.update(walk_remote(ftp, remote_dir, rel))
+            out.update(walk_remote(ftp, base, rel))
         elif facts.get("type") == "file":
             out[rel] = int(facts.get("size", -1))
     return out
