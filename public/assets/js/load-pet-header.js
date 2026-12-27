@@ -75,18 +75,33 @@
 
 		// Find or create pet-image div
 		let petImageDiv = petHeader.querySelector('.pet-image');
+		let divWasCreated = false;
 		if (!petImageDiv) {
 			petImageDiv = document.createElement('div');
 			petImageDiv.className = 'pet-image';
+			// Pages without global-application-styles.css (user-profile.php)
+			// have no stylesheet rule for .pet-image, so the inline sizing
+			// is the only styling they get — keep it for that case.
 			petImageDiv.style.cssText = 'width: 250px !important; height: 250px !important; border-radius: 20px; overflow: hidden; flex-shrink: 0; min-width: 250px !important; max-width: 250px !important; min-height: 250px !important; max-height: 250px !important;';
 			petHeader.insertBefore(petImageDiv, petHeader.firstChild);
+			divWasCreated = true;
 		}
 		
 		// Update or create image
 		let img = petImageDiv.querySelector('img');
 		if (!img) {
 			img = document.createElement('img');
-			img.style.cssText = 'width: 250px !important; height: 250px !important; object-fit: cover; display: block; border-radius: 20px;';
+			if (divWasCreated) {
+				// JS-created box: no stylesheet governs the img either.
+				img.style.cssText = 'width: 250px !important; height: 250px !important; object-fit: cover; display: block; border-radius: 20px;';
+			} else {
+				// Flow pages: the markup provides .pet-image and the
+				// stylesheet sizes both box and img (100%/100%, cover) at
+				// every breakpoint. Do NOT force inline width/height here —
+				// it previously pinned a 250px img inside the responsive
+				// box and fought the tablet/mobile media queries.
+				img.style.cssText = 'display: block;';
+			}
 			petImageDiv.appendChild(img);
 		}
 		img.src = pet.imageDirectory;

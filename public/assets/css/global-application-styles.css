@@ -46,27 +46,38 @@ body {
     padding: clamp(1.75rem, 6.5vw, 7.5rem) 0 0 0;
 }
 
+        /* Sized without !important so the tablet (max-width: 900px) and
+            mobile (max-width: 500px) media queries below can shrink it via
+            --mobile-pet-w / --pet-img-h. Previously width/height/min/max
+            were !important-pinned here, which killed every media-query
+            override and forced the box to desktop size at all breakpoints
+            (overflowing small screens and misaligning the progress
+            tracker). */
         .pet-image {
-            width: 13.6044rem !important;
-            height: 11.4375rem !important;
-            max-width: 13.6044rem !important;
-            max-height: 11.4375rem !important;
-            min-width: 13.6044rem !important;
-            min-height: 11.4375rem !important;
-            flex-shrink: 0 !important;
-            overflow: hidden !important;
-            position: relative !important;
+            width: 13.6044rem;
+            height: 11.4375rem;
+            flex-shrink: 0;
+            overflow: hidden;
+            position: relative;
+            border-radius: 2.8125rem;
+            border: 0.1562rem solid #3d2f1f;
+            background: #888;
         }
 
+        /* The img fills whatever the box is at the current breakpoint.
+            object-fit: cover crops instead of the old fill, which squashed
+            portrait photos (e.g. 534x814 goldfish shots) into the
+            landscape box. */
         .pet-image img {
-            width: 13.6044rem !important;
-            height: 11.4375rem !important;
-            max-width: 13.6044rem !important;
-            max-height: 11.4375rem !important;
-            object-fit: fill !important;
-            position: absolute !important;
-            top: 0 !important;
-            left: 0 !important;
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: block;
         }
 
 
@@ -83,14 +94,9 @@ body {
     align-items: flex-start;
 }
 
-.pet-image {
-    width: 13.6044rem;
-    height: 11.4375rem;
-    border-radius: 2.8125rem;
-    object-fit: cover;
-    border: 0.1562rem solid #3d2f1f;
-    background: #888;
-}
+/* (The old duplicate .pet-image block that lived here was merged into the
+    base .pet-image rule above; it set border-radius/border/background
+    twice.) */
 
 .pet-info {
     flex: 0 0 auto;
