@@ -1,16 +1,25 @@
 name: Deploy to live site
 
-# Deploys the Jurassic Bark site (jurassicbark.alwaysdata.net) over FTPS using
+# Publishes the Jurassic Bark site (jurassicbark.alwaysdata.net) over FTPS using
 # the repository secrets FTP_SERVER, FTP_USERNAME and FTP_PASSWORD.
 #
-#   compare (default) - lists what differs between this branch and the live
-#                       host and uploads nothing. Run it first.
-#   upload            - creates missing folders and uploads only the files that
-#                       are new or different, then smoke-tests the live site.
+# Modes (script: scripts/deploy-ftp.py):
+#   compare  - list what differs between this branch and the live host,
+#              upload nothing. This is what an ordinary push runs.
+#   diff     - compare, then download every differing file and print the real
+#              content difference against this branch. Uploads nothing.
+#   upload   - create missing folders, upload only new/changed files, then
+#              smoke-test the live site.
 #
-# Manual trigger: Actions -> "Deploy to live site" -> Run workflow.
-# The workflow runs from the branch you dispatch it on, so dispatching on
-# Jurassic-Bark-–-Pet-Adoption-Website deploys exactly that branch.
+# How a mode is chosen:
+#   ordinary push           -> compare  (safe audit on every push)
+#   push with [deploy-diff] -> diff
+#   push with [deploy]      -> upload   (deliberate: it must be in the message)
+#   "Run workflow" button   -> whatever you pick (the button appears only once
+#                             this file also exists on the default branch)
+#
+# actions/checkout always fetches the branch/commit that triggered the run, so a
+# push on Jurassic-Bark-–-Pet-Adoption-Website deploys exactly that branch.
 
 on:
   # Every push to the Jurassic Bark branch runs a COMPARE pass (audit only,
@@ -21,12 +30,13 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "compare = report differences only, upload = publish to the live host"
+        description: "compare / diff = audit only, upload = publish to the live host"
         required: true
         default: "compare"
         type: choice
         options:
           - compare
+          - diff
           - upload
 
 permissions:
@@ -38,14 +48,15 @@ concurrency:
 
 jobs:
   deploy:
-    name: ${{ inputs.mode }} this branch with the live host
+    name: Live host sync
     runs-on: ubuntu-latest
 
     env:
       FTP_SERVER: ${{ secrets.FTP_SERVER }}
       FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
       FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-      DEPLOY_MODE: ${{ inputs.mode || 'compare' }}
+      DEPLOY_MODE: ${{ inputs.mode || (contains(github.event.head_commit.message, '[deploy-diff]') && 'diff' || (contains(github.event.head_commit.message, '[deploy]') && 'upload' || 'compare')) }}
+      LIVE_BACKUP_DIR: ${{ runner.temp }}/live-files-audit
 
     steps:
       - name: Check out the branch this workflow was dispatched from
@@ -65,8 +76,16 @@ jobs:
       - name: Sync files over FTPS
         run: python scripts/deploy-ftp.py
 
+      - name: Keep a copy of every live file that was inspected or replaced
+        if: env.DEPLOY_MODE != 'compare'
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-files-run-${{ github.run_number }}
+          path: ${{ runner.temp }}/live-files-audit
+          if-no-files-found: warn
+
       - name: Smoke-test the live site
-        if: inputs.mode == 'upload'
+        if: env.DEPLOY_MODE == 'upload'
         run: |
           set -e
           base="https://jurassicbark.alwaysdata.net"
@@ -85,8 +104,10 @@ jobs:
             fi
             echo "OK   $page"
           done
-          curl -s -A "Mozilla/5.0" "$base/assets/css/global-application-styles.css" > /tmp/live.css
-          if cmp -s /tmp/live.css public/assets/css/global-application-styles.css; then
+          css="assets/css/global-application-styles.css"
+          curl -s -A "Mozilla/5.0" "$base/$css" | tr -d '\r' > /tmp/live.css
+          tr -d '\r' < "public/$css" > /tmp/branch.css
+          if cmp -s /tmp/live.css /tmp/branch.css; then
             echo "Live CSS matches this branch: yes"
           else
             echo "Live CSS matches this branch: NO"

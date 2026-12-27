@@ -8,3 +8,4 @@ Thumbs.db
 # Local QA helpers (never deployed, never committed)
 scratch/
 public/zz_payment_harness.html
+__pycache__/

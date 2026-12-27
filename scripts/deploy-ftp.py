@@ -20,16 +20,21 @@ Everything else in the repository (.github, config, database, docs, *.md,
 
 Modes (DEPLOY_MODE):
     compare  - list ONLY_LIVE / ONLY_LOCAL / DIFFER / SAME, upload nothing
+    diff     - compare, then download every DIFFER file and print a real
+               content diff against this branch (uploads nothing)
     upload   - create missing directories and upload ONLY_LOCAL + DIFFER
                (live files that are already identical are skipped)
 """
 
 from __future__ import annotations
 
+import difflib
 import ftplib
 import hashlib
 import os
+import re
 import sys
+import tempfile
 
 FTP_SERVER = os.environ.get("FTP_SERVER", "")
 FTP_USERNAME = os.environ.get("FTP_USERNAME", "")
@@ -50,6 +55,11 @@ SKIP_NAMES = {".git", ".gitignore", "scratch", "zz_payment_harness.html"}
 # Directories that must exist on the server before their files are uploaded.
 REQUIRED_REMOTE_DIRS = ["www", "includes"]
 
+# Every live file this run downloads is stashed here, so a publish can always
+# be reversed even for files that were edited directly on the server.
+BACKUP_DIR = os.environ.get("LIVE_BACKUP_DIR") or os.path.join(
+    os.environ.get("RUNNER_TEMP", tempfile.gettempdir()), "live-files-audit")
+
 
 def scrub(text: str) -> str:
     """Never let a credential reach the workflow log."""
@@ -57,6 +67,25 @@ def scrub(text: str) -> str:
         if secret:
             text = text.replace(secret, "***")
     return text
+
+
+def save_backup(path: str, data: bytes) -> None:
+    """Stash a copy of a live file so a publish can always be reversed."""
+    dest = os.path.join(BACKUP_DIR, path)
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    with open(dest, "wb") as fh:
+        fh.write(data)
+
+
+def backup_live(ftp, path: str) -> None:
+    """Download the current live copy of path before it gets overwritten."""
+    try:
+        chunks: list[bytes] = []
+        ftp.retrbinary(f"RETR {path}", chunks.append)
+    except ftplib.all_errors as exc:
+        print(f"WARNING no backup of live {path}: {scrub(str(exc)).strip()}")
+        return
+    save_backup(path, b"".join(chunks))
 
 
 def connect():
@@ -154,8 +183,8 @@ def main():
     if not (FTP_SERVER and FTP_USERNAME and FTP_PASSWORD):
         print("Missing FTP_SERVER / FTP_USERNAME / FTP_PASSWORD.")
         return 2
-    if MODE not in ("compare", "upload"):
-        print(f"Unknown DEPLOY_MODE {MODE!r} (expected compare or upload).")
+    if MODE not in ("compare", "diff", "upload"):
+        print(f"Unknown DEPLOY_MODE {MODE!r} (expected compare, diff or upload).")
         return 2
 
     ftp, host = connect()
@@ -173,14 +202,16 @@ def main():
 
     total_local = total_same = 0
     only_local, only_live, differ = [], [], []
+    local_by_path = {}
 
     for rel_dir, remote_dir in MAPPINGS:
         local = walk_local(rel_dir)
         remote = walk_remote(ftp, remote_dir)
         total_local += len(local)
 
-        for rel, (_, size) in sorted(local.items()):
+        for rel, (abspath, size) in sorted(local.items()):
             rpath = f"{remote_dir}/{rel}"
+            local_by_path[rpath] = abspath
             if rel not in remote:
                 only_local.append((rpath, size))
             elif remote[rel] != size:
@@ -209,6 +240,45 @@ def main():
     if len(only_live) > 40:
         print(f"  ... {len(only_live) - 40} more")
 
+    if MODE == "diff":
+        for path, live_size, local_size in differ:
+            chunks = []
+            try:
+                ftp.retrbinary(f"RETR {path}", chunks.append)
+            except ftplib.all_errors as exc:
+                print(f"\n=== {path}: could not read live file "
+                      f"({scrub(str(exc)).strip()})")
+                continue
+            live_bytes = b"".join(chunks)
+            save_backup(path, live_bytes)
+            with open(local_by_path[path], "rb") as fh:
+                local_bytes = fh.read()
+            live_norm = live_bytes.replace(b"\r\n", b"\n")
+            local_norm = local_bytes.replace(b"\r\n", b"\n")
+            if live_norm == local_norm:
+                print(f"\n=== {path}: SAME content, differs only in line endings")
+                continue
+            live_text = live_norm.decode("utf-8", "replace").splitlines()
+            local_text = local_norm.decode("utf-8", "replace").splitlines()
+            ud = list(difflib.unified_diff(local_text, live_text,
+                                           fromfile="branch", tofile="live",
+                                           lineterm="", n=1))
+            changed = [ln for ln in ud if ln[:1] in "+-"
+                       and ln[:3] not in ("+++", "---")]
+            bust = lambda lines: [re.sub(r"\?v=\d+", "?v=X", ln) for ln in lines]
+            label = ("differs only in ?v= cache-bust numbers"
+                     if bust(local_text) == bust(live_text)
+                     else "REAL CONTENT DIFFERENCE")
+            print(f"\n=== {path}: live {live_size} B vs branch {local_size} B, "
+                  f"{len(changed)} differing line(s) -> {label}")
+            for ln in ud[:60]:
+                print("   " + ln[:220])
+            if len(ud) > 60:
+                print(f"   ... {len(ud) - 60} more diff lines")
+        print(f"\nDiff only - nothing was uploaded. Live copies are in {BACKUP_DIR}")
+        ftp.quit()
+        return 0
+
     if MODE == "compare":
         print("\nCompare only - nothing was uploaded.")
         ftp.quit()
@@ -221,6 +291,9 @@ def main():
         for rel, (abspath, size) in sorted(local.items()):
             if rel in remote and remote[rel] == size:
                 continue
+            if rel in remote:
+                # The host copy differs: keep it before replacing it.
+                backup_live(ftp, f"{remote_dir}/{rel}")
             parts = rel.split("/")[:-1]
             cur = remote_dir
             for part in parts:
@@ -245,6 +318,7 @@ def main():
 
     print(f"\nUploaded {uploaded} file(s), {failed} failure(s); "
           f"{total_same} already identical.")
+    print(f"Pre-upload copies of the live files are in {BACKUP_DIR}")
     ftp.quit()
     return 1 if failed else 0
 
