@@ -1,5 +1,12 @@
 # Jurassic Bark — Pet Adoption Site
 
+<p align="center">
+  <a href="https://jurassicbark.alwaysdata.net"><img src="https://img.shields.io/website?url=https%3A%2F%2Fjurassicbark.alwaysdata.net&style=flat-square" alt="Live site"></a>
+  <img src="https://img.shields.io/badge/PHP-8.1%2B-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP 8.1+">
+  <img src="https://img.shields.io/badge/MySQL%20%2F%20MariaDB-11.8-003545?style=flat-square&logo=mysql&logoColor=white" alt="MySQL / MariaDB">
+  <img src="https://img.shields.io/badge/Frontend-vanilla%20JS%20%2F%20CSS-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="Vanilla JS / CSS">
+</p>
+
 A PHP + MySQL web app for a fictional pet adoption center: visitors browse
 available animals, like pets, submit adoption applications, schedule a
 meet & greet, and pay the adoption fee (sandbox test mode). Admins manage
@@ -63,7 +70,25 @@ Notes:
 - The DB import creates a `rate_limits` table. If it's missing, the rate
   limiter fails open (functionality unaffected).
 
-## Free-hosting deployment (InfinityFree-style)
+## Deployment
+
+**Current production:** <https://jurassicbark.alwaysdata.net> (alwaysdata,
+MariaDB 11.8). Deploys run through GitHub Actions
+(`.github/workflows/deploy.yml` + `scripts/deploy-ftp.py`), which consumes
+the repo secrets `FTP_SERVER` / `FTP_USERNAME` / `FTP_PASSWORD` inside the
+runner only:
+
+- every push to this branch runs a **compare** audit — a 1:1 inventory of
+  the live host vs this branch (uploads nothing);
+- a commit message containing `[deploy-diff]` prints a content diff of every
+  differing file; `[deploy]` uploads the changed files (each replaced live
+  copy is backed up as a workflow artifact) and smoke-tests the site.
+
+Host layout: the contents of `public/` map to `www/` (the docroot);
+`includes/` sits at the FTP root next to `www/`, and `config/config.php`
+exists only on the host — it is git-ignored and never uploaded.
+
+### Free-hosting alternative (InfinityFree-style)
 
 Full walkthrough: `DEPLOYMENT.md`. Short version:
 
