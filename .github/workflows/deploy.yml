@@ -13,6 +13,11 @@ name: Deploy to live site
 # Jurassic-Bark-–-Pet-Adoption-Website deploys exactly that branch.
 
 on:
+  # Every push to the Jurassic Bark branch runs a COMPARE pass (audit only,
+  # nothing is uploaded). Publishing stays a deliberate manual action.
+  push:
+    branches:
+      - "Jurassic-Bark-–-Pet-Adoption-Website"
   workflow_dispatch:
     inputs:
       mode:
