@@ -55,7 +55,6 @@ jobs:
       FTP_SERVER: ${{ secrets.FTP_SERVER }}
       FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
       FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-      LIVE_BACKUP_DIR: ${{ runner.temp }}/live-files-audit
 
     steps:
       - name: Check out the branch this workflow was dispatched from
