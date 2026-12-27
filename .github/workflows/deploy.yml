@@ -1,0 +1,89 @@
+name: Deploy to live site
+
+# Deploys the Jurassic Bark site (jurassicbark.alwaysdata.net) over FTPS using
+# the repository secrets FTP_SERVER, FTP_USERNAME and FTP_PASSWORD.
+#
+#   compare (default) - lists what differs between this branch and the live
+#                       host and uploads nothing. Run it first.
+#   upload            - creates missing folders and uploads only the files that
+#                       are new or different, then smoke-tests the live site.
+#
+# Manual trigger: Actions -> "Deploy to live site" -> Run workflow.
+# The workflow runs from the branch you dispatch it on, so dispatching on
+# Jurassic-Bark-–-Pet-Adoption-Website deploys exactly that branch.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "compare = report differences only, upload = publish to the live host"
+        required: true
+        default: "compare"
+        type: choice
+        options:
+          - compare
+          - upload
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-live-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: ${{ inputs.mode }} this branch with the live host
+    runs-on: ubuntu-latest
+
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      DEPLOY_MODE: ${{ inputs.mode }}
+
+    steps:
+      - name: Check out the branch this workflow was dispatched from
+        uses: actions/checkout@v4
+
+      - name: Show what is about to be deployed
+        run: |
+          echo "Branch : ${GITHUB_REF_NAME}"
+          echo "Commit : $(git rev-parse --short HEAD)"
+          echo "Mode   : ${DEPLOY_MODE}"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync files over FTPS
+        run: python scripts/deploy-ftp.py
+
+      - name: Smoke-test the live site
+        if: inputs.mode == 'upload'
+        run: |
+          set -e
+          base="https://jurassicbark.alwaysdata.net"
+          for page in index.php ourAnimals.php faqs.php get-all-pets.php \
+                      assets/css/global-application-styles.css \
+                      assets/js/load-pet-header.js; do
+            code=$(curl -s -o /tmp/live.out -w "%{http_code}" \
+              -A "Mozilla/5.0 (X11; Linux x86_64)" "$base/$page")
+            if [ "$code" != "200" ]; then
+              echo "FAIL $page -> HTTP $code"
+              exit 1
+            fi
+            if grep -qi "Fatal error\|Parse error\|Access denied for user" /tmp/live.out; then
+              echo "FAIL $page contains a PHP error"
+              exit 1
+            fi
+            echo "OK   $page"
+          done
+          curl -s -A "Mozilla/5.0" "$base/assets/css/global-application-styles.css" > /tmp/live.css
+          if cmp -s /tmp/live.css public/assets/css/global-application-styles.css; then
+            echo "Live CSS matches this branch: yes"
+          else
+            echo "Live CSS matches this branch: NO"
+            exit 1
+          fi
