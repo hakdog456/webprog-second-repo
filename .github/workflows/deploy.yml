@@ -1,0 +1,128 @@
+name: Deploy to live site
+
+# Publishes the Jurassic Bark site (jurassicbark.alwaysdata.net) over FTPS using
+# the repository secrets FTP_SERVER, FTP_USERNAME and FTP_PASSWORD.
+#
+# Modes (script: scripts/deploy-ftp.py):
+#   compare  - list what differs between this branch and the live host,
+#              upload nothing. This is what an ordinary push runs.
+#   diff     - compare, then download every differing file and print the real
+#              content difference against this branch. Uploads nothing.
+#   upload   - create missing folders, upload only new/changed files, then
+#              smoke-test the live site.
+#
+# How a mode is chosen:
+#   ordinary push           -> compare  (safe audit on every push)
+#   push with [deploy-diff] -> diff
+#   push with [deploy]      -> upload   (deliberate: it must be in the message)
+#   "Run workflow" button   -> whatever you pick (the button appears only once
+#                             this file also exists on the default branch)
+#
+# actions/checkout always fetches the branch/commit that triggered the run, so a
+# push on Jurassic-Bark-–-Pet-Adoption-Website deploys exactly that branch.
+
+on:
+  # Every push to the Jurassic Bark branch runs a COMPARE pass (audit only,
+  # nothing is uploaded). Publishing stays a deliberate manual action.
+  push:
+    branches:
+      - "Jurassic-Bark-–-Pet-Adoption-Website"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "compare / diff = audit only, upload = publish to the live host"
+        required: true
+        default: "compare"
+        type: choice
+        options:
+          - compare
+          - diff
+          - upload
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-live-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Live host sync
+    runs-on: ubuntu-latest
+
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+
+    steps:
+      - name: Check out the branch this workflow was dispatched from
+        uses: actions/checkout@v4
+
+      - name: Resolve deploy mode
+        env:
+          REQUESTED_MODE: ${{ inputs.mode }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          mode="$REQUESTED_MODE"
+          if [ -z "$mode" ]; then
+            case "$COMMIT_MESSAGE" in
+              *"[deploy-diff]"*) mode="diff" ;;
+              *"[deploy]"*)      mode="upload" ;;
+              *)                 mode="compare" ;;
+            esac
+          fi
+          echo "DEPLOY_MODE=$mode" >> "$GITHUB_ENV"
+
+      - name: Show what is about to be deployed
+        run: |
+          echo "Branch : ${GITHUB_REF_NAME}"
+          echo "Commit : $(git rev-parse --short HEAD)"
+          echo "Mode   : ${DEPLOY_MODE}"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync files over FTPS
+        run: python scripts/deploy-ftp.py
+
+      - name: Keep a copy of every live file that was inspected or replaced
+        if: env.DEPLOY_MODE != 'compare'
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-files-run-${{ github.run_number }}
+          path: ${{ runner.temp }}/live-files-audit
+          if-no-files-found: warn
+
+      - name: Smoke-test the live site
+        if: env.DEPLOY_MODE == 'upload'
+        run: |
+          set -e
+          base="https://jurassicbark.alwaysdata.net"
+          for page in index.php ourAnimals.php faqs.php get-all-pets.php \
+                      assets/css/global-application-styles.css \
+                      assets/js/load-pet-header.js; do
+            code=$(curl -s -o /tmp/live.out -w "%{http_code}" \
+              -A "Mozilla/5.0 (X11; Linux x86_64)" "$base/$page")
+            if [ "$code" != "200" ]; then
+              echo "FAIL $page -> HTTP $code"
+              exit 1
+            fi
+            if grep -qi "Fatal error\|Parse error\|Access denied for user" /tmp/live.out; then
+              echo "FAIL $page contains a PHP error"
+              exit 1
+            fi
+            echo "OK   $page"
+          done
+          css="assets/css/global-application-styles.css"
+          curl -s -A "Mozilla/5.0" "$base/$css" | tr -d '\r' > /tmp/live.css
+          tr -d '\r' < "public/$css" > /tmp/branch.css
+          if cmp -s /tmp/live.css /tmp/branch.css; then
+            echo "Live CSS matches this branch: yes"
+          else
+            echo "Live CSS matches this branch: NO"
+            exit 1
+          fi

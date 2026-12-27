@@ -1,0 +1,8 @@
+# Whole-repo deployment on Apache shared hosting (e.g. upload this repo into
+# htdocs): everything is served from public/, while includes/, config/ and
+# database/ stay outside the rewritten URL space.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
