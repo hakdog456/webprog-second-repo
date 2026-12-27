@@ -45,7 +45,7 @@ jobs:
       FTP_SERVER: ${{ secrets.FTP_SERVER }}
       FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
       FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-      DEPLOY_MODE: ${{ inputs.mode }}
+      DEPLOY_MODE: ${{ inputs.mode || 'compare' }}
 
     steps:
       - name: Check out the branch this workflow was dispatched from
