@@ -55,12 +55,26 @@ jobs:
       FTP_SERVER: ${{ secrets.FTP_SERVER }}
       FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
       FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-      DEPLOY_MODE: ${{ inputs.mode || (contains(github.event.head_commit.message, '[deploy-diff]') && 'diff' || (contains(github.event.head_commit.message, '[deploy]') && 'upload' || 'compare')) }}
       LIVE_BACKUP_DIR: ${{ runner.temp }}/live-files-audit
 
     steps:
       - name: Check out the branch this workflow was dispatched from
         uses: actions/checkout@v4
+
+      - name: Resolve deploy mode
+        env:
+          REQUESTED_MODE: ${{ inputs.mode }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          mode="$REQUESTED_MODE"
+          if [ -z "$mode" ]; then
+            case "$COMMIT_MESSAGE" in
+              *"[deploy-diff]"*) mode="diff" ;;
+              *"[deploy]"*)      mode="upload" ;;
+              *)                 mode="compare" ;;
+            esac
+          fi
+          echo "DEPLOY_MODE=$mode" >> "$GITHUB_ENV"
 
       - name: Show what is about to be deployed
         run: |
